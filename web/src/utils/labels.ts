@@ -38,8 +38,26 @@ const VENDOR_ONLY_LABELS: Record<string, string> = {
   any: "全部厂商独有",
 };
 
+const PROVIDER_SHORT_LABELS: Record<string, string> = {
+  sglang: "SGLang",
+  "volcengine-ark": "火山方舟",
+  volcengine: "火山方舟",
+  volcanoEngine: "火山方舟",
+  "dashscope-bailian": "百炼",
+  "tencent-tokenhub": "腾讯云",
+  "zhipu-glm": "智谱",
+  "moonshot-kimi": "Kimi",
+  minimax: "MiniMax",
+  gemini: "Gemini",
+  synthetic: "内置故障注入",
+};
+
 export function formatProviderLabel(provider: string): string {
   return PROVIDER_DISPLAY_LABELS[provider] ?? provider;
+}
+
+export function formatProviderShortLabel(provider: string): string {
+  return PROVIDER_SHORT_LABELS[provider] ?? formatProviderLabel(provider);
 }
 
 export function formatSuiteLabel(suiteId: string): string {

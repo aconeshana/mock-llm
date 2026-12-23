@@ -6,7 +6,7 @@ Every UI action is backed by a headless REST API (`/api/v1/*`, `/api/v1/openapi.
 
 ## Highlights
 
-- **Single Source of Truth (`replay/cassettes/`)**: All **774 scenarios** (**137 logical groups**) — including real upstream recordings and 17 synthetic SSE wire-fault cases — live in one canonical JSON store under `replay/cassettes/` with governance metadata embedded on each interaction (`mock-llm.cassette.v1`). No duplicate scenario mirror is written to disk.
+- **Single Source of Truth (`replay/cassettes/`)**: All **1,990+ scenarios** (**160+ logical groups**) across **10 suites** — including real upstream recordings (Volcengine Ark, SGLang Router/Worker, Alibaba DashScope, Tencent TokenHub, Zhipu GLM, Moonshot Kimi, MiniMax, Google Gemini) and 17 synthetic SSE wire-fault cases — live in one canonical JSON store under `replay/cassettes/` with governance metadata and declarative assertions embedded on each interaction (`mock-llm.cassette.v1`). No duplicate scenario mirror is written to disk.
 - **Orthogonal Coverage Matrix (`/overview`)**: Tracks **11 pure request/input dimensions** (`protocol`, `provider`, `stream`, `max_tokens`, `effort`, `thinking`, `functions`, `tool_choice`, `format`, `multimodal`, `temperature`) plus **6 converged L1/L2/L3 cross-feature views** (excluding negative probes and synthetic fault suites from denominators).
 - **Two-Level Scenario Catalog (`/scenarios`)**: Aggregates cross-protocol and cross-vendor variants into stable global groups (`G001`–`G137`), with contextual filters for Deep Thinking (`intent`, `mechanism`, `level`, `effect`), structured negative-probe columns (`extra` / `missing` / `invalid`), and per-frame SSE JSON beautification.
 - **Dual Recording & Replay Workflows**:
@@ -39,7 +39,7 @@ flowchart TB
     end
 
     subgraph DISK["Disk Layout"]
-        CS["replay/cassettes/ (SSOT)\n- volcengine-ark/ (256)\n- sglang-router/ (250)\n- sglang-worker/ (251)\n- synthetic-sse-faults/ (17)"]
+        CS["replay/cassettes/ (SSOT)\n- volcengine-ark / dashscope-bailian / tencent-tokenhub\n- zhipu-glm / moonshot-kimi / minimax-official / google-gemini\n- sglang-router / sglang-worker / synthetic-sse-faults"]
         DS["data/studio/ (runtime only)\n- suites.json\n- endpoints.json\n- runs/*.json"]
     end
 
@@ -93,13 +93,21 @@ docker run --rm -p 18080:18080 \
 mock-llm/
 ├── cmd/mock-llm/                      # Server entrypoint (flags: -addr, -storage, -data-dir, -cassettes-dir)
 ├── replay/
-│   ├── cassettes/                     # [SSOT] Canonical credential-scrubbed cassettes (774 scenarios)
-│   │   ├── volcengine-ark/            # 256 real recordings (Chat / Responses / Messages / Auxiliary)
-│   │   ├── sglang-router/             # 250 real recordings (sgl-router)
-│   │   ├── sglang-worker/             # 251 real recordings (Python worker)
+│   ├── cassettes/                     # [SSOT] Canonical credential-scrubbed cassettes (1,990+ scenarios)
+│   │   ├── volcengine-ark/            # Real recordings (Volcengine Ark: Chat / Responses / Messages / Auxiliary)
+│   │   ├── dashscope-bailian/         # Real recordings (Alibaba DashScope: Chat / Responses / Messages / Auxiliary)
+│   │   ├── tencent-tokenhub/          # Real recordings (Tencent Cloud TokenHub: Chat / Responses / Messages)
+│   │   ├── zhipu-glm/                 # Real recordings (Zhipu GLM Official: Chat / Responses / Messages / Auxiliary)
+│   │   ├── moonshot-kimi/             # Real recordings (Moonshot Kimi Official: Chat / Responses / Messages / Auxiliary)
+│   │   ├── minimax-official/          # Real recordings (MiniMax Official: Chat / Responses / Messages / Auxiliary)
+│   │   ├── google-gemini/             # Real recordings (Google Gemini GenerateContent)
+│   │   ├── sglang-router/             # Real recordings (private sgl-router)
+│   │   ├── sglang-worker/             # Real recordings (private Python SGLang worker)
 │   │   └── synthetic-sse-faults/      # 17 wire-level SSE fault scenarios (TCP RST, slicing, EOL, etc.)
 │   ├── openapi.yaml                   # AI-facing OpenAPI spec for replay & SSE fault directives
 │   └── cases.sh                       # Generated curl CLI runner
+├── scripts/
+│   └── record_suite.py                # Zero-dependency Python CLI for full S1–S8 suite recording & verification
 ├── record/
 │   ├── openapi.yaml                   # AI-facing OpenAPI spec for proxy recording
 │   ├── cases.sh                       # Generated curl CLI recording runner
@@ -155,13 +163,13 @@ mock-llm/
 | Layer | Cross-Feature View | Covered / Space | Ratio |
 |---|---|---:|---:|
 | `L1` | Multimodal × Stream | `10 / 10` | `100.0%` |
-| `L2` | Provider × Stream | `4 / 4` | `100.0%` |
+| `L2` | Provider × Stream | `16 / 16` | `100.0%` |
 | `L3` | Stream × Structured Format | `6 / 6` | `100.0%` |
+| `L1` | Multimodal × Effort | `12 / 15` | `80.0%` |
 | `L1` | Thinking × Structured Format | `7 / 9` | `77.8%` |
 | `L1` | Thinking × Tool Choice | `9 / 15` | `60.0%` |
-| `L1` | Multimodal × Effort | `9 / 15` | `60.0%` |
 
-*Top-level card denominators exclude negative probe values (`*invalid*`) and the streaming-only `synthetic` fault suite; equivalent aliases (`ctk:*`, `any → required`, effort gradient `→ on`) are normalized semantically. The matrix table below always exposes all 11 raw dimensions and all 774 scenarios.*
+*Top-level card denominators exclude negative probe values (`*invalid*`) and the streaming-only `synthetic` fault suite; equivalent aliases (`ctk:*`, `any → required`, effort gradient `→ on`) are normalized semantically. The matrix table below always exposes all 11 raw dimensions and all 1,990+ scenarios.*
 
 ## Common Examples
 
@@ -278,7 +286,7 @@ Point your gateway's upstream configuration to `http://127.0.0.1:18080` using th
 
 ## Contributing Scenarios
 
-Two workflows are supported out of the box — both reuse the same credential-scrubbing and SSOT persistence pipeline (`replay/cassettes/`).
+Three workflows are supported out of the box — all reuse the same credential-scrubbing and SSOT persistence pipeline (`replay/cassettes/`).
 
 ### Option A: Local Self-Service (WebUI / API)
 
@@ -319,6 +327,47 @@ git push
 
 Before opening a PR, run `go test -race ./...` and verify no real API keys, account IDs, or internal hostnames exist in the diff.
 
+### Option C: Full-Suite `S1–S8` Batch Recorder (`scripts/record_suite.py`)
+
+When onboarding a new public LLM provider or re-recording an entire `S1–S8` multi-protocol matrix (`chat` + `responses` + `message`, ~241 scenarios covering basic chat, deep thinking & effort gradients, tools & thinking×tool coupling, truncation/structured output, prefix cache, multimodal vision, error/edge negative probes, and auxiliary endpoints), use the zero-dependency Python 3 CLI [`scripts/record_suite.py`](scripts/record_suite.py).
+
+It drives a running Studio server (`POST /api/v1/record/execute`) through a 4-stage pipeline:
+1. **Record**: Concurrently records all selected protocols directly into SSOT `replay/cassettes/<suite>/` (with retry/backoff on `429/5xx`, 64×64 PNG vision fixtures, and multi-turn state chaining).
+2. **Enrich & Audit**: Auto-generates and persists closed-set declarative `assertions` and 4xx/anomaly `note`s (`PUT /api/v1/scenarios/{id}`), then audits them locally against the disk cassettes.
+3. **Replay Self-Check**: Executes `POST /api/v1/replay/runs` (`interval_ms=0`) to confirm `passed == total` and `failed == 0`.
+4. **Zero-Leak Scan & Coverage**: Scans `replay/cassettes/<suite>/` and `data/studio/` for the active API key, unredacted Bearer/`sk-*` tokens, and private/loopback IPs, then prints the updated coverage matrix.
+
+```bash
+# 1. Start Mock LLM Studio (default port :18080; override via --studio or $MOCK_LLM_STUDIO)
+go run ./cmd/mock-llm -addr 127.0.0.1:18080 -storage file -data-dir data/studio -cassettes-dir replay/cassettes
+
+# 2. List built-in provider presets & preview a recording plan without hitting upstream
+python3 scripts/record_suite.py --list-presets
+python3 scripts/record_suite.py --preset deepseek --dry-run
+
+# 3. Record a full suite using a built-in preset (API key is read strictly from env, never written to disk)
+DEEPSEEK_API_KEY=sk-xxx python3 scripts/record_suite.py --preset deepseek
+
+# 4. Record a custom provider, subset of protocols/categories, or always-thinking model
+MY_API_KEY=sk-xxx python3 scripts/record_suite.py \
+  --suite my-provider \
+  --provider my-provider \
+  --base-url https://api.example.com \
+  --model my-flash-model \
+  --api-key-env MY_API_KEY \
+  --protocols chat,responses,message \
+  --categories s1_basic,s2_thinking,s3_tools \
+  --always-thinking \
+  --skip-completions
+
+# 5. Re-run assertion generation, replay self-check, and leak scan on an existing suite
+python3 scripts/record_suite.py --preset minimax --verify-only
+```
+
+**Built-in presets** (`--preset`): `deepseek`, `minimax`, `zhipu`, `kimi`, `dashscope`, `tokenhub`, `volcengine`, `openai`, `anthropic`.
+
+> **Tip (Private VPC / Air-Gapped Clusters)**: For internal deployments unreachable from your local workstation (such as private SGLang clusters), run the recording inside the VPC (or expose a temporary SSH tunnel / proxy) and pass `--allow-empty-key` if the cluster does not require auth headers.
+
 ## Security & Open-Source Hygiene
 
 - Never commit `record/upstream.local.json`, `.env`, API keys, account IDs, or private network addresses.
@@ -335,3 +384,7 @@ go build -o bin/mock-llm ./cmd/mock-llm
 # Frontend typecheck, unit tests & production build
 cd web && npx tsc -b && npx vitest run && npx vite build
 ```
+
+## License
+
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`). It is a source-available license granting MIT-style permissions to everyone except Anthropic, PBC and its affiliates, automated crawlers, products, and research pipelines (not OSI-approved open source due to the entity exclusion).

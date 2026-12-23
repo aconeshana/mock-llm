@@ -15,6 +15,7 @@ import { ModernSelect } from "./ui/Select";
 import {
   formatCategoryLabel,
   formatProviderLabel,
+  formatProviderShortLabel,
   formatSuiteLabel,
   formatThinkingEffectLabel,
   formatThinkingIntentLabel,
@@ -460,18 +461,60 @@ export function ScenarioTable({
                         )}
                       </td>
                       <td>
-                        <div className="group-providers-cell">
-                          {group.providers.map((p) => (
-                            <span key={p} className="pill">
-                              {formatProviderLabel(p)}
+                        <div
+                          className="group-providers-cell"
+                          title={group.providers.map((p) => formatProviderLabel(p)).join("、")}
+                        >
+                          {group.providers.slice(0, 2).map((p) => (
+                            <span
+                              key={p}
+                              className="pill pill-provider-compact"
+                              title={formatProviderLabel(p)}
+                            >
+                              {formatProviderShortLabel(p)}
                             </span>
                           ))}
+                          {group.providers.length > 2 && (
+                            <button
+                              type="button"
+                              className="pill pill-overflow-count tabular"
+                              title={`查看全部 ${group.providers.length} 个 Provider：${group.providers.map((p) => formatProviderLabel(p)).join("、")}`}
+                              aria-label={`还有 ${group.providers.length - 2} 个 Provider`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleGroup(group.group_key);
+                              }}
+                            >
+                              +{group.providers.length - 2}
+                            </button>
+                          )}
                         </div>
                       </td>
                       <td>
-                        <span className="mono group-protocols-text">
-                          {group.protocols.map((pr) => PROTOCOL_DISPLAY[pr] ?? pr).join(" · ")}
-                        </span>
+                        <div
+                          className="group-protocols-cell"
+                          title={group.protocols.map((pr) => PROTOCOL_DISPLAY[pr] ?? pr).join(" · ")}
+                        >
+                          {group.protocols.slice(0, 2).map((pr) => (
+                            <span key={pr} className="pill pill-proto-compact mono">
+                              {PROTOCOL_DISPLAY[pr] ?? pr}
+                            </span>
+                          ))}
+                          {group.protocols.length > 2 && (
+                            <button
+                              type="button"
+                              className="pill pill-overflow-count tabular"
+                              title={`查看全部 ${group.protocols.length} 个协议：${group.protocols.map((pr) => PROTOCOL_DISPLAY[pr] ?? pr).join(" · ")}`}
+                              aria-label={`还有 ${group.protocols.length - 2} 个协议`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleGroup(group.group_key);
+                              }}
+                            >
+                              +{group.protocols.length - 2}
+                            </button>
+                          )}
+                        </div>
                       </td>
                       <td onClick={(e) => e.stopPropagation()}>
                         <div

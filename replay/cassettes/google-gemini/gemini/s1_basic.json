@@ -1,0 +1,515 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "google-gemini/gemini/s1_basic",
+  "description": "google-gemini cassette",
+  "recorded_at": "2026-12-23T06:34:47Z",
+  "upstream_profile": "gemini",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「单轮同步基础对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "Reply concisely in Chinese."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "\u7528\u4e00\u53e5\u8bdd\u89e3\u91ca\u4ec0\u4e48\u662f API \u7f51\u5173\u3002"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 256
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "API 网关是系统对外的统一入口，负责请求路由、安全认证、限流和流量控制。",
+                    "thoughtSignature": "EqMBCqABAVjVB3skknU7meFLE6ycyFOMVz0fKFn8DFm4iJsL+OdZQlqGLwRhb84n3SACRYJC6qevIVjrfh/O17TPinOIRrfbjwIsR2acmLsJqorZPd30PV3Gnmmbn8Yg1KL8/guGUlXfkERNS7EzymA4HXCFRXhOeMXyLEbwmoaUkJ1Oxn5+6gsoBxM4A+namcv1NRxCbrpqa1Hx1EFl+gm1XLYL2g=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 15,
+            "candidatesTokenCount": 23,
+            "totalTokenCount": 38,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 15
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "nGwra-3_K5CXosUP09TC0Aw"
+        }
+      },
+      "recorded_duration_ms": 5339.514,
+      "studio": {
+        "id": "google-gemini--gemini--s1_basic--S1-01_basic_sync",
+        "seq_no": 1983,
+        "group_key": "s1_basic--Gemini 单轮同步基础对话",
+        "group_title": "Gemini 单轮同步基础对话",
+        "name": "Gemini 单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:34:47Z",
+        "updated_at": "2026-12-23T06:39:29Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「单轮流式基础对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "Reply concisely in Chinese."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "\u7528\u4e00\u53e5\u8bdd\u89e3\u91ca\u4ec0\u4e48\u662f API \u7f51\u5173\u3002"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 256
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"API 网关是\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 4,\"totalTokenCount\": 19,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"qmwra96GD-Si9tMPnvnz2AQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"系统唯一的入口，负责统一管理、路由转发、安全认证\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 17,\"totalTokenCount\": 32,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"qmwra96GD-Si9tMPnvnz2AQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"和限\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 19,\"totalTokenCount\": 34,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"qmwra96GD-Si9tMPnvnz2AQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"流熔断所有后端服务请求。\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 27,\"totalTokenCount\": 42,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"qmwra96GD-Si9tMPnvnz2AQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqMBCqABAVjVB3v/fHvDbRM2oqTGtaU7u41AFEpuVoKig6d+W8u+CsHv392iNm4Zh3TS7Za151w6awh9V2BuEKb8CuG27T3zkZF/HNE+mG7sruH+rl8Xdxo+86KwtRV22Y7cdzdAZfmgjj25L7bL8vVK9qYOcVML5zUWN1MbgdBonZEeSvU7zYWeRzkmTwtFGsm4xIqei6Wrn3KpVBm8RmHjgLd4Dw==\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 27,\"totalTokenCount\": 42,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"qmwra96GD-Si9tMPnvnz2AQ\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2002.692,
+      "studio": {
+        "id": "google-gemini--gemini--s1_basic--S1-02_basic_stream",
+        "seq_no": 1984,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "Gemini 单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:35:01Z",
+        "updated_at": "2026-12-23T06:39:40Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-03_multiturn_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「录制场景同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "Reply in one short sentence."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "My favorite color is teal."
+                }
+              ]
+            },
+            {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Got it, teal!"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is my favorite color?"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 128
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Your favorite color is teal.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3tOO02U3CTxIdSXoIFKtJVvHd90C/tZspXWLGfFVC6Pf9ckChDqw6qfdYAG4vWmHDRCGtwkVwAjZoXNc9NkBtcWS5CUIuJOA8MgZkDlzlfIybZraXqh/2DLjuZo4azEUc9Ipzh3mOrtUTjdmU7x+KikV3xV+FHWf1ypbpOubTMLfQSLUT6iFjjVl3BaPtuKM+osPttAXEQvJu/tjR4="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 26,
+            "candidatesTokenCount": 6,
+            "totalTokenCount": 32,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 26
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "HW4ra7GQK7ez2roP-7uGsAI"
+        }
+      },
+      "recorded_duration_ms": 1240.057,
+      "studio": {
+        "id": "google-gemini--gemini--s1_basic--S1-03_multiturn_sync",
+        "seq_no": 2000,
+        "group_key": "s1_basic--Gemini 多轮对话（同步）",
+        "group_title": "Gemini 多轮对话（同步）",
+        "name": "Gemini 多轮对话（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:45:50Z",
+        "updated_at": "2026-12-23T06:45:50Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-04_multiturn_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「录制场景流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "\u7528 Go \u5199\u4e00\u4e2a hello \u51fd\u6570\uff0c\u5e26\u4e00\u53e5\u4e2d\u6587\u8bf4\u660e\u548c emoji\u3002"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 256
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"好的！\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 2,\"totalTokenCount\": 17,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"这里是用 Go 语言写的 `hello` 函数，带有中文说明和 emoji\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 18,\"totalTokenCount\": 33,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" 🌟：\\n\\n```go\\npackage main\\n\\nimport \\\"fmt\\\"\\n\\n// sayHello 用于打印问候语 👋\\nfunc sayHello(\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 47,\"totalTokenCount\": 62,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"name string) {\\n    fmt.Printf(\\\"你好，%s！祝你今天过得愉快！🌟\\\\n\\\", name)\\n}\\n\\n\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 78,\"totalTokenCount\": 93,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"func main() {\\n    // 调用函数\\n    sayHello(\\\"世界\\\")\\n}\\n```\\n\\n### 运行\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 102,\"totalTokenCount\": 117,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"方法：\\n1. 将代码保存为 `main.go`\\n2. 在终端运行：`go run main.go`\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 130,\"totalTokenCount\": 145,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n3. 输出结果：`你好，世界！祝你今天过得愉快！🌟`\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 150,\"totalTokenCount\": 165,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3stpkDPh9ErqZ3KHTR7zlwBsKz5Z4pPW1HfuSA8OvUK/Il/M9yejhBAp5w+JASHefCD6WSmCOuZrfzya+tMIN4CCFjrtsDG+HzO1yIR+6itNTBi7OAcFx44oIbtjtMxuhyI307gYhp5RN1c0qd5mToPH9zLzMlAxlA1X5FQzYPucLq/y1bwpjhQaLIvLZcMRhsHkBmBv8djNSG6qJ0=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 15,\"candidatesTokenCount\": 150,\"totalTokenCount\": 165,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 15}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Km4ra9L8M4fw2roPpdKtkAo\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1298.626,
+      "studio": {
+        "id": "google-gemini--gemini--s1_basic--S1-04_multiturn_stream",
+        "seq_no": 2001,
+        "group_key": "s1_basic--Gemini 多轮中文与代码块（流式）",
+        "group_title": "Gemini 多轮中文与代码块（流式）",
+        "name": "Gemini 多轮中文与代码块（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:46:03Z",
+        "updated_at": "2026-12-23T06:46:03Z"
+      }
+    }
+  ]
+}

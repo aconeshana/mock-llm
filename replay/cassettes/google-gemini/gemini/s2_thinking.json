@@ -1,0 +1,868 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "google-gemini/gemini/s2_thinking",
+  "description": "google-gemini cassette",
+  "recorded_at": "2026-12-23T06:35:14Z",
+  "upstream_profile": "gemini",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S2-01a_thinking_low_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「深度思考同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 512,
+            "thinkingConfig": {
+              "thinkingBudget": 512,
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "**Resolving the Bat and Ball Problem**\n\nMy immediate intuitive impulse was to guess that the ball costs 10 cents, but I recognized this as the classic Cognitive Reflection Test trap. By setting up a quick system of linear equations—letting the ball be $x$ and the bat be $x + 1.00$, with their sum totaling $1.10—I quickly verified the math: $2x + 1.00 = 1.10$, meaning $2x = 0.10$ and $x = 0.05$. Therefore, I am certain the correct cost of the ball is 5 cents.\n\n",
+                    "thought": true
+                  },
+                  {
+                    "text": "The ball costs **$0.05** (5 cents).",
+                    "thoughtSignature": "EvUECvIEAVjVB3t0oyHfxXiTGvsTYKjdkEj4IbngLCDp0SA6oO/5Sj/3d7EpcyCNS9nDypuvee8wSmj4+sIa7wx9wykZfSWSFc0N7SP6ryk56dob3M+cY9BMQ0gJFR1L/diodwgUlzQOOksLfXBBLfvHhB84ChjpwbBRLEVZ+1rXiC7NLQW8JqvZAQEy6TwmtywLu30T/3R8MfGL2Xlgg2yIc6/q6A8S1AM1Cfdi8qJ3eVUg7raAH+d2sk7kbVDGoV8+NHsrUJoKktDKqQvVvu0TFCpC+jOzAyMiiU6D9LezcMEsOcVEU0m3juqrukULH3TchoVSi2PJx6aUR6ryK5PumBPHl7vSBIb6uAO8S0Eo2j2A7Xp384OjuHBN4qwNXqaC74hlOQIUHjuTArTr1HdiCuXdf/ip8WrzveVz1zj1Dc7fHNeH2jJBCEHG8ZAcQeWu7Cdrn41hURTg1wnme2UUoXGKDYjRmEIqheKNYG0MoxFtdhH7ryGOWPsRCKPDsy3QtbUFFJtPNRxz5vJiHB8E1l0QJ2GxV7i4IPkLTd8mHXhOUtshZhFTxM0ZIA6naameAotGZeH1LEoQW2F7+qIxLVeebr5WxSCcvysOvhncGSnpE6o9GABE9UONITAQ2AIGQ4MvUrlhpZl0l7wTAs5P4eo/l9NkLCcLbODsNvHQsdmf+coYlWIRcDMw3Pd9wn6Ly3awpnG8/RHAjeX7RMrQCSbbvq2aDx3MFJuaqAXvkZM1VvF5vLSyRgaaB9chiTYjIiKPVTKWKxOec+qiqmLGDE4oVbO3ekPty5qMgoO636qY+DgEhvySczP8RwanajxYGSZ3xok="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 38,
+            "candidatesTokenCount": 14,
+            "totalTokenCount": 241,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 38
+              }
+            ],
+            "thoughtsTokenCount": 189,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "t2wra_bFLMPMrfcPiYrqiQs"
+        }
+      },
+      "recorded_duration_ms": 5922.188,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-01a_thinking_low_sync",
+        "seq_no": 1985,
+        "group_key": "s2_thinking--Gemini 思考强度 LOW（同步）",
+        "group_title": "Gemini 思考强度 LOW（同步）",
+        "name": "Gemini 思考强度 LOW（同步）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:35:14Z",
+        "updated_at": "2026-12-23T06:39:57Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S2-01b_thinking_high_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「深度思考同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 1024,
+            "thinkingConfig": {
+              "thinkingBudget": 1024,
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "**Calculating the Cost of the Ball**\n\nWhen I look at this classic puzzle, my immediate intuitive impulse is to blurt out 10 cents for the ball, assuming the remainder of the $1.10 is the $1.00 for the bat. However, I know to pause and check that intuition algebraically. \n\nIf the ball costs $x$, then the bat costs $x + 1.00$. Together, their total cost is $x + (x + 1.00) = 1.10$. Simplifying this, $2x + 1.00 = 1.10$, which means $2x = 0.10$, resulting in $x = 0.05$. Therefore, the ball must cost 5 cents (and the bat costs $1.05), which perfectly satisfies the conditions.\n\n",
+                    "thought": true
+                  },
+                  {
+                    "text": "The ball costs $0.05 (5 cents).",
+                    "thoughtSignature": "Es0ECsoEAVjVB3tYGNjet76PL2xYem3homjSbnNCR2tXbLg33hidBPNzqOGkP75wcPAnZBp0L9XyRhBLOV49FLka8Zc6KoPvoXBwx/jGU5r7hvGi/veAN7tBDHi3mdhicC6snXZelivWBN67CJE3/+St7f+3Vxna9TuysW/RoRHXSKvh8nKHSQrPMEOu+AplkDz80doi44EaDxeMsZTcnA9e6wBZVIjEDbZQjvRPXVedTMIOvnHd71xISdeQFG93atUIeAwxIatfKvMYuFxU0CEzcm+gocmkjN/FH+If5Kx4bGFSgPqZB7sAGQLJGCEdFcsah1/r1GtIqvqi/C3nCvOxUXmHs5XqT+/qOSlZMn1E13AVEIifROxWv3fMP/1SrSJbThzUOWQ2mGqvcQ4GSt/hNOSL91VlscbJf4y74wq9povX+6pnz4tTxk380S6U6rv5i5UOz46zn4m8l84oAO3EthQdnMBcWLRFkVbostT/rmPJvfN7t5ssE0wJfldKGSToci861tni3caRSOauDHRdQ9FHpxCeTTmJdk7PkLCowHmLvcZqrJgGiYp9qi0vHwRiYTGBWsI4IArwwnQj7i02qbA8GzH0HX5m+YuNPbb/9t+jDygh26jM2080BIZ2sZQzNYsvjh0utcZWL2O3nYMbayy2jcODCOLwf/rOsgbCeWLwzznDhI73PTKsktQHrU5WrAv9lKlAEYDzkK7rpUie6L4iW6YAv9B1vmTXTTNIzQbq8ElBD2c8yxhaAuBpmHeGmnDCsUnKw0B7WvehLw=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 38,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 238,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 38
+              }
+            ],
+            "thoughtsTokenCount": 188,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "xWwra6_bDdvY9tMPtp_rqAs"
+        }
+      },
+      "recorded_duration_ms": 2636.689,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-01b_thinking_high_sync",
+        "seq_no": 1986,
+        "group_key": "s2_thinking--Gemini 思考强度 HIGH（同步）",
+        "group_title": "Gemini 思考强度 HIGH（同步）",
+        "name": "Gemini 思考强度 HIGH（同步）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:35:28Z",
+        "updated_at": "2026-12-23T06:40:07Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S2-01c_include_thoughts_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「录制场景流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 1024,
+            "thinkingConfig": {
+              "thinkingBudget": 512,
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"The ball costs $\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 38,\"candidatesTokenCount\": 4,\"totalTokenCount\": 154,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 38}],\"thoughtsTokenCount\": 112,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"0mwra8yVLL6M0-kPmaPziQ8\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"0.05 (5 cents).\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 38,\"candidatesTokenCount\": 12,\"totalTokenCount\": 162,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 38}],\"thoughtsTokenCount\": 112,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"0mwra8yVLL6M0-kPmaPziQ8\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EvUDCvIDAVjVB3v/iiLQ6OVTAYRqbz4rdfdjPEUQ8ZQ0oOE4N5m6H/Uj/c7kSqFxGL5q5+13KpAfQTAG1XMQKKhu4ZKdPtV6/8xNSmOT+Re1o/lGA8pcpa/NB/Kj0zjb2n6Ph7fi4vMusgjNYDH9NQxB5q7p4HtnlEdJ5Wrchtzgw2JgJfKTG/j1peaIVxGdjIqUdukzmVgsa1HhDEEDLHN/BImBy4T8TlHy5LDxACTrBHxoLr42QLiy4f13YKD5F/5wrc9OQlxRqNHkVLuO6o4WOC+Su+iaP/QFMg7KabbzIA9WXfvY1GXhMBC1lkGdzV7C/40u5MfhSzJEkAwJCGsDkFA2oAAIjMi15KyKE7zEyoI32U4Ta8Fnd8angbxjJoIhHAhl7EwGEIepBbx+LNv71/H2J6YMQ7wo8haHkZwO03d1v9QGdpHIe/QbnfOxHpu5dQkvobD5qDWurcmeK6bzj7sgGFJoi8T3uh1/g0/i2AQsQ30JT1rG6E1pGKUAcb6eSlMnE9m5XOC6z9tAgqmBGmKH7hiMr+cLp38ZZBr4vWkxe0mxqa/5PyCV7WeyREbbwotqRo/TUrG7bIHuRSSVv2hBd/GS8HVGGAFhXDEBhAU1V4ftHNa7ZfGKR7yKNoCGg16ou0zRgrGxXbdeoFRz9AS/ph5T\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 38,\"candidatesTokenCount\": 12,\"totalTokenCount\": 162,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 38}],\"thoughtsTokenCount\": 112,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"0mwra8yVLL6M0-kPmaPziQ8\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1107.201,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-01c_include_thoughts_stream",
+        "seq_no": 1987,
+        "group_key": "s2_thinking--Gemini 开启思考块输出（流式）",
+        "group_title": "Gemini 开启思考块输出（流式）",
+        "name": "Gemini 开启思考块输出（流式）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:35:42Z",
+        "updated_at": "2026-12-23T06:40:19Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S2-02a_thinking_disabled_sync",
+      "description": "来自 google-gemini 的真实负例实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「显式禁用思考同步对话」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is 7 * 8? Reply only the number."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 64,
+            "thinkingConfig": {
+              "thinkingBudget": 0
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "error": {
+            "code": 400,
+            "message": "Request contains an invalid argument.",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      },
+      "recorded_duration_ms": 392.975,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-02a_thinking_disabled_sync",
+        "seq_no": 2002,
+        "group_key": "s2_thinking--s2_02f_disable_thinking_doubao_sync",
+        "group_title": "关闭思考（豆包扩展，同步）",
+        "name": "Gemini 显式关闭思考 thinkingBudget=0（同步）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 Google error 错误对象",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:46:16Z",
+        "updated_at": "2026-12-23T06:46:16Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S2-02b_thinking_level_low_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「深度思考同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "A room has 3 bulbs and 3 switches outside. You can enter once. How do you map switches to bulbs? Reply concisely."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 512,
+            "thinkingConfig": {
+              "thinkingLevel": "LOW",
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "1. Turn on Switch 1, leave it for 5-10 minutes, then turn it off.\n2. Turn on Switch 2 and leave it on.\n3. Leave Switch 3 off.\n4. Enter the room:\n   * The bulb that is **on** belongs to **Switch 2**.\n   * The bulb that is **off and warm** belongs to **Switch 1**.\n   * The bulb that is **off and cold** belongs to **Switch 3**.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uZYx3o18y73ITmdUInFKAz1Rb+L2kYKCzMl56qvL8C6h+exV0zCPFKFQXkMl6qAyuSNQanjwDuXgKSXOZGoVJPJl6eUxaelNYY920i0/HKjdXA5SlKIvhV/1jJEzxE9ReRSJ0ds8CFvGidcQZuedlEKov2bYzrw4dyPYuVFBxjPjzEQIwAcromiPNzhpRhwAfppDNW3Q6nHOxhSbc="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 29,
+            "candidatesTokenCount": 107,
+            "totalTokenCount": 136,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 29
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "RW4ra9G5McO_vr0PorXQsAk"
+        }
+      },
+      "recorded_duration_ms": 939.35,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-02b_thinking_level_low_sync",
+        "seq_no": 2003,
+        "group_key": "s2_thinking--Gemini 新版 thinkingLevel=LOW（同步）",
+        "group_title": "Gemini 新版 thinkingLevel=LOW（同步）",
+        "name": "Gemini 新版 thinkingLevel=LOW（同步）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:46:30Z",
+        "updated_at": "2026-12-23T06:46:30Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S2-02c_thinking_level_high_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「深度思考流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "A room has 3 bulbs and 3 switches outside. You can enter once. How do you map switches to bulbs? Reply concisely."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 1024,
+            "thinkingConfig": {
+              "thinkingLevel": "HIGH",
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"**Mapping switches to light bulbs**\\n\\nI am analyzing the classic three-switch riddle. Since I can only enter the room once, static states of on and off are insufficient. I need to leverage a secondary property of incandescent bulbs—heat—to uniquely identify the middle switch by combining operational state with thermal emission.\\n\\n\",\"thought\": true}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"totalTokenCount\": 453,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"1. Turn on Switch 1 for 5 minutes, then turn\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"candidatesTokenCount\": 14,\"totalTokenCount\": 467,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" it off.\\n2. Turn on Switch 2 and leave it on.\\n3. Leave Switch 3 off\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"candidatesTokenCount\": 38,\"totalTokenCount\": 491,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \".\\n\\nEnter the room:\\n* **On** = Switch 2\\n* **Off and warm** = Switch 1\\n\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"candidatesTokenCount\": 65,\"totalTokenCount\": 518,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"* **Off and cold** = Switch 3\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"candidatesTokenCount\": 75,\"totalTokenCount\": 528,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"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\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 29,\"candidatesTokenCount\": 75,\"totalTokenCount\": 528,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 29}],\"thoughtsTokenCount\": 424,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U24ra7yiFMSy2roP4aa98QQ\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 6627.234,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-02c_thinking_level_high_stream",
+        "seq_no": 2004,
+        "group_key": "s2_thinking--Gemini 新版 thinkingLevel=HIGH（流式）",
+        "group_title": "Gemini 新版 thinkingLevel=HIGH（流式）",
+        "name": "Gemini 新版 thinkingLevel=HIGH（流式）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:46:49Z",
+        "updated_at": "2026-12-23T06:46:49Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S2-02d_thinking_level_minimal_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「深度思考同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is 9 + 10?"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 128,
+            "thinkingConfig": {
+              "thinkingLevel": "MINIMAL"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "The correct mathematical answer is **19**. \n\nHowever, if you are referencing the famous Vine meme, the answer is **21**!",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uLDf0euQXHwx4DOE5bs0OY8aZb3E53DJv/1PTvehtLW9aE9ydMuBozB7Jz6DtNe6V+seJeuWw8H5pBhFPYci6sQDXggNb/JzL5W31fANosI09fdJrqizlqi40RkWtQyvdCcOFbbl48YbBLtwGKT25enby4/HdjEeoqJb5Le+91ZGdS4ZIB27BhHtFZC7EhRt9ZQA9d7o/NjuKL3Js="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 10,
+            "candidatesTokenCount": 30,
+            "totalTokenCount": 40,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 10
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "YG4ra_H2MsXNrfcP7qf16A0"
+        }
+      },
+      "recorded_duration_ms": 6963.418,
+      "studio": {
+        "id": "google-gemini--gemini--s2_thinking--S2-02d_thinking_level_minimal_sync",
+        "seq_no": 2005,
+        "group_key": "s2_thinking--Gemini 新版 thinkingLevel=MINIMAL（同步）",
+        "group_title": "Gemini 新版 thinkingLevel=MINIMAL（同步）",
+        "name": "Gemini 新版 thinkingLevel=MINIMAL（同步）",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:47:03Z",
+        "updated_at": "2026-12-23T06:47:03Z"
+      }
+    }
+  ]
+}

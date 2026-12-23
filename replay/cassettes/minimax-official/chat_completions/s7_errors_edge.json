@@ -10,7 +10,7 @@
       "seq": 1,
       "case_id": "S7-01a_context_overflow_sync",
       "description": "max_tokens=300000 overflow validation (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-01a_context_overflow_sync）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-01a_context_overflow_sync）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -157,14 +157,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:20:31Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 2,
       "case_id": "S7-01b_context_overflow_stream",
       "description": "max_tokens=300000 overflow validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-01b_context_overflow_stream）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-01b_context_overflow_stream）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "SSE",
@@ -286,14 +286,14 @@
           "sse"
         ],
         "created_at": "2026-12-23T06:20:36Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 3,
       "case_id": "S7-01_nonexistent_model",
       "description": "Nonexistent model name validation (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -391,14 +391,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:20:37Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 4,
       "case_id": "S7-02b_nonexistent_model_stream",
       "description": "Nonexistent model name validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -496,14 +496,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:20:37Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 5,
       "case_id": "S7-02_invalid_temperature",
       "description": "Out-of-range temperature=99.0 validation (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-02_invalid_temperature）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-02_invalid_temperature）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -651,14 +651,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:20:49Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 6,
       "case_id": "S7-03b_invalid_temperature_stream",
       "description": "Out-of-range temperature=99.0 validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-03b_invalid_temperature_stream）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-03b_invalid_temperature_stream）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "SSE",
@@ -778,14 +778,14 @@
           "sse"
         ],
         "created_at": "2026-12-23T06:21:09Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 7,
       "case_id": "S7-03c_invalid_reasoning_effort_stream",
       "description": "Invalid reasoning_effort enum validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, invalid reasoning_effort: \"ultra_invalid_enum\" (allowed: low, medium, high, xhigh, max) (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, invalid reasoning_effort: \"ultra_invalid_enum\" (allowed: low, medium, high, xhigh, max) (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -885,14 +885,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:09Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 8,
       "case_id": "S7-03_empty_input",
       "description": "Empty messages array validation (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, messages is empty (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, messages is empty (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -985,14 +985,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:09Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 9,
       "case_id": "S7-04b_empty_input_stream",
       "description": "Empty messages array validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, messages is empty (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, messages is empty (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1085,14 +1085,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:10Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 10,
       "case_id": "S7-04c_orphan_function_call_output",
       "description": "Orphan tool role message without preceding assistant tool_calls",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, tool result's tool id(call_orphan_999) not found (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, tool result's tool id(call_orphan_999) not found (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1191,14 +1191,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:10Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 11,
       "case_id": "S7-04a_malformed_json",
       "description": "Truncated malformed JSON request body",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, \"Syntax error at index 56: eof\\n\\n\\t{\\\"model\\\":\\\"MiniMax-M3.1-Flash\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\"\\n\\t^\\n\" (20）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, \"Syntax error at index 56: eof\\n\\n\\t{\\\"model\\\":\\\"MiniMax-M3.1-Flash\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\"\\n\\t^\\n\" (20）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1286,14 +1286,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:10Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 12,
       "case_id": "S7-05b_missing_required_input",
       "description": "Missing required messages field",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, binding: expr_path=messages, cause=missing required parameter (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, binding: expr_path=messages, cause=missing required parameter (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1384,14 +1384,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:10Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 13,
       "case_id": "S7-04c_wrong_content_type",
       "description": "Wrong Content-Type: text/plain header",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, binding: expr_path=messages, cause=missing required parameter (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, binding: expr_path=messages, cause=missing required parameter (2013)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1479,14 +1479,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:11Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 14,
       "case_id": "S7-05_unknown_top_field",
       "description": "Unknown top-level extension field probe",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-05_unknown_top_field）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-05_unknown_top_field）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1643,14 +1643,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:12Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 15,
       "case_id": "S7-06a_no_auth_header",
       "description": "Missing Authorization header (401)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1747,14 +1747,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:12Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 16,
       "case_id": "S7-06b_invalid_auth_header",
       "description": "Invalid API key probe (401)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -1852,14 +1852,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:13Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 17,
       "case_id": "S7-06b_cross_proto_thinking_field",
       "description": "Cross-protocol Anthropic thinking object with budget_tokens sent to Chat endpoint",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-06b_cross_proto_thinking_field）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) chat 对该边界/负例容忍并返回 HTTP 200（S7-06b_cross_proto_thinking_field）",
       "track": "main_turn",
       "protocol": "P1_OPENAI_CHAT",
       "wire_format": "JSON",
@@ -2019,7 +2019,7 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:14Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     }
   ]

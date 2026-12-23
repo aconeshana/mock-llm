@@ -1,0 +1,1223 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "google-gemini/gemini/s3_tools",
+  "description": "google-gemini cassette",
+  "recorded_at": "2026-12-23T06:36:22Z",
+  "upstream_profile": "gemini",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S3-01a_tool_auto_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is the weather in Shanghai today?"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "AUTO"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Shanghai"
+                      },
+                      "id": "call_15101352877824434768"
+                    },
+                    "thoughtSignature": "EqMBCqABAVjVB3u7PFZOueM2M93xCqslsyoonZwq1xbR3jSn9sFMsGMW/dtwdd+uoNTS/hPT4RkaxrRgypYpHnRJoZeA+HZK6a3AQy3cOrMJlIshqRHs5esmEqvF/mp41+OkV/62j+c9L5RLDXcqyUHzJXtvlkUJA8ThGYvNnSTnQRbqB7NfQRMtgUl19b5sGXb2bhfQvuysjT3o/VBKVUv12gikOg=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 59,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 75,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 59
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "-2wra8SLDpnR1e8PgcTK6Ag"
+        }
+      },
+      "recorded_duration_ms": 2254.656,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-01a_tool_auto_sync",
+        "seq_no": 1990,
+        "group_key": "s3_tools--Gemini 工具调用 AUTO（同步）",
+        "group_title": "Gemini 工具调用 AUTO（同步）",
+        "name": "Gemini 工具调用 AUTO（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:36:22Z",
+        "updated_at": "2026-12-23T06:41:01Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S3-01b_tool_auto_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「工具调用流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is the weather in Shanghai today?"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "AUTO"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"functionCall\": {\"name\": \"get_weather\",\"args\": {\"city\": \"Shanghai\"},\"id\": \"call_5048398929613614191\"},\"thoughtSignature\": \"EqQBCqEBAVjVB3sPYYYRV1deShwVsKZRsCbNEE6aWRr7K/SYLq/iKbUqab/RuO8Wk7qDCU7G1+27Kct59SsmUPjrcjAGY2BbEtabFfQ/daL6qdc1VpTpFiREL/j3vgnM75EtC1pj7eyvfre3HBB8j6FXTg0NbCZU+FTHuTiSPqhqLY0nZ+7ax2q0frsieVcfOtEVpBV2z07t20C5dfpz9tcSjVl7tIs=\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 59,\"candidatesTokenCount\": 16,\"totalTokenCount\": 75,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 59}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"CG0ra43ZLPe91e8PpdTK0QQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 59,\"candidatesTokenCount\": 16,\"totalTokenCount\": 75,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 59}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"CG0ra43ZLPe91e8PpdTK0QQ\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3569.486,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-01b_tool_auto_stream",
+        "seq_no": 1991,
+        "group_key": "s3_tools--Gemini 工具调用 AUTO（流式）",
+        "group_title": "Gemini 工具调用 AUTO（流式）",
+        "name": "Gemini 工具调用 AUTO（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:36:35Z",
+        "updated_at": "2026-12-23T06:41:16Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S3-02_tool_any_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Tell me the weather in Beijing."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Beijing"
+                      },
+                      "id": "call_8566514713450298076"
+                    },
+                    "thoughtSignature": "EqMBCqABAVjVB3uzDhrOzz+QcRGnhkYMHhalMGmkdnVGfBYJwuNEMmKguJ1HYsY/qhffYucWqExji/60dEgZ4KrvEpXR5Pe9JM9MM1klGRCrLb2ygBoZBh2KMY9f/n7jQ4IX5nAwoYtczW/KnF7eR2ARLSxLlnKDgCq7RuC7yG6ry+O0urysk8upnDOLzpAx4+SlH8D+tMcim9pNUTkB2nZt41n7IA=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 58,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 74,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 58
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "Fm0ra4zUDsnZ9tMPiJ_f2AE"
+        }
+      },
+      "recorded_duration_ms": 1424.74,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-02_tool_any_sync",
+        "seq_no": 1992,
+        "group_key": "s3_tools--Gemini 工具调用 ANY 必调（同步）",
+        "group_title": "Gemini 工具调用 ANY 必调（同步）",
+        "name": "Gemini 工具调用 ANY 必调（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:36:49Z",
+        "updated_at": "2026-12-23T06:41:27Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S3-03_r2_function_response_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「录制场景同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is the weather in Shanghai today?"
+                }
+              ]
+            },
+            {
+              "role": "model",
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "city": "Shanghai"
+                    },
+                    "id": "call_15101352877824434768"
+                  },
+                  "thoughtSignature": "EqMBCqABAVjVB3u7PFZOueM2M93xCqslsyoonZwq1xbR3jSn9sFMsGMW/dtwdd+uoNTS/hPT4RkaxrRgypYpHnRJoZeA+HZK6a3AQy3cOrMJlIshqRHs5esmEqvF/mp41+OkV/62j+c9L5RLDXcqyUHzJXtvlkUJA8ThGYvNnSTnQRbqB7NfQRMtgUl19b5sGXb2bhfQvuysjT3o/VBKVUv12gikOg=="
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "functionResponse": {
+                    "name": "get_weather",
+                    "response": {
+                      "temperature": 18,
+                      "condition": "sunny"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "The weather in Shanghai"
+                  },
+                  {
+                    "text": " today is sunny with a temperature of 18°C.",
+                    "thoughtSignature": "EqMBCqABAVjVB3ut6rqiRJZREixvPLcScLGgxIec+ldk8Z3AFtMwyi+naym9Kd2ySSkKnAWeDpwbCB4hVa9PVtn44Fy3WB1nGa9ENjcBzY6Jp/+P04x2DQRLWxSOHs/qTF0VYzB3oJJH6kg5oD0Y4kvr912ucxhHNm1cOoRZn3EqnJpD0gRqgV+9JrW8opCUJmFnHUtLDLUHC1kYrrjYTqGuHmU0Fw=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 94,
+            "candidatesTokenCount": 17,
+            "totalTokenCount": 111,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 94
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "I20ra-asLYqx1e8PrdOToA0"
+        }
+      },
+      "recorded_duration_ms": 1244.439,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-03_r2_function_response_sync",
+        "seq_no": 1993,
+        "group_key": "s3_tools--Gemini 工具调用次轮回传（保留 thoughtSignature）",
+        "group_title": "Gemini 工具调用次轮回传（保留 thoughtSignature）",
+        "name": "Gemini 工具调用次轮回传（保留 thoughtSignature）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:37:02Z",
+        "updated_at": "2026-12-23T06:41:40Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S3-04a_tool_none_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "What is the weather in Shanghai?"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "NONE"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "I do not have access to real-time weather information to tell you the current weather in Shanghai. Please check a weather website or app for the latest updates.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3sHfWVzuUDmqlWXQkAVy8/en9ez1vL9VJwOFBnBCO+sbYztEBRf/kULw0YS9YHZfN/9jh5vLHh/FHqQ83RZGQUxz61mqo0dNmwRLwGDy6FGJiCsiCyEU1r8IRs42TRV5qUES/Ry6JQ7idJgUPCZbYH5I0QLZzri7Oh+MNfxpvMrghTFfCImCkyFEwqb5e9qqz0hNNyxzJu8Q8bHKSA="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 58,
+            "candidatesTokenCount": 32,
+            "totalTokenCount": 90,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 58
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "bm4ra6qyFI6XosUPsvLwmQU"
+        }
+      },
+      "recorded_duration_ms": 1233.023,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-04a_tool_none_sync",
+        "seq_no": 2006,
+        "group_key": "s3_tools--Gemini 工具调用 NONE 禁调（同步）",
+        "group_title": "Gemini 工具调用 NONE 禁调（同步）",
+        "name": "Gemini 工具调用 NONE 禁调（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:47:11Z",
+        "updated_at": "2026-12-23T06:47:11Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S3-04b_tool_any_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「工具调用流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Tell me the weather in Shenzhen."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING",
+                        "description": "City name"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"functionCall\": {\"name\": \"get_weather\",\"args\": {\"city\": \"Shenzhen\"},\"id\": \"call_7309910108975672663\"},\"thoughtSignature\": \"EqQBCqEBAVjVB3siYIhKWIkOmwD7jE4yHpEKyFvIjbE8FdPswYylqn8Q9TMJHB7rn95gkI4RsnMpAEDMnTeDRcHAPQf2yP6w7m1gPWiw0YeJLo9QeggMuR+0WDV8Irl08UXBSpWmYD0yd8E/BvXLI4VqKNteISjsKN8z5Bq3AsFEEyxMu+IpmFReRZpjynqXNDUfc1VzLstc5gMiTcIJagQNHecPHnY=\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 58,\"candidatesTokenCount\": 17,\"totalTokenCount\": 75,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 58}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"e24ra5OIM4TJrfcP48D0gAU\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 58,\"candidatesTokenCount\": 17,\"totalTokenCount\": 75,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 58}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"e24ra5OIM4TJrfcP48D0gAU\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1076.649,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-04b_tool_any_stream",
+        "seq_no": 2007,
+        "group_key": "s3_tools--Gemini 工具调用 ANY 必调（流式）",
+        "group_title": "Gemini 工具调用 ANY 必调（流式）",
+        "name": "Gemini 工具调用 ANY 必调（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:47:24Z",
+        "updated_at": "2026-12-23T06:47:24Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S3-05_tool_parallel_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_time"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Check both the current weather and local time in Tokyo."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                },
+                {
+                  "name": "get_time",
+                  "description": "Query current local time for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "AUTO"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Tokyo"
+                      },
+                      "id": "call_6766054593079080498"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3tEvqa1/lG5BZDs20I9K38sH6pWFVpzmi8ZZpbCtywyhzfz+rtBxS6fO7hyRSPLU3Rw8I33DETbBt7Cs9li160aoEbCvDjZt37ezDatOV0aZyPyVWVuy5ryaJmcIGQaVBcn7bN1ZqJD5WloFEtrWTO/6YLB/p/TL7g/Nff8LsBfuXq6U7Et8pBtCp88YJse0zZqZ3ThnoNZ7f3gh2k="
+                  },
+                  {
+                    "functionCall": {
+                      "name": "get_time",
+                      "args": {
+                        "city": "Tokyo"
+                      },
+                      "id": "call_6766054593079082147"
+                    }
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 99,
+            "candidatesTokenCount": 32,
+            "totalTokenCount": 131,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 99
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "iW4ra9ieFNu1vr0P6Jeo8A4"
+        }
+      },
+      "recorded_duration_ms": 5504.587,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-05_tool_parallel_sync",
+        "seq_no": 2008,
+        "group_key": "s3_tools--Gemini 并行多工具调用（同步）",
+        "group_title": "Gemini 并行多工具调用（同步）",
+        "name": "Gemini 并行多工具调用（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:47:42Z",
+        "updated_at": "2026-12-23T06:47:42Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S3-06_tool_any_allowed_names_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_time"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Tell me about Tokyo."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Query current weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                },
+                {
+                  "name": "get_time",
+                  "description": "Query current local time for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY",
+              "allowedFunctionNames": [
+                "get_weather"
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Tokyo"
+                      },
+                      "id": "call_14855490890783314651"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3sv79so++vWHA/uGTouxjK1uoacnbEXSG/dC+rLkRvk1FP0kV9PyOw5i1z+aGpcmutKFPVmFFbLeoTfoEt1whXTkifNUksphymXIgVgus8iMEsTkBwe2nOAw3A37LVJvMvUVqxhVWkrAnXrY68BT1S7LVhaHYYvys7PHFnQm3KwmE7wuGWSjh3YdJVTO1edbbOyDpd99YigGSln9Io="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 93,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 109,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 93
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "lm4ra7eeMve-1e8P67mN6Ag"
+        }
+      },
+      "recorded_duration_ms": 1614.888,
+      "studio": {
+        "id": "google-gemini--gemini--s3_tools--S3-06_tool_any_allowed_names_sync",
+        "seq_no": 2009,
+        "group_key": "s3_tools--Gemini 指定函数名必调 allowedFunctionNames（同步）",
+        "group_title": "Gemini 指定函数名必调 allowedFunctionNames（同步）",
+        "name": "Gemini 指定函数名必调 allowedFunctionNames（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:47:52Z",
+        "updated_at": "2026-12-23T06:47:52Z"
+      }
+    }
+  ]
+}

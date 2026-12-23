@@ -1122,10 +1122,41 @@
   flex-shrink: 0;
 }
 
-.group-providers-cell {
+.group-providers-cell,
+.group-protocols-cell {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 4px;
+  white-space: nowrap;
+}
+
+.pill.pill-provider-compact,
+.pill.pill-proto-compact {
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill.pill-overflow-count {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong, #cbd5e1);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pill.pill-overflow-count:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
 }
 
 .group-protocols-text {

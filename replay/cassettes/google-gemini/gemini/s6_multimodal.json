@@ -1,0 +1,864 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "google-gemini/gemini/s6_multimodal",
+  "description": "google-gemini cassette",
+  "recorded_at": "2026-12-23T06:35:55Z",
+  "upstream_profile": "gemini",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S6-01a_inline_image_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「多模态图片同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "List the 4 colors in this image concisely."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 256
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Red, green, blue, yellow.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uZPewB+GVzK9sYeWJnmsdRW4FJDNhJERTOMieoENEIQEGZV8R+/Us1MHFZpgsgqxdMFuNk8z548tyjvXkshpJdARodsKPmZLDBZWRG6CloI6OrhwUa0Iplk5XWWHvMRAD4JqdvwS1yT4nwRKKCRThAu1BcqmHt1nGB/tcRV+CCtlMBb9KfJlkF9dXQ6i5Dd8J0VXva8ikqeUmqB3Y="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 1100,
+            "candidatesTokenCount": 8,
+            "totalTokenCount": 1108,
+            "promptTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 1089
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 11
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "4Gwra9PkDuDw2roPlv3S8As"
+        }
+      },
+      "recorded_duration_ms": 1863.568,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-01a_inline_image_sync",
+        "seq_no": 1988,
+        "group_key": "s6_multimodal--Gemini 内联 Base64 图片（同步）",
+        "group_title": "Gemini 内联 Base64 图片（同步）",
+        "name": "Gemini 内联 Base64 图片（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:35:55Z",
+        "updated_at": "2026-12-23T06:40:33Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S6-01b_inline_image_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「多模态图片流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "List the 4 colors in this image concisely."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 256
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Red, green,\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1100,\"candidatesTokenCount\": 4,\"totalTokenCount\": 1104,\"promptTokensDetails\": [{\"modality\": \"IMAGE\",\"tokenCount\": 1089},{\"modality\": \"TEXT\",\"tokenCount\": 11}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"7Wwra4b7K5qs0-kPkJyEwQ0\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" blue, yellow.\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1100,\"candidatesTokenCount\": 8,\"totalTokenCount\": 1108,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 11},{\"modality\": \"IMAGE\",\"tokenCount\": 1089}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"7Wwra4b7K5qs0-kPkJyEwQ0\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3tUGHFGriU3dQGEFPyWR71BJvar6Ppczqgld3AIn/GTutxtJJiYjzJ7fuFcy61z+wpwywI+q9GMD7QPSXPAFPXJioHwhE0OwP/s4Okz3RWwThY50WbHLkOHi8EMApJt0sCyAQrzu1vgEZnKw+nTdblDRdVvFUS87NjdgmlDCt58D8Sw8vL+sfns0cDY1H3x3vbbA2IlnL/hGvT+ba0=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1100,\"candidatesTokenCount\": 8,\"totalTokenCount\": 1108,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 11},{\"modality\": \"IMAGE\",\"tokenCount\": 1089}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"7Wwra4b7K5qs0-kPkJyEwQ0\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 4182.851,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-01b_inline_image_stream",
+        "seq_no": 1989,
+        "group_key": "s6_multimodal--Gemini 内联 Base64 图片（流式）",
+        "group_title": "Gemini 内联 Base64 图片（流式）",
+        "name": "Gemini 内联 Base64 图片（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:36:09Z",
+        "updated_at": "2026-12-23T06:40:49Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S6-02a_multi_image_sync",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「多模态图片同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Compare the colors of image 1 and image 2 concisely."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAATUlEQVR42u3PQQkAAAgEsIto/zJeBN/CYAWWzP4mICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHAp2cXxLWip8BcAAAAASUVORK5CYII="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 192
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Image 1 features four colors (red, green, blue, and yellow), while image 2 is entirely a single shade of blue.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3vDMQPTVyuZxChFUHsEPKSiu0etXkExdo3QJGveG9SEOX0UonYEqegUvR9AhOIX7rbeCi8oNxfr6nG////GLHOSBoNqrLMg5dt93AhTt6HNlrFOSJK6df5fRda90ax8HG50+5S7Rc5neb5M+8gb6L1/KlM/VytS/+7L3y/q2cS7dfw1Xcc8uNIaH+SUDbC5H3FK/Lu30Lus/6BRgL4="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 2192,
+            "candidatesTokenCount": 28,
+            "totalTokenCount": 2220,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              },
+              {
+                "modality": "IMAGE",
+                "tokenCount": 2178
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "v24ra6fsFIGT0-kPv_WC4As"
+        }
+      },
+      "recorded_duration_ms": 1512.479,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-02a_multi_image_sync",
+        "seq_no": 2012,
+        "group_key": "s6_multimodal--Gemini 双图对比 inlineData（同步）",
+        "group_title": "Gemini 双图对比 inlineData（同步）",
+        "name": "Gemini 双图对比 inlineData（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "candidates",
+            "label": "包含 candidates 候选列表",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_exists",
+            "target": "usageMetadata",
+            "label": "包含 usageMetadata 用量统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:48:32Z",
+        "updated_at": "2026-12-23T06:48:32Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S6-02b_multi_image_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「多模态图片流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Compare the colors of image 1 and image 2 concisely."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAATUlEQVR42u3PQQkAAAgEsIto/zJeBN/CYAWWzP4mICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHAp2cXxLWip8BcAAAAASUVORK5CYII="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 192
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Image 1 contains four distinct colors (red, green, blue, and yellow) divided into four\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 2192,\"candidatesTokenCount\": 20,\"totalTokenCount\": 2212,\"promptTokensDetails\": [{\"modality\": \"IMAGE\",\"tokenCount\": 2178},{\"modality\": \"TEXT\",\"tokenCount\": 14}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"zG4ra4emM4_N1e8PzsaViQQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" quadrants, whereas Image 2 consists of a single solid blue color.\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 2192,\"candidatesTokenCount\": 34,\"totalTokenCount\": 2226,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 14},{\"modality\": \"IMAGE\",\"tokenCount\": 2178}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"zG4ra4emM4_N1e8PzsaViQQ\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3sdmlb9yGsAClS5Hti0fEL+Pai3GcxBOm2fWndweTpjNAZ+XkJRlpyLzX0HqHYTI6mXvwYhWOYdGvYZlYwnlORt8QV77CVCzOrG84D06DmFR3DJbM5jPL/+6u+3LRyZUqbQH+n2TwLB/wh1dyWbr9WXIIbDQ3RgP2ZoDtynDUQQ+a032OqyEkyIxVBlPj7lS6/OZhN+2V5VXD0UU7Q=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 2192,\"candidatesTokenCount\": 34,\"totalTokenCount\": 2226,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 14},{\"modality\": \"IMAGE\",\"tokenCount\": 2178}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"zG4ra4emM4_N1e8PzsaViQQ\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1977.681,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-02b_multi_image_stream",
+        "seq_no": 2013,
+        "group_key": "s6_multimodal--Gemini 双图对比 inlineData（流式）",
+        "group_title": "Gemini 双图对比 inlineData（流式）",
+        "name": "Gemini 双图对比 inlineData（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:48:46Z",
+        "updated_at": "2026-12-23T06:48:46Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S6-03_image_thinking_high_stream",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:streamGenerateContent），验证「深度思考流式对话」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent",
+        "query": "alt=sse",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Identify each quadrant color and describe the layout."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 512,
+            "thinkingConfig": {
+              "thinkingLevel": "HIGH",
+              "includeThoughts": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Based on the image provided,\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 6,\"totalTokenCount\": 1425,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 10},{\"modality\": \"IMAGE\",\"tokenCount\": 1089}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" here is the identification of each quadrant color and the layout:\\n\\n**Layout:** \\nThe image is arranged in a standard\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 31,\"totalTokenCount\": 1450,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 10},{\"modality\": \"IMAGE\",\"tokenCount\": 1089}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" 2x2 grid (four quadrants), divided evenly by a vertical line down the center and a horizontal line across the middle\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 56,\"totalTokenCount\": 1475,\"promptTokensDetails\": [{\"modality\": \"IMAGE\",\"tokenCount\": 1089},{\"modality\": \"TEXT\",\"tokenCount\": 10}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \".\\n\\n**Quadrant Colors:**\\n*   **Top-Left:** Red\\n*   **Top-Right:** Green\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 80,\"totalTokenCount\": 1499,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 10},{\"modality\": \"IMAGE\",\"tokenCount\": 1089}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n*   **Bottom-Left:** Blue\\n*   **Bottom-Right:** Yellow\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 98,\"totalTokenCount\": 1517,\"promptTokensDetails\": [{\"modality\": \"IMAGE\",\"tokenCount\": 1089},{\"modality\": \"TEXT\",\"tokenCount\": 10}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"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\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1099,\"candidatesTokenCount\": 98,\"totalTokenCount\": 1517,\"promptTokensDetails\": [{\"modality\": \"IMAGE\",\"tokenCount\": 1089},{\"modality\": \"TEXT\",\"tokenCount\": 10}],\"thoughtsTokenCount\": 320,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"2m4ra_KbFKaj9tMP9q3r4Qs\"}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 6817.913,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-03_image_thinking_high_stream",
+        "seq_no": 2014,
+        "group_key": "s6_multimodal--Gemini 多模态 × HIGH 思考强度（流式）",
+        "group_title": "Gemini 多模态 × HIGH 思考强度（流式）",
+        "name": "Gemini 多模态 × HIGH 思考强度（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "image_url.url",
+          "violation": "不可达 404 图片链接"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "传输格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "text_contains",
+            "expected": "candidates",
+            "label": "SSE 包含 candidates 块",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "text_contains",
+            "expected": "usageMetadata",
+            "label": "SSE 包含 usageMetadata",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:49:05Z",
+        "updated_at": "2026-12-23T06:49:05Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S6-04_image_effort_none_sync",
+      "description": "来自 google-gemini 的真实负例实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「多模态图片同步对话」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "thinkingConfig",
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "List the 4 colors concisely."
+                },
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 128,
+            "thinkingConfig": {
+              "thinkingBudget": 0
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "error": {
+            "code": 400,
+            "message": "Request contains an invalid argument.",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      },
+      "recorded_duration_ms": 244.672,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-04_image_effort_none_sync",
+        "seq_no": 2015,
+        "group_key": "s6_multimodal--Gemini 多模态 × 关闭思考（同步）",
+        "group_title": "Gemini 多模态 × 关闭思考（同步）",
+        "name": "Gemini 多模态 × 关闭思考（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 Google error 错误对象",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:49:11Z",
+        "updated_at": "2026-12-23T06:49:11Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S6-05_tool_response_image_sync",
+      "description": "来自 google-gemini 的真实负例实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:generateContent），验证「工具调用同步对话」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_snapshot"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Inspect the snapshot returned by the camera tool."
+                }
+              ]
+            },
+            {
+              "role": "model",
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_snapshot",
+                    "args": {
+                      "cam": "north"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "functionResponse": {
+                    "name": "get_snapshot",
+                    "response": {
+                      "status": "ok"
+                    },
+                    "parts": [
+                      {
+                        "inlineData": {
+                          "mimeType": "image/png",
+                          "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAVUlEQVR42u3PMQ0AMAwDsPBHNhDj0mLokc+SCTiTVOWVCQgICAgICAgICAgICAgICAgICAgICAictQvzUyUgICAgICAgICAgICAgICAgICAgICAgcLZJdYUPNO2OMwAAAABJRU5ErkJggg=="
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_snapshot",
+                  "description": "Take snapshot",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "cam": {
+                        "type": "STRING"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 192
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "error": {
+            "code": 400,
+            "message": "Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:get_snapshot` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      },
+      "recorded_duration_ms": 356.81,
+      "studio": {
+        "id": "google-gemini--gemini--s6_multimodal--S6-05_tool_response_image_sync",
+        "seq_no": 2016,
+        "group_key": "s6_multimodal--Gemini 工具结果携图 functionResponse+inlineData（同步）",
+        "group_title": "Gemini 工具结果携图 functionResponse+inlineData（同步）",
+        "name": "Gemini 工具结果携图 functionResponse+inlineData（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 Google error 错误对象",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:49:25Z",
+        "updated_at": "2026-12-23T06:49:25Z"
+      }
+    }
+  ]
+}

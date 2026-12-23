@@ -1,0 +1,1137 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "google-gemini/gemini/s8_auxiliary",
+  "description": "google-gemini cassette",
+  "recorded_at": "2026-12-23T06:34:34Z",
+  "upstream_profile": "gemini",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S8-01a_list_models",
+      "description": "验证模型列表查询接口（GET /v1/models 等）返回可用模型清单的完整响应结构。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1beta/models",
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "models": [
+            {
+              "name": "models/gemini-2.5-flash-preview-tts",
+              "version": "gemini-2.5-flash-exp-tts-2025-05-19",
+              "displayName": "Gemini 2.5 Flash Preview TTS",
+              "description": "Gemini 2.5 Flash Preview TTS",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 16384,
+              "supportedGenerationMethods": [
+                "countTokens",
+                "generateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-2.5-pro-preview-tts",
+              "version": "gemini-2.5-pro-preview-tts-2025-05-19",
+              "displayName": "Gemini 2.5 Pro Preview TTS",
+              "description": "Gemini 2.5 Pro Preview TTS",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 16384,
+              "supportedGenerationMethods": [
+                "countTokens",
+                "generateContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemma-4-26b-a4b-it",
+              "version": "001",
+              "displayName": "Gemma 4 26B A4B IT",
+              "description": "Gemma 4 26B A4B IT",
+              "inputTokenLimit": 262144,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemma-4-31b-it",
+              "version": "001",
+              "displayName": "Gemma 4 31B IT",
+              "description": "Gemma 4 31B IT",
+              "inputTokenLimit": 262144,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-flash-latest",
+              "version": "Gemini Flash Latest",
+              "displayName": "Gemini Flash Latest",
+              "description": "Latest release of Gemini Flash",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-flash-lite-latest",
+              "version": "Gemini Flash-Lite Latest",
+              "displayName": "Gemini Flash-Lite Latest",
+              "description": "Latest release of Gemini Flash-Lite",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-pro-latest",
+              "version": "Gemini Pro Latest",
+              "displayName": "Gemini Pro Latest",
+              "description": "Latest release of Gemini Pro",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-pro",
+              "version": "2.5",
+              "displayName": "Gemini 2.5 Pro",
+              "description": "Stable release (June 17th, 2025) of Gemini 2.5 Pro",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-flash",
+              "version": "001",
+              "displayName": "Gemini 2.5 Flash",
+              "description": "Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-flash-lite",
+              "version": "001",
+              "displayName": "Gemini 2.5 Flash-Lite",
+              "description": "Stable version of Gemini 2.5 Flash-Lite, released in July of 2025",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-flash-image",
+              "version": "2.0",
+              "displayName": "Nano Banana",
+              "description": "Gemini 2.5 Flash Preview Image",
+              "inputTokenLimit": 32768,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1
+            },
+            {
+              "name": "models/gemini-3-flash-preview",
+              "version": "3-flash-preview-12-2025",
+              "displayName": "Gemini 3 Flash Preview",
+              "description": "Gemini 3 Flash Preview",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-pro-preview",
+              "version": "3.1-pro-preview-01-2026",
+              "displayName": "Gemini 3.1 Pro Preview",
+              "description": "Gemini 3.1 Pro Preview",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-pro-preview-customtools",
+              "version": "3.1-pro-preview-01-2026",
+              "displayName": "Gemini 3.1 Pro Preview Custom Tools",
+              "description": "Gemini 3.1 Pro Preview optimized for custom tool usage",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-lite-preview",
+              "version": "3.1-flash-lite-preview-03-2026",
+              "displayName": "Gemini 3.1 Flash Lite Preview",
+              "description": "Gemini 3.1 Flash Lite Preview",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-lite",
+              "version": "3.1-flash-lite-05-2026",
+              "displayName": "Gemini 3.1 Flash Lite",
+              "description": "Gemini 3.1 Flash Lite",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3-pro-image-preview",
+              "version": "3.0",
+              "displayName": "Nano Banana Pro",
+              "description": "Gemini 3 Pro Image Preview",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3-pro-image",
+              "version": "3.0",
+              "displayName": "Nano Banana Pro",
+              "description": "Gemini 3 Pro Image",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/nano-banana-pro-preview",
+              "version": "3.0",
+              "displayName": "Nano Banana Pro",
+              "description": "Gemini 3 Pro Image Preview",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-image-preview",
+              "version": "3.0",
+              "displayName": "Nano Banana 2",
+              "description": "Gemini 3.1 Flash Image Preview.",
+              "inputTokenLimit": 65536,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-image",
+              "version": "3.0",
+              "displayName": "Nano Banana 2",
+              "description": "Gemini 3.1 Flash Image.",
+              "inputTokenLimit": 65536,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-lite-image",
+              "version": "3.0",
+              "displayName": "Nano Banana 2 Lite",
+              "description": "Gemini 3.1 Flash Lite Image.",
+              "inputTokenLimit": 65536,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-nano-banana-2.1",
+              "version": "3.0",
+              "displayName": "Nano Banana 2.1",
+              "description": "Gemini Nano Banana 2.1.",
+              "inputTokenLimit": 65536,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-nano-banana-3",
+              "version": "3.0",
+              "displayName": "Nano Banana 3",
+              "description": "Gemini Nano Banana 3.",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 1,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.5-flash",
+              "version": "3.5-flash-05-2026",
+              "displayName": "Gemini 3.5 Flash",
+              "description": "Gemini 3.5 Flash",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.5-flash-lite",
+              "version": "3.5-flash-lite-07-2026",
+              "displayName": "Gemini 3.5 Flash Lite",
+              "description": "Gemini 3.5 Flash Lite",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-omni-flash-preview",
+              "version": "001",
+              "displayName": "Gemini Omni Flash Preview",
+              "description": "Gemini Omni Flash Preview",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-omni-1.1-flash",
+              "version": "001",
+              "displayName": "Gemini Omni 1.1 Flash",
+              "description": "Gemini Omni 1.1 Flash",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-omni-1.2-flash",
+              "version": "001",
+              "displayName": "Gemini Omni 1.2 Flash",
+              "description": "Gemini Omni 1.2 Flash",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.5-transcribe",
+              "version": "3.5-transcribe-08-2026",
+              "displayName": "Gemini 3.5 Transcribe",
+              "description": "Gemini 3.5 Transcribe",
+              "inputTokenLimit": 98304,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-3.6-flash",
+              "version": "3.6-flash-07-2026",
+              "displayName": "Gemini 3.6 Flash",
+              "description": "Gemini 3.6 Flash",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.7-flash",
+              "version": "3.7-flash-08-2026",
+              "displayName": "Gemini 3.7 Flash",
+              "description": "Gemini 3.7 Flash",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.8-flash",
+              "version": "3.0",
+              "displayName": "Gemini 3.8 Flash",
+              "description": "Gemini 3.8 Flash",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-argon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Argon",
+              "description": "Gemini 4 Argon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-carbon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Carbon",
+              "description": "Gemini 4 Carbon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 32768,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-hydrogen",
+              "version": "3.0",
+              "displayName": "Gemini 4 Hydrogen",
+              "description": "Gemini 4 Hydrogen",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-neon",
+              "version": "3.0",
+              "displayName": "Gemini 4 Neon",
+              "description": "Gemini 4 Neon",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-helium",
+              "version": "3.0",
+              "displayName": "Gemini Helium",
+              "description": "Gemini Helium",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-4-helium",
+              "version": "3.0",
+              "displayName": "Gemini 4 Helium",
+              "description": "Gemini 4 Helium",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/lyria-3-clip-preview",
+              "version": "lyria-3-clip-preview",
+              "displayName": "Lyria 3 Clip Preview",
+              "description": "Lyria 3 30s model Preview",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/lyria-3-pro-preview",
+              "version": "lyria-3-pro-preview",
+              "displayName": "Lyria 3 Pro Preview",
+              "description": "Lyria 3 Pro Preview",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/lyria-3.5",
+              "version": "3.5",
+              "displayName": "Lyria 3.5",
+              "description": "Music Generation model",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/lyria-4",
+              "version": "4.0",
+              "displayName": "Lyria 4",
+              "description": "Music Generation model",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-3.1-flash-tts-preview",
+              "version": "3.1-flash-tts-preview",
+              "displayName": "Gemini 3.1 Flash TTS Preview",
+              "description": "Gemini 3.1 Flash TTS Preview",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 16384,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-3.8-flash-tts",
+              "version": "3.8-flash-tts",
+              "displayName": "Gemini 3.8 Flash TTS",
+              "description": "Gemini 3.8 Flash TTS",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 16384,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-3.8-flash-lite-tts",
+              "version": "3.8-flash-lite-tts",
+              "displayName": "Gemini 3.8 Flash Lite TTS",
+              "description": "Gemini 3.8 Flash Lite TTS",
+              "inputTokenLimit": 8192,
+              "outputTokenLimit": 16384,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/gemini-robotics-er-2-preview",
+              "version": "2-preview",
+              "displayName": "Gemini Robotics-ER 2 Preview",
+              "description": "Gemini Robotics-ER 2 Preview",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens",
+                "createCachedContent",
+                "batchGenerateContent"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-2.5-computer-use-preview-10-2025",
+              "version": "Gemini 2.5 Computer Use Preview 10-2025",
+              "displayName": "Gemini 2.5 Computer Use Preview 10-2025",
+              "description": "Gemini 2.5 Computer Use Preview 10-2025",
+              "inputTokenLimit": 131072,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2,
+              "thinking": true
+            },
+            {
+              "name": "models/gemini-transcribe-1",
+              "version": "gemini-transcribe-1",
+              "displayName": "Gemini Transcribe 1",
+              "description": "Gemini Transcribe 1",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 262144,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ],
+              "temperature": 1,
+              "topP": 0.95,
+              "topK": 64,
+              "maxTemperature": 2
+            },
+            {
+              "name": "models/antigravity-preview-05-2026",
+              "version": "0.1",
+              "displayName": "Antigravity Agent Preview",
+              "description": "Preview release of Antigravity Agent (05-2026)",
+              "inputTokenLimit": 1048576,
+              "outputTokenLimit": 65536,
+              "supportedGenerationMethods": [
+                "generateContent",
+                "countTokens"
+              ]
+            }
+          ],
+          "nextPageToken": "CiJtb2RlbHMvYW50aWdyYXZpdHktcHJldmlldy0wNS0yMDI2"
+        }
+      },
+      "recorded_duration_ms": 547.876,
+      "studio": {
+        "id": "google-gemini--gemini--s8_auxiliary--S8-01a_list_models",
+        "seq_no": 1982,
+        "group_key": "s8_auxiliary--Gemini 查询可用模型列表",
+        "group_title": "Gemini 查询可用模型列表",
+        "name": "Gemini 查询可用模型列表",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "models",
+            "label": "模型列表 models 非空",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:34:34Z",
+        "updated_at": "2026-12-23T06:34:34Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S8-01b_get_model",
+      "description": "验证单模型查询接口的上游行为差异：直连 SGLang Worker 真实返回 200 模型详情，而 sgl-router 与火山方舟真实返回 404 空响应，用于测试网关探测降级容错。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1beta/models/gemini-3.5-flash-lite",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "name": "models/gemini-3.5-flash-lite",
+          "version": "3.5-flash-lite-07-2026",
+          "displayName": "Gemini 3.5 Flash Lite",
+          "description": "Gemini 3.5 Flash Lite",
+          "inputTokenLimit": 1048576,
+          "outputTokenLimit": 65536,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens",
+            "createCachedContent",
+            "batchGenerateContent"
+          ],
+          "temperature": 1,
+          "topP": 0.95,
+          "topK": 64,
+          "maxTemperature": 2,
+          "thinking": true
+        }
+      },
+      "recorded_duration_ms": 247.605,
+      "studio": {
+        "id": "google-gemini--gemini--s8_auxiliary--S8-01b_get_model",
+        "seq_no": 2019,
+        "group_key": "s8_auxiliary--Gemini 查询单个模型详情",
+        "group_title": "Gemini 查询单个模型详情",
+        "name": "Gemini 查询单个模型详情",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "name",
+            "label": "包含模型 name 字段",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:50:05Z",
+        "updated_at": "2026-12-23T06:50:05Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S8-02_count_tokens",
+      "description": "来自 google-gemini 的真实上游实录（Google Gemini POST /v1beta/models/gemini-3.5-flash-lite:countTokens），验证「录制场景同步对话」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P4_GEMINI_CONTENT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.5-flash-lite:countTokens",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Hello Gemini! How many tokens is this sentence?"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "headers": {
+          "Server": "scaffolding on HTTPServer2"
+        },
+        "json_body": {
+          "totalTokens": 11,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 11
+            }
+          ]
+        }
+      },
+      "recorded_duration_ms": 159.464,
+      "studio": {
+        "id": "google-gemini--gemini--s8_auxiliary--S8-02_count_tokens",
+        "seq_no": 2020,
+        "group_key": "s8_auxiliary--Gemini countTokens 计费预估",
+        "group_title": "Gemini countTokens 计费预估",
+        "name": "Gemini countTokens 计费预估",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "传输格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "totalTokens",
+            "label": "包含 totalTokens 计数",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "gemini",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:50:19Z",
+        "updated_at": "2026-12-23T06:50:19Z"
+      }
+    }
+  ]
+}

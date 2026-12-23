@@ -10,7 +10,7 @@
       "seq": 1,
       "case_id": "S7-01a_context_overflow_sync",
       "description": "Responses max_output_tokens=300000 overflow (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-01a_context_overflow_sync）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-01a_context_overflow_sync）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -184,14 +184,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:09Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 2,
       "case_id": "S7-01b_context_overflow_stream",
       "description": "Responses max_output_tokens=300000 overflow (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-01b_context_overflow_stream）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-01b_context_overflow_stream）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "SSE",
@@ -352,14 +352,14 @@
           "sse"
         ],
         "created_at": "2026-12-23T06:21:25Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 3,
       "case_id": "S7-01_nonexistent_model",
       "description": "Responses nonexistent model (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, code: 2013, msg: invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, code: 2013, msg: invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -449,14 +449,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:25Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 4,
       "case_id": "S7-02b_nonexistent_model_stream",
       "description": "Responses nonexistent model (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, code: 2013, msg: invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, code: 2013, msg: invalid params, unknown model 'nonexistent-diag-model-xyz' (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -546,14 +546,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:25Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 5,
       "case_id": "S7-02_invalid_temperature",
       "description": "Responses temperature=99.0 validation (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-02_invalid_temperature）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-02_invalid_temperature）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -728,14 +728,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:33Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 6,
       "case_id": "S7-03b_invalid_temperature_stream",
       "description": "Responses temperature=99.0 validation (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-03b_invalid_temperature_stream）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-03b_invalid_temperature_stream）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "SSE",
@@ -897,14 +897,14 @@
           "sse"
         ],
         "created_at": "2026-12-23T06:21:34Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 7,
       "case_id": "S7-03c_invalid_reasoning_effort_stream",
       "description": "Responses invalid reasoning.effort enum (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, invalid reasoning_effort: \"ultra_invalid_enum\" (allowed: low, medium, high, xhigh, max) (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, invalid reasoning_effort: \"ultra_invalid_enum\" (allowed: low, medium, high, xhigh, max) (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -998,14 +998,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:34Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 8,
       "case_id": "S7-03_empty_input",
       "description": "Responses empty input array (sync)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1095,14 +1095,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:35Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 9,
       "case_id": "S7-04b_empty_input_stream",
       "description": "Responses empty input array (stream)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1192,14 +1192,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:35Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 10,
       "case_id": "S7-04c_orphan_function_call_output",
       "description": "Responses orphan function_call_output without prior function_call",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, messages is empty (2013)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1295,14 +1295,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:35Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 11,
       "case_id": "S7-04a_malformed_json",
       "description": "Responses truncated malformed JSON body",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: \"Syntax error at index 5）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: \"Syntax error at index 5）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1387,14 +1387,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:35Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 12,
       "case_id": "S7-05b_missing_required_input",
       "description": "Responses missing required input field",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: binding: expr_path=input）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: binding: expr_path=input）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1482,14 +1482,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:36Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 13,
       "case_id": "S7-04c_wrong_content_type",
       "description": "Responses wrong Content-Type: text/plain",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: binding: expr_path=model）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，Failed to parse or validate request parameters. Please check JSON field names, types and required fields: binding: expr_path=model）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1574,14 +1574,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:36Z",
-        "updated_at": "2026-12-23T06:21:54Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 14,
       "case_id": "S7-05_unknown_top_field",
       "description": "Responses unknown top-level field probe",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-05_unknown_top_field）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 对该边界/负例容忍并返回 HTTP 200（S7-05_unknown_top_field）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1731,14 +1731,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:37Z",
-        "updated_at": "2026-12-23T06:21:55Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 15,
       "case_id": "S7-06a_no_auth_header",
       "description": "Responses missing Authorization header (401)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1830,14 +1830,14 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:37Z",
-        "updated_at": "2026-12-23T06:21:55Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     },
     {
       "seq": 16,
       "case_id": "S7-06b_invalid_auth_header",
       "description": "Responses invalid API key probe (401)",
-      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
+      "note": "MiniMax 官方真实实录 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 401（JSON，login fail: Please carry the API secret key in the 'Authorization' field of the request header (1004)）",
       "track": "main_turn",
       "protocol": "P2_OPENAI_RESPONSES",
       "wire_format": "JSON",
@@ -1930,7 +1930,7 @@
           "json"
         ],
         "created_at": "2026-12-23T06:21:38Z",
-        "updated_at": "2026-12-23T06:21:55Z"
+        "updated_at": "2026-12-23T06:46:13Z"
       }
     }
   ]
