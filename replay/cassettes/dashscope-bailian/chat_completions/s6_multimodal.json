@@ -1,0 +1,2621 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/chat_completions/s6_multimodal",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:08:14Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S6-01a_image_base64_sync",
+      "description": "Single base64 PNG image understanding (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Name the colors in this 16x16 image briefly.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-7e7df412-a913-903e-a065-653be7bd83db",
+          "object": "chat.completion",
+          "created": 1797998892,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "reasoning_content": "Thinking Process:\n1.  **Analyze the Request:** The user wants a brief list of colors in the provided 16x16 image.\n2.  **Analyze the Image:**\n    *   The image is a simple 2x2 grid of solid color blocks.\n    *   Top-left block: Red.\n    *   Top-right block: Green.\n    *   Bottom-left block: Blue.\n    *   Bottom-right block: Yellow.\n3.  **Formulate the Output:** The user requested the colors \"briefly\".\n    *   Colors identified: Red, Green, Blue, Yellow.\n    *   Combine them into a short list.\n4.  **Final Review:** Does \"Red, green, blue, yellow\" accurately and briefly answer the prompt based on the image? Yes.",
+                "content": "Red, green, blue, yellow."
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 141,
+            "total_tokens": 330,
+            "completion_tokens": 189,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 66,
+              "text_tokens": 75
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 177,
+              "text_tokens": 11
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 2280.953,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-01a_image_base64_sync",
+        "seq_no": 951,
+        "group_key": "s6_multimodal--单张 Base64 图片理解（同步）",
+        "group_title": "单张 Base64 图片理解（同步）",
+        "name": "单张 Base64 图片理解（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:14Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S6-01b_image_base64_stream",
+      "description": "Single base64 PNG image understanding (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Name the colors in this 16x16 image briefly.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"model\":\"qwen3.8-flash\",\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"created\":1797998895,\"object\":\"chat.completion.chunk\",\"usage\":null,\"choices\":[{\"logprobs\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":null}]}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user wants the colors\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" named\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" briefly\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". The image is\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a 2\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"x2 grid of\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" colored\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" quadrants. Let\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" me look carefully.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\\nTop-left:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" red. Top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-right: green.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Bottom-left: blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". Bottom-right:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" yellow/g\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"old.\\n\\nThe\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" instruction is\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" to name\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" them\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" briefly. So\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" I should just list\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the colors. No\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" need for long\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" explanation\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". The response\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" must stand alone.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\\nI'll provide\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a concise list.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Red\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", green, blue\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", yellow.\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-8601b4ff-47cf-9e32-b6fe-0e01744724cb\",\"object\":\"chat.completion.chunk\",\"created\":1797998895,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":141,\"total_tokens\":240,\"completion_tokens\":99,\"prompt_tokens_details\":{\"cached_tokens\":0,\"image_tokens\":66,\"text_tokens\":75},\"completion_tokens_details\":{\"reasoning_tokens\":87,\"text_tokens\":11}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1454.514,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-01b_image_base64_stream",
+        "seq_no": 958,
+        "group_key": "s6_multimodal--单张 Base64 图片理解（流式）",
+        "group_title": "单张 Base64 图片理解（流式）",
+        "name": "单张 Base64 图片理解（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:08:16Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S6-02_image_url_sync",
+      "description": "Remote public image URL understanding (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Briefly describe what is in this image.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/dog_and_girl.jpeg"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-03533740-960b-9709-a3a1-c80ad0da39ba",
+          "object": "chat.completion",
+          "created": 1797998896,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "reasoning_content": "The user wants a brief description of the image. I need to identify the key elements: a woman, a dog, a beach setting, and the interaction between them. The lighting suggests sunset/golden hour. The dog appears to be a yellow Labrador wearing a harness, giving its paw to the woman who is sitting on the sand smiling. I should keep it concise as requested, capturing the main subject and mood without over-explaining. No need for elaborate structure—a short paragraph suffices.",
+                "content": "A young woman sits barefoot on a sandy beach at sunset, smiling as she shakes paws with a yellow Labrador Retriever wearing a colorful harness. Gentle waves roll in behind them, and warm golden light bathes the scene."
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 2573,
+            "total_tokens": 2724,
+            "completion_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560,
+              "image_tokens": 2503,
+              "text_tokens": 70
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 100,
+              "text_tokens": 50
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 2108.944,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-02_image_url_sync",
+        "seq_no": 963,
+        "group_key": "s6_multimodal--远程 URL 图片理解（同步）",
+        "group_title": "远程 URL 图片理解（同步）",
+        "name": "远程 URL 图片理解（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:18Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S6-02_image_url_stream",
+      "description": "Remote public image URL understanding (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Briefly describe what is in this image.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/dog_and_girl.jpeg"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"model\":\"qwen3.8-flash\",\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"created\":1797998898,\"object\":\"chat.completion.chunk\",\"usage\":null,\"choices\":[{\"logprobs\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":null}]}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user wants a brief\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" description.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" I need to capture\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the key elements:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a woman\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" and\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a dog on a\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" beach, the\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" interaction (\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"giving a high\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-five/p\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"aw), the setting\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" (s\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"unset/g\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"olden light\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\",\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" ocean waves), and\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the mood\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". Keep\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" it concise—one\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" or two sentences\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". Avoid\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" over-detail\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ing. The dog\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" looks\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" like a yellow\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Labrador wearing\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a harness. The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" woman is in\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a plaid shirt\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", sitting on\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the sand, smiling\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". The lighting\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" suggests\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" late\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" afternoon/s\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"unset. I'll\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" syn\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"thesize this\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" into a tight\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" description\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"A smiling\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" young woman in a\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" plaid shirt sits\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" on a sandy beach\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" at sunset\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", giving\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a \\\"high five\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\" to her\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" yellow Labrador,\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" who is wearing a\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" colorful harness.\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Gentle\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" ocean waves roll\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" in behind them,\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" bathed in warm\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" golden light.\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cf568361-57f9-9ea3-892f-7417c91e7406\",\"object\":\"chat.completion.chunk\",\"created\":1797998898,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":2573,\"total_tokens\":2737,\"completion_tokens\":164,\"prompt_tokens_details\":{\"cached_tokens\":2560,\"image_tokens\":2503,\"text_tokens\":70},\"completion_tokens_details\":{\"reasoning_tokens\":110,\"text_tokens\":53}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3128.678,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-02_image_url_stream",
+        "seq_no": 972,
+        "group_key": "s6_multimodal--远程 URL 图片理解（流式）",
+        "group_title": "远程 URL 图片理解（流式）",
+        "name": "远程 URL 图片理解（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:08:21Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S6-03_image_url_404",
+      "description": "Unreachable 404 image URL negative probe",
+      "note": "百炼 chat 真实上游返回 HTTP 400（JSON，code=invalid_parameter_error，Failed to download multimodal content）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Describe this image.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/nonexistent-mock-llm-404.png"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "error": {
+            "code": "invalid_parameter_error",
+            "param": null,
+            "message": "Failed to download multimodal content",
+            "type": "invalid_request_error"
+          },
+          "id": "chatcmpl-89f0eb7b-ad72-91fb-8981-992b8bbbfbae"
+        }
+      },
+      "recorded_duration_ms": 677.598,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-03_image_url_404",
+        "seq_no": 973,
+        "group_key": "s6_multimodal--不可达 404 图片链接错误返回",
+        "group_title": "不可达 404 图片链接错误返回",
+        "name": "不可达 404 图片链接错误返回",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "image_url.url",
+          "value": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/nonexistent-mock-llm-404.png",
+          "violation": "不可达 404 图片链接"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_parameter_error",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:22Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S6-04a_multi_image_sync",
+      "description": "Dual base64 PNG multi-image comparison (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Compare the colors in these two 16x16 images briefly.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGOQS3lGEmIY1TCqYfhqAACbSmgQwixgbwAAAABJRU5ErkJggg=="
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-60ea1ce7-80d6-97e9-b743-1cdaf9c7a6c7",
+          "object": "chat.completion",
+          "created": 1797998903,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "reasoning_content": "The user wants a brief comparison of colors in two 16x16 images. Let me look carefully at each.\n\nFirst image: It's divided into four quadrants. Top-left is red, top-right is green, bottom-left is blue, bottom-right is yellow/gold. So it's a four-color grid.\n\nSecond image: A single solid blue color filling the entire image.\n\nThe comparison should be brief. I should note the first has four distinct colors arranged in quadrants, the second is monochromatic blue. The blue in the second image appears similar in hue to the blue quadrant in the first image.\n\nI need to keep it concise. No need for elaborate structure. A short paragraph or a couple of lines.\n\nLet me make sure about the blue shade. First image bottom-left blue looks like a medium blue, second image is a similar royal/medium blue. They look comparable.\n\nFinal answer: brief.",
+                "content": "The first image is multicolored, split into four equal quadrants — red (top-left), green (top-right), blue (bottom-left), and yellow (bottom-right). The second image is monochromatic, filled entirely with a single solid blue. That blue closely matches the blue quadrant in the first image, but the second image lacks the red, green, and yellow present in the first. In short: four colors vs. one."
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 208,
+            "total_tokens": 495,
+            "completion_tokens": 287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 132,
+              "text_tokens": 76
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 193,
+              "text_tokens": 93
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 3208.686,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-04a_multi_image_sync",
+        "seq_no": 976,
+        "group_key": "s6_multimodal--单消息多张 Base64 图片联合理解",
+        "group_title": "单消息多张 Base64 图片联合理解",
+        "name": "单消息多张 Base64 图片联合理解",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:26Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S6-02_multi_image_stream",
+      "description": "Dual base64 PNG multi-image comparison (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Compare the colors in these two 16x16 images briefly.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGOQS3lGEmIY1TCqYfhqAACbSmgQwixgbwAAAABJRU5ErkJggg=="
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"model\":\"qwen3.8-flash\",\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"created\":1797998906,\"object\":\"chat.completion.chunk\",\"usage\":null,\"choices\":[{\"logprobs\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":null}]}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user wants a brief\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" comparison of colors\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" in two \",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"16x1\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"6 images. Let\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" me look carefully.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\\nFirst image:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" 2x2\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" grid\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" of quadrants.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" Top-left red\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", top-right green\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", bottom-left blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", bottom-right yellow\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" So four\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" distinct colors.\\n\\n\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Second image: a\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" single solid blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" color\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" filling\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the whole image\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" blue looks\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" like a vivid\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" medium\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" blue, similar to\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" quadrant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" in the first image\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\\n\\nComparison\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\": First\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" image is\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" multicolored (\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"red\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", green, blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", yellow), second\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" is mon\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ochromatic blue.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" The only\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" overlapping\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" color is blue\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". Brief\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" response\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" needed\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\\n\\nI'll\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" keep it concise.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"The\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" first image is mult\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"icolored,\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" split into four quadr\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ants—\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"red (\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"top-left\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"), green (top\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-right), blue (\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"bottom-left), and\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" yellow (bottom\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-right). The second\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" image is mon\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ochromatic, filled\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" entirely with a single\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" solid\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" blue. The only\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" color\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" they\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" share is blue\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" (\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"the second\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" image\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"'s fill\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" closely\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" matches the blue\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" quadrant of\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the first); the\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" red\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", green, and\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" yellow of the first\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" image are absent in\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the second.\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-d5c8c7a8-2c8d-9419-82b4-9db4fc7960c7\",\"object\":\"chat.completion.chunk\",\"created\":1797998906,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":208,\"total_tokens\":436,\"completion_tokens\":228,\"prompt_tokens_details\":{\"cached_tokens\":0,\"image_tokens\":132,\"text_tokens\":76},\"completion_tokens_details\":{\"reasoning_tokens\":134,\"text_tokens\":93}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2759.205,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-02_multi_image_stream",
+        "seq_no": 983,
+        "group_key": "s6_multimodal--多模态图片流式对话",
+        "group_title": "多模态图片流式对话",
+        "name": "多模态图片流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:08:29Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S6-04b_tool_output_image",
+      "description": "Tool result containing base64 image (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "capture_screen"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Take a screenshot and describe its colors.",
+              "role": "user"
+            },
+            {
+              "content": "",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{}",
+                    "name": "capture_screen"
+                  },
+                  "id": "call_img_01",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "Screenshot captured:",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "tool",
+              "tool_call_id": "call_img_01"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "tools": [
+            {
+              "function": {
+                "description": "Capture a screenshot",
+                "name": "capture_screen",
+                "parameters": {
+                  "properties": {},
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-c2e33a8f-57aa-91c3-af96-8e297f383a3d",
+          "object": "chat.completion",
+          "created": 1797998909,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "reasoning_content": "The user asked me to take a screenshot and describe its colors. The screenshot shows a 2x2 grid of four colored squares: red in the top-left, green in the top-right, blue in the bottom-left, and yellow in the bottom-right. This resembles the Google logo colors. I should describe these colors clearly.",
+                "content": "The screenshot shows a 2×2 grid of four solid-colored squares:\n\n- **Top-left:** Red\n- **Top-right:** Green\n- **Bottom-left:** Blue\n- **Bottom-right:** Yellow\n\nThe colors are bright and saturated, arranged in a pattern similar to the Google logo's color scheme (red, green, blue, and yellow). The background of the page around the grid appears white."
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 406,
+            "total_tokens": 560,
+            "completion_tokens": 154,
+            "prompt_tokens_details": {
+              "cached_tokens": 256,
+              "image_tokens": 66,
+              "text_tokens": 340
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 66,
+              "text_tokens": 87
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 2499.379,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-04b_tool_output_image",
+        "seq_no": 991,
+        "group_key": "s6_multimodal--工具返回结果携带图片内容块",
+        "group_title": "工具返回结果携带图片内容块",
+        "name": "工具返回结果携带图片内容块",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:31Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S6-04_tool_result_image_stream",
+      "description": "Tool result containing base64 image (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "capture_screen"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Take a screenshot and describe its colors.",
+              "role": "user"
+            },
+            {
+              "content": "",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{}",
+                    "name": "capture_screen"
+                  },
+                  "id": "call_img_01",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "Screenshot captured:",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "tool",
+              "tool_call_id": "call_img_01"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tools": [
+            {
+              "function": {
+                "description": "Capture a screenshot",
+                "name": "capture_screen",
+                "parameters": {
+                  "properties": {},
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"model\":\"qwen3.8-flash\",\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"created\":1797998912,\"object\":\"chat.completion.chunk\",\"usage\":null,\"choices\":[{\"logprobs\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":null}]}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" screenshot\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" displays\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a 2x\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"2 grid of four\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" colored\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" squares:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-left is red,\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" top-right is green\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", bottom-left is\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" blue, bottom\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-right is yellow.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" These are Google\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"'s brand\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" colors. I'll\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" describe the\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" colors.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"The screenshot shows\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a simple\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 2×2\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" grid of four\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" solid-colored squares:\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n\\n-\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" **Top-left:**\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Red —\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a warm, slightly\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" muted crimson\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" red\\n- **\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Top-right:** Green\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" — a medium grass\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" green\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n- **Bottom\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-left:** Blue —\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a vivid royal\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" blue\\n- **\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Bottom-right:** Yellow\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" — a bright\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" golden\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" yellow\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n\\nThese\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" are the classic Google\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" brand colors arranged\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" in a four\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-quadrant layout\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" each\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" occupying\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" an\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" equal quarter\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" of the image\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-96b65152-7e76-92fd-adaf-37a12176ed06\",\"object\":\"chat.completion.chunk\",\"created\":1797998912,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":406,\"total_tokens\":550,\"completion_tokens\":144,\"prompt_tokens_details\":{\"cached_tokens\":256,\"image_tokens\":66,\"text_tokens\":340},\"completion_tokens_details\":{\"reasoning_tokens\":47,\"text_tokens\":96}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2023.098,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-04_tool_result_image_stream",
+        "seq_no": 992,
+        "group_key": "s6_multimodal--工具调用流式对话",
+        "group_title": "工具调用流式对话",
+        "name": "工具调用流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:08:33Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S6-05a_base64_effort_none_sync",
+      "description": "Single base64 image + reasoning_effort=none (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "List the main colors in this 16x16 image briefly.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "reasoning_effort": "none",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-c0a08244-4343-9064-acd0-a2f1b1414c1a",
+          "object": "chat.completion",
+          "created": 1797998914,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Red, Green, Blue, Yellow"
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 106,
+            "total_tokens": 114,
+            "completion_tokens": 8,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 66,
+              "text_tokens": 40
+            },
+            "completion_tokens_details": {
+              "text_tokens": 8
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 657.08,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-05a_base64_effort_none_sync",
+        "seq_no": 993,
+        "group_key": "s6_multimodal--录制场景同步对话",
+        "group_title": "录制场景同步对话",
+        "name": "录制场景同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:08:34Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S6-05b_base64_effort_high_stream",
+      "description": "Single base64 image + reasoning_effort=high (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:high",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "Describe the quadrant color layout of this 16x16 image concisely.",
+                  "type": "text"
+                },
+                {
+                  "image_url": {
+                    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAKklEQVR4XmO4o6GBFWlsccOKGDCVjmrAQKRr0Ii6gxV9OKGBFY1qoIkGAIqgYxB8LVwUAAAAAElFTkSuQmCC"
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "reasoning_effort": "high",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"model\":\"qwen3.8-flash\",\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"created\":1797998915,\"object\":\"chat.completion.chunk\",\"usage\":null,\"choices\":[{\"logprobs\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":null}]}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user wants a concise\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" description of the quadrant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" color\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" layout of a \",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"16x1\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"6 image. Let\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" me look carefully\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" at the image.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\\nThe image is\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" divided into four equal\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" quadrants (\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-left, top-right\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", bottom-left,\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" bottom-right).\\n\\n\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-left: red\\n\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Top-right: green\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\nBottom-left:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" blue\\nBottom-right\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\": yellow\\n\\nI\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" need to describe\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" this concisely\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". The instruction says\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" to write\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" reasoning\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" in the same language\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" as the user\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"'s request (English\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"), and\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" the final answer\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" must stand alone.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\\nLet me consider\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" format\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" options:\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a sentence\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\",\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a list, or\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" a compact\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" grid notation\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". \\\"\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Concisely\\\"\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" suggests brev\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ity. A\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" simple\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" sentence\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" or a small\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" grid would\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" work. I'll\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" provide a clear\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", compact description\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\".\\n\\nI\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"'ll state\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" it\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" as: Top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-left red, top\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-right green, bottom\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-left blue, bottom\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-right yellow. Maybe\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" present\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" as a \",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"2x2 layout\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" for clarity.\\n\\n\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"Final answer should\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" be self\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"-contained.\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Top‑left\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\": red ·\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Top‑right:\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" green · Bottom‑\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"left: blue ·\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Bottom‑right:\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" yellow.\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n\\n\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"```\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\nRed\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" | Green\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n------+\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"------\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\nBlue\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  | Yellow\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n```\",\"reasoning_content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-37e462cd-509e-93e1-8217-2a04540ef675\",\"object\":\"chat.completion.chunk\",\"created\":1797998915,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":145,\"total_tokens\":388,\"completion_tokens\":243,\"prompt_tokens_details\":{\"cached_tokens\":0,\"image_tokens\":66,\"text_tokens\":79},\"completion_tokens_details\":{\"reasoning_tokens\":198,\"text_tokens\":44}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2939.982,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s6_multimodal--S6-05b_base64_effort_high_stream",
+        "seq_no": 994,
+        "group_key": "s6_multimodal--录制场景流式对话",
+        "group_title": "录制场景流式对话",
+        "name": "录制场景流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s6_multimodal",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:08:37Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1070 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/anthropic_messages/s5_cache",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:07:35Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S5-01a_cache_cold_sync",
+      "description": "Anthropic cache_control cold turn (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-sync-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-sync-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "The GOLDEN_FACT_CODE is MOCK_CACHE_ds-anth-sync-20261223.",
+              "type": "text"
+            }
+          ],
+          "id": "msg_b3bbb516-9f47-4668-a7d0-49191d89d137",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4091
+            },
+            "cache_creation_input_tokens": 4091,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 21,
+            "output_tokens": 22,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1519.427,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-01a_cache_cold_sync",
+        "seq_no": 892,
+        "group_key": "s5_cache--s5_01a_cache_cold_sync",
+        "group_title": "长前缀缓存首轮冷启动（同步）",
+        "name": "长前缀缓存首轮冷启动（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:35Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S5-01b_cache_control_warm_sync",
+      "description": "Anthropic cache_control warm turn (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Repeat the GOLDEN_FACT_CODE only.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-sync-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-sync-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-sync-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "MOCK_CACHE_ds-anth-sync-20261223",
+              "type": "text"
+            }
+          ],
+          "id": "msg_cb0e063e-acfd-446b-b04e-32ec7e4085d8",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4091,
+            "input_tokens": 21,
+            "output_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 4091
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 762.686,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-01b_cache_control_warm_sync",
+        "seq_no": 893,
+        "group_key": "s5_cache--s5_01b_cache_warm_sync",
+        "group_title": "长前缀缓存次轮热命中（同步）",
+        "name": "显式缓存控制次轮热命中（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:36Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S5-01c_cache_cold_stream",
+      "description": "Anthropic cache_control cold turn (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-stream-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-stream-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_c9ffa87e-82b5-4dbc-bc16-5b37414bcf8b\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"cache_creation\":{\"ephemeral_5m_input_tokens\":4091},\"output_tokens\":1,\"cache_creation_input_tokens\":4091,\"input_tokens\":21,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"Based\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" on the provided\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" technical\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" reference manual, the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" **\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"GOLDEN_FACT\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"_CODE** is:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\\n`\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"MOCK_CACHE_ds\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"-anth-stream-\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"2026\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"122\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"3`\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"cache_creation\":{\"ephemeral_5m_input_tokens\":4091},\"output_tokens\":37,\"cache_creation_input_tokens\":4091,\"input_tokens\":21,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1192.207,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-01c_cache_cold_stream",
+        "seq_no": 894,
+        "group_key": "s5_cache--长前缀缓存首轮冷启动（流式）",
+        "group_title": "长前缀缓存首轮冷启动（流式）",
+        "name": "长前缀缓存首轮冷启动（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:38Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S5-01c_cache_warm_stream",
+      "description": "Anthropic cache_control warm turn (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Repeat the GOLDEN_FACT_CODE only.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-stream-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-stream-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-stream-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_10c8cb5a-7077-4141-94b9-470cdecf5d9a\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"cache_creation\":{\"ephemeral_5m_input_tokens\":0},\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":21,\"cache_read_input_tokens\":4091}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"MO\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"CK_CACHE_ds-an\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"th-stream-2\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"0261\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"223\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"cache_creation\":{\"ephemeral_5m_input_tokens\":0},\"output_tokens\":16,\"cache_creation_input_tokens\":0,\"input_tokens\":21,\"cache_read_input_tokens\":4091,\"prompt_tokens_details\":{\"cached_tokens\":4091}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 935.689,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-01c_cache_warm_stream",
+        "seq_no": 895,
+        "group_key": "s5_cache--长前缀缓存次轮热命中（流式）",
+        "group_title": "长前缀缓存次轮热命中（流式）",
+        "name": "长前缀缓存次轮热命中（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:39Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S5-02_inc_turn1",
+      "description": "Anthropic incremental prefix cache Turn 1",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-inc-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "Based on the technical reference manual provided, the **GOLDEN_FACT_CODE** is:\n\n`MOCK_CACHE_ds-anth-inc-20261223`",
+              "type": "text"
+            }
+          ],
+          "id": "msg_ef7f9127-3fd7-4d7d-8c1d-aa0aa7ad6d98",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4091
+            },
+            "cache_creation_input_tokens": 4091,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 25,
+            "output_tokens": 37,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1384.741,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-02_inc_turn1",
+        "seq_no": 898,
+        "group_key": "s5_cache--三轮增量前缀缓存第 1 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 1 轮流式对话",
+        "name": "三轮增量前缀缓存第 1 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:40Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S5-02_inc_turn2",
+      "description": "Anthropic incremental prefix cache Turn 2",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "MOCK_CACHE_ds-anth-inc-20261223",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 2: How many sections are in the reference manual?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-inc-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "The reference manual contains **75** sections.",
+              "type": "text"
+            }
+          ],
+          "id": "msg_23a838c1-af17-48fb-bf9c-6f425f50f348",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4091,
+            "input_tokens": 68,
+            "output_tokens": 10,
+            "prompt_tokens_details": {
+              "cached_tokens": 4091
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 774.855,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-02_inc_turn2",
+        "seq_no": 900,
+        "group_key": "s5_cache--三轮增量前缀缓存第 2 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 2 轮流式对话",
+        "name": "三轮增量前缀缓存第 2 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:41Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S5-02_inc_turn3",
+      "description": "Anthropic incremental prefix cache Turn 3",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "MOCK_CACHE_ds-anth-inc-20261223",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 2: How many sections are in the reference manual?",
+              "role": "user"
+            },
+            {
+              "content": "There are 75 sections.",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 3: Confirm both GOLDEN_FACT_CODE and section count concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "CORPUS_SALT=ds-anth-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker ds-anth-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_ds-anth-inc-20261223\n",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "GOLDEN_FACT_CODE: MOCK_CACHE_ds-anth-inc-20261223; Sections: 75",
+              "type": "text"
+            }
+          ],
+          "id": "msg_0d927173-08b0-4e79-a5be-663cfd5fe4a3",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4091,
+            "input_tokens": 106,
+            "output_tokens": 27,
+            "prompt_tokens_details": {
+              "cached_tokens": 4091
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 728.682,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s5_cache--S5-02_inc_turn3",
+        "seq_no": 902,
+        "group_key": "s5_cache--三轮增量前缀缓存第 3 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 3 轮流式对话",
+        "name": "三轮增量前缀缓存第 3 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:42Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    }
+  ]
+}

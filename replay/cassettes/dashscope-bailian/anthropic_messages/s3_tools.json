@@ -1,0 +1,3894 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/anthropic_messages/s3_tools",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:06:55Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S3-01a_single_tool_sync",
+      "description": "Anthropic single tool call (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Check weather in Shanghai using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "User wants to check weather in Shanghai using the get_weather tool.",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_76636e8243ff44f8b7254af7",
+              "input": {
+                "city": "Shanghai"
+              },
+              "name": "get_weather",
+              "type": "tool_use"
+            }
+          ],
+          "id": "msg_b0595b01-c8d5-4106-8141-ee1bf495b36f",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "tool_use",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 330,
+            "output_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 900.506,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-01a_single_tool_sync",
+        "seq_no": 835,
+        "group_key": "s3_tools--单工具调用同步返回",
+        "group_title": "单工具调用同步返回",
+        "name": "单工具调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:55Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S3-01b_single_tool_stream",
+      "description": "Anthropic single tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Check weather in Beijing using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_676a802e-61ed-44b0-a107-6c8f3db80a25\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":330,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user wants\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me to check the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather in Beijing using\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the get_weather tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". This\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is a simple single\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_weather\",\"input\":{},\"id\":\"toolu_f2b56d1492254cb6bde533d9\",\"type\":\"tool_use\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"city\\\": \\\"Be\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"ijing\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":53,\"cache_creation_input_tokens\":0,\"input_tokens\":330,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 940.516,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-01b_single_tool_stream",
+        "seq_no": 838,
+        "group_key": "s3_tools--单工具调用参数流式增量返回",
+        "group_title": "单工具调用参数流式增量返回",
+        "name": "单工具调用参数流式增量返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:56Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S3-02_empty_args_tool_stream",
+      "description": "Anthropic zero-argument tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_server_time"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Call get_server_time to check current UTC time.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current UTC server timestamp (takes no parameters)",
+              "input_schema": {
+                "properties": {},
+                "type": "object"
+              },
+              "name": "get_server_time"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_ff0bb140-859b-46fb-b9e9-3a19cf8c93a1\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":314,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user wants\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me to call the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get_server_time tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". It\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s independent\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", no\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" other calls needed.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Just\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call it.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_server_time\",\"input\":{},\"id\":\"toolu_adcd18523648403e8e39a1ab\",\"type\":\"tool_use\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":42,\"cache_creation_input_tokens\":0,\"input_tokens\":314,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1226.496,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-02_empty_args_tool_stream",
+        "seq_no": 842,
+        "group_key": "s3_tools--无参工具调用流式返回",
+        "group_title": "无参工具调用流式返回",
+        "name": "无参工具调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:57Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S3-03_text_and_tool_mixed_stream",
+      "description": "Anthropic mixed text + tool_use (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "First briefly explain that you will check Hangzhou weather, then call get_weather for Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_dab3c377-2c5e-4e10-bc0d-ba478962481d\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":341,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need answer user:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"First briefly explain\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that you will check\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hangzhou weather,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then call get_weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for Hang\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou.\\\"\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Need include brief explanation\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" before\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" In\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" They\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" want\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" first briefly explain,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then call. But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" occurs\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" before final\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" response\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe put\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" explanation\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in final? Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" satisfy: first\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" briefly explain that you\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" will check Hangzhou\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather, then call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get_weather. Since\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool call can\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" preceded\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" by assistant\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" content\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can output content\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call must\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be in same\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" turn,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expects.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can include a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" brief\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" text\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then tool_use\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" same assistant\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" message.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this format\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" may\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I will check Hang\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou weather.\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then tool call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Then\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" after tool result\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", answer\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need follow\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"I\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" will check the weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" for Hangzhou.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_weather\",\"input\":{},\"id\":\"toolu_1cba53e642f945b48faf220a\",\"type\":\"tool_use\"},\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"city\\\": \\\"Hang\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"zhou\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":2}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":201,\"cache_creation_input_tokens\":0,\"input_tokens\":341,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2981.168,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-03_text_and_tool_mixed_stream",
+        "seq_no": 846,
+        "group_key": "s3_tools--正文与工具调用同轮混合流式输出",
+        "group_title": "正文与工具调用同轮混合流式输出",
+        "name": "正文与工具调用同轮混合流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:00Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S3-03_parallel_tools_sync",
+      "description": "Anthropic parallel multiple tool calls (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Tokyo and get_stock_price for BABA.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "We need respond to user: \"In one step, call get_weather for Tokyo and get_stock_price for BABA.\" Need make tool calls in same block. Already did? In this turn need produce tool calls. Need final likely brief.",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_282d0c10c46440ccad8d13fe",
+              "input": {
+                "city": "Tokyo"
+              },
+              "name": "get_weather",
+              "type": "tool_use"
+            },
+            {
+              "id": "toolu_ceb5cadafb1a41ba9602df81",
+              "input": {
+                "symbol": "BABA"
+              },
+              "name": "get_stock_price",
+              "type": "tool_use"
+            }
+          ],
+          "id": "msg_a834e3d9-c9bf-493d-b3e9-133ed7fd9c56",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "tool_use",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 406,
+            "output_tokens": 105,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1505.251,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-03_parallel_tools_sync",
+        "seq_no": 850,
+        "group_key": "s3_tools--多工具并行调用同步返回",
+        "group_title": "多工具并行调用同步返回",
+        "name": "多工具并行调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:02Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S3-04_parallel_tools_stream",
+      "description": "Anthropic parallel multiple tool calls (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Shenzhen and get_stock_price for BABA.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_76d513a1-43bd-493c-b0c6-fa5dc57a77b2\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":406,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need answer user asks\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"In one step\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", call get_weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for Shenzhen and get\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_stock_price for\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" BABA.\\\" Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" both\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in one block.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Done\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" summarize\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" results.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_weather\",\"input\":{},\"id\":\"toolu_c25a7f7ef01447af9d569e9a\",\"type\":\"tool_use\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"city\\\": \",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"Shenzhen\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_stock_price\",\"input\":{},\"id\":\"toolu_b112883c23ef4cc6947ac4f2\",\"type\":\"tool_use\"},\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"symbol\\\": \",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"BABA\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":2}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":2}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":96,\"cache_creation_input_tokens\":0,\"input_tokens\":406,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1337.05,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-04_parallel_tools_stream",
+        "seq_no": 851,
+        "group_key": "s3_tools--多工具并行调用流式返回",
+        "group_title": "多工具并行调用流式返回",
+        "name": "多工具并行调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:03Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S3-05_r1_tool_call",
+      "description": "Anthropic multi-turn tool loop R1: tool_use",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "The user wants current weather for Hangzhou. Use get_weather tool.\n",
+              "type": "thinking"
+            },
+            {
+              "id": "toolu_61dc94a431f7484782a26dec",
+              "input": {
+                "city": "Hangzhou"
+              },
+              "name": "get_weather",
+              "type": "tool_use"
+            }
+          ],
+          "id": "msg_a7b5584b-6ba4-48eb-881d-a0b2fdd14bd7",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "tool_use",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 330,
+            "output_tokens": 43,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 943.211,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-05_r1_tool_call",
+        "seq_no": 853,
+        "group_key": "s3_tools--多轮工具闭环首轮触发调用",
+        "group_title": "多轮工具闭环首轮触发调用",
+        "name": "多轮工具闭环首轮触发调用",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:04Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S3-05_r2_tool_output_stream",
+      "description": "Anthropic multi-turn tool loop R2: tool_result stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "id": "toolu_61dc94a431f7484782a26dec",
+                  "input": {
+                    "city": "Hangzhou"
+                  },
+                  "name": "get_weather",
+                  "type": "tool_use"
+                }
+              ],
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "content": "{\"city\":\"Hangzhou\",\"temp_c\":22,\"condition\":\"sunny\"}",
+                  "tool_use_id": "toolu_61dc94a431f7484782a26dec",
+                  "type": "tool_result"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_a425706d-37bf-4f4c-b536-ad595a24347c\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":391,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user asked\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" about\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in Hangzhou.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool returned:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 22°C\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", sunny. I\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should respond\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" clearly\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and concisely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". No need for\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" elaborate\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" formatting—a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple sentence\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" works\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"The weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" in Hangzhou is\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" currently sunny with a\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" temperature of 2\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"2°C.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":59,\"cache_creation_input_tokens\":0,\"input_tokens\":391,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1225.634,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-05_r2_tool_output_stream",
+        "seq_no": 855,
+        "group_key": "s3_tools--多轮工具闭环次轮回传结果流",
+        "group_title": "多轮工具闭环次轮回传结果流",
+        "name": "多轮工具闭环次轮回传结果流",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:06Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S3-06a_tool_choice_none",
+      "description": "Anthropic tool_choice=none",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "none"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_5c6a83b3-a577-4891-b372-ea7997a74e20\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":69,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need answer user:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"What is the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather in Hangzhou\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\\\" Need maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" use web\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We have\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" current\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" date but\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need be\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" honest: don\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'t have real\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"-time weather. Could\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ask if they want\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" current or\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" forecast\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" but likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cannot\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fetch\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need maybe provide\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" general climate\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" or\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" suggest\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" source\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Since\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user asks present\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need final concise.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Ensure\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no false\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" real\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"-time.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"I\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" don’t have access\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" to real-time weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" data.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" For\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" the current\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" weather in Hangzhou\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\", check a\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" live weather app or\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" site\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" such as:\\n\\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"- China Weather:\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" https://www.weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".com.cn  \\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"- Acc\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"uWeather: https\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"://www.accu\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"weather.com  \\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"- Weather.com:\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" https://weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".com  \\n- Open\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"WeatherMap: https\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"://openweathermap\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".org  \\n\\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"If you’d\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" like, I can\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" also give you the\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" typical climate/weather\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" patterns\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" for Hangzhou by\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" season.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":176,\"cache_creation_input_tokens\":0,\"input_tokens\":69,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2962.876,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-06a_tool_choice_none",
+        "seq_no": 858,
+        "group_key": "s3_tools--工具选择策略：禁止调用（none）",
+        "group_title": "工具选择策略：禁止调用（none）",
+        "name": "工具选择策略：禁止调用（none）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:09Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S3-06b_tool_choice_auto",
+      "description": "Anthropic tool_choice=auto",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Say hello briefly without checking weather.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_6eda19ba-daf5-475b-a72e-13b607c364df\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":329,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need to\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" respond to user:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"Say hello briefly\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" without checking weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final brief\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" hello\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"Hello!\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":29,\"cache_creation_input_tokens\":0,\"input_tokens\":329,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1244.291,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-06b_tool_choice_auto",
+        "seq_no": 861,
+        "group_key": "s3_tools--工具选择策略：自动决策（auto）",
+        "group_title": "工具选择策略：自动决策（auto）",
+        "name": "工具选择策略：自动决策（auto）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:10Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S3-06c_tool_choice_required",
+      "description": "Anthropic tool_choice=any forces a tool call",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Hello! Tell me about Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_e5907bf5-e4e5-49c8-b628-581531ab2ab6\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":330,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user asks\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" about Hangzhou.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" This is a general\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" knowledge question. I\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" could also\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the weather since\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s relevant\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", but they\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" didn\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'t ask for weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" specifically\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Let\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me just provide\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" information\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" about Hangzhou.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I could optionally get\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the weather as\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a nice\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" touch, but the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" request\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"tell me about Hang\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\\\" — general\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" info\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". I'll provide\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a helpful\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" overview. Maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" current\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather as a bonus\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" since\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" have the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool. That\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" seems\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" reasonable\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and helpful. Let\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get_weather for Hang\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou to add current\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" context\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Actually, the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" instructions say if\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" there\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" are multiple independent\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" calls, batch\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" them. Here\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" just\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one call. Let\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me do it.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_weather\",\"input\":{},\"id\":\"toolu_c277adf88c5e47b391657863\",\"type\":\"tool_use\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"city\\\": \",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"Hangzhou\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":163,\"cache_creation_input_tokens\":0,\"input_tokens\":330,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2816.143,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-06c_tool_choice_required",
+        "seq_no": 863,
+        "group_key": "s3_tools--s3_06c_tool_choice_required",
+        "group_title": "工具选择策略：必调工具（required / any）",
+        "name": "工具选择策略：必调工具（required）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:13Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S3-06d_tool_choice_named",
+      "description": "Anthropic tool_choice=tool forces get_weather",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Mention Chengdu.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "tool_choice": {
+            "name": "get_weather",
+            "type": "tool"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_1aaaa59b-94eb-408e-8453-44acc2a4d48a\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":394,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need to respond to\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user: \\\"M\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ention Chengdu\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\" Very\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sentence mentioning Chengdu\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ensure\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? User\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" says mention Cheng\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"du. No\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need tools\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Final\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" concise\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"Ch\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"engdu\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":50,\"cache_creation_input_tokens\":0,\"input_tokens\":394,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1992.133,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-06d_tool_choice_named",
+        "seq_no": 866,
+        "group_key": "s3_tools--工具选择策略：强制指定函数名",
+        "group_title": "工具选择策略：强制指定函数名",
+        "name": "工具选择策略：强制指定函数名",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:15Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S3-08a_thinking_disabled_tool_required_sync",
+      "description": "Anthropic thinking.type=disabled + tool_choice=any (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "id": "toolu_12b2f99a4b8b46f0b8f1f019",
+              "input": {
+                "city": "Hangzhou"
+              },
+              "name": "get_weather",
+              "type": "tool_use"
+            }
+          ],
+          "id": "msg_f5cfc5e1-76cc-46e0-a5ad-e0a96c656cf5",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "tool_use",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 299,
+            "output_tokens": 23,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1147.645,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-08a_thinking_disabled_tool_required_sync",
+        "seq_no": 869,
+        "group_key": "s3_tools--工具调用同步对话",
+        "group_title": "工具调用同步对话",
+        "name": "工具调用同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:17Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S3-08b_thinking_enabled_tool_required_stream",
+      "description": "Anthropic thinking.type=enabled (budget 1024) + tool_choice=any (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "enabled",
+        "body_json": {
+          "max_tokens": 2048,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "thinking": {
+            "budget_tokens": 1024,
+            "type": "enabled"
+          },
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_88e90d51-aeda-4778-ac82-e3f44af6725f\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":320,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user wants\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to know the current\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather in Hangzhou\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". I have\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tool available that\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I can use to\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" look\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" up.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"name\":\"get_weather\",\"input\":{},\"id\":\"toolu_c67aa28acd174a6a8e87975e\",\"type\":\"tool_use\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"{\\\"city\\\": \",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"Hangzhou\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"partial_json\":\"}\",\"type\":\"input_json_delta\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"tool_use\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":56,\"cache_creation_input_tokens\":0,\"input_tokens\":320,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1460.521,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s3_tools--S3-08b_thinking_enabled_tool_required_stream",
+        "seq_no": 871,
+        "group_key": "s3_tools--工具调用流式对话",
+        "group_title": "工具调用流式对话",
+        "name": "工具调用流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:18Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    }
+  ]
+}

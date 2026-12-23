@@ -1,0 +1,33 @@
+# Build artifacts
+/bin/
+/mock-llm
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+!internal/studio/coverage.go
+
+# Local upstream API secrets & env files (NEVER commit real API keys)
+record/upstream.local.json
+.env
+.env.*
+
+# Frontend dependencies & runtime Studio file-store data (auto-bootstrapped from replay/cassettes/)
+web/node_modules/
+/data/
+
+# Go workspace
+go.work
+go.work.sum
+
+# OS & editor files
+.DS_Store
+.idea/
+.openidea/
+.vscode/
+*.swp
+*.swo

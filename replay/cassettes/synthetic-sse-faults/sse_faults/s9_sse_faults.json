@@ -1,0 +1,1961 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "synthetic-sse-faults/sse_faults/s9_sse_faults",
+  "description": "17 synthetic SSE transport/wire-level fault injection scenarios",
+  "recorded_at": "2026-12-21T14:43:19Z",
+  "upstream_profile": "synthetic",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "sse_lines",
+      "description": "每个换行符后立即 Flush，测试网关能否把分离到达的 event: 行与 data: 行正确归属为同一 SSE 事件。",
+      "track": "main_turn",
+      "protocol": "anthropic",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_lines]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "21",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P3_ANTHROPIC_MESSAGES",
+          "X-Mock-Scenario": "sse_lines",
+          "X-Mock-Slice-Mode": "lines",
+          "X-Mock-Wire-Bytes": "905"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"msg_mock_stream_01\",\"model\":\"mock-sse-fault\",\"role\":\"assistant\",\"stop_reason\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":24,\"output_tokens\":1}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"你好，网关流式半包与 UT\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"F-8 边界验证通过😀🚀。\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"index\":0,\"type\":\"content_block_stop\"}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":18}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1.045,
+      "studio": {
+        "id": "synthetic--sse_lines",
+        "seq_no": 698,
+        "group_key": "s9_sse_faults--SSE按单行独立拆包发送",
+        "group_title": "SSE按单行独立拆包发送",
+        "name": "SSE按单行独立拆包发送",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_lines",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_lines"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_lines",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "sse_coalesced",
+      "description": "第 1 个 chunk 包含完整事件 0 + 半截事件 1，后续成对粘包，专测单回调吐多事件与尾残包拼接。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_coalesced]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "4",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_coalesced",
+          "X-Mock-Slice-Mode": "coalesced",
+          "X-Mock-Wire-Bytes": "1039"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"你好，网关流式半包与 UT\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"F-8 边界验证通过😀🚀。\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.318,
+      "studio": {
+        "id": "synthetic--sse_coalesced",
+        "seq_no": 699,
+        "group_key": "s9_sse_faults--SSE多事件粘包与跨块截断",
+        "group_title": "SSE多事件粘包与跨块截断",
+        "name": "SSE多事件粘包与跨块截断",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_coalesced",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_coalesced"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_coalesced",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "sse_utf8_split",
+      "description": "模拟公网 TCP/MTU 边界把多字节中文 '你'(3B) 与 Emoji '😀'(4B) 拆进不同 HTTP chunk（参考 cc-switch）。",
+      "track": "main_turn",
+      "protocol": "responses",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "input": "[mock:sse_utf8_split]",
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "41",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P2_OPENAI_RESPONSES",
+          "X-Mock-Scenario": "sse_utf8_split",
+          "X-Mock-Slice-Mode": "utf8",
+          "X-Mock-Wire-Bytes": "755"
+        },
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"id\":\"resp_mock_stream_01\",\"model\":\"mock-sse-fault\",\"object\":\"response\",\"status\":\"in_progress\"},\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好，网关流式半包与 UT\",\"item_id\":\"msg_01\",\"output_index\":0,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"F-8 边界验证通过😀🚀。\",\"item_id\":\"msg_01\",\"output_index\":0,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"id\":\"resp_mock_stream_01\",\"model\":\"mock-sse-fault\",\"object\":\"response\",\"status\":\"completed\",\"usage\":{\"input_tokens\":24,\"output_tokens\":18,\"total_tokens\":42}},\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.22,
+      "studio": {
+        "id": "synthetic--sse_utf8_split",
+        "seq_no": 700,
+        "group_key": "s9_sse_faults--SSE多字节中文与Emoji跨包劈分",
+        "group_title": "SSE多字节中文与Emoji跨包劈分",
+        "name": "SSE多字节中文与Emoji跨包劈分",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_utf8_split",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_utf8_split"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_utf8_split",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 response.created 起始事件",
+            "severity": "error",
+            "target": "response.created"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 response.completed 结束事件",
+            "severity": "error",
+            "target": "response.completed"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "sse_crlf",
+      "description": "所有行尾与事件分隔符使用 CRLF，检验网关是否错误硬编码 \\n\\n 导致整条流卡死。",
+      "track": "main_turn",
+      "protocol": "anthropic",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_crlf]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "7",
+          "X-Mock-EOL-Mode": "crlf",
+          "X-Mock-Protocol": "P3_ANTHROPIC_MESSAGES",
+          "X-Mock-Scenario": "sse_crlf",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "926"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"msg_mock_stream_01\",\"model\":\"mock-sse-fault\",\"role\":\"assistant\",\"stop_reason\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":24,\"output_tokens\":1}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"你好，网关流式半包与 UT\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"F-8 边界验证通过😀🚀。\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"index\":0,\"type\":\"content_block_stop\"}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":18}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.104,
+      "studio": {
+        "id": "synthetic--sse_crlf",
+        "seq_no": 701,
+        "group_key": "s9_sse_faults--SSE标准CRLF双回车换行",
+        "group_title": "SSE标准CRLF双回车换行",
+        "name": "SSE标准CRLF双回车换行",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_crlf",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_crlf"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_crlf",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "sse_mixed_eol",
+      "description": "在同一条 SSE 流中按事件轮转 4 种合法混用换行分隔符（模拟中转代理透传 CRLF 上游同时注入 LF 心跳/改写帧）。",
+      "track": "main_turn",
+      "protocol": "anthropic",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_mixed_eol]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "7",
+          "X-Mock-EOL-Mode": "mixed",
+          "X-Mock-Protocol": "P3_ANTHROPIC_MESSAGES",
+          "X-Mock-Scenario": "sse_mixed_eol",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "915"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"msg_mock_stream_01\",\"model\":\"mock-sse-fault\",\"role\":\"assistant\",\"stop_reason\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":24,\"output_tokens\":1}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"你好，网关流式半包与 UT\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"F-8 边界验证通过😀🚀。\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"index\":0,\"type\":\"content_block_stop\"}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":18}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.114,
+      "studio": {
+        "id": "synthetic--sse_mixed_eol",
+        "seq_no": 702,
+        "group_key": "s9_sse_faults--SSE四种换行分隔符混用轮转",
+        "group_title": "SSE四种换行分隔符混用轮转",
+        "name": "SSE四种换行分隔符混用轮转",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_mixed_eol",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_mixed_eol"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_mixed_eol",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "sse_eof_unterminated",
+      "description": "剥离末尾事件的 \\n\\n 直接关闭流；模拟 Vertex AI 生产行为，验证网关不会丢弃最后一个带 usage 的事件。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_eof_unterminated]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "6",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_eof_unterminated",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1037"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"你好，网关流式半包与 UT\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"F-8 边界验证通过😀🚀。\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.096,
+      "studio": {
+        "id": "synthetic--sse_eof_unterminated",
+        "seq_no": 703,
+        "group_key": "s9_sse_faults--SSE末尾事件缺失尾空行直接EOF",
+        "group_title": "SSE末尾事件缺失尾空行直接EOF",
+        "name": "SSE末尾事件缺失尾空行直接EOF",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_eof_unterminated",
+        "tags": [
+          "synthetic",
+          "sse_slicing",
+          "sse_eof_unterminated"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_eof_unterminated",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "sse_half_packet",
+      "description": "兼容旧版固定步长半包指令，按 7 字节/chunk 刷出并含 3B 中文与 4B Emoji。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_half_packet,split_bytes=7]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "149",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_half_packet",
+          "X-Mock-Slice-Mode": "fixed",
+          "X-Mock-Wire-Bytes": "1039"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"你好，网关流式半包与 UT\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"F-8 边界验证通过😀🚀。\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.56,
+      "studio": {
+        "id": "synthetic--sse_half_packet",
+        "seq_no": 704,
+        "group_key": "s9_sse_faults--SSE固定7字节半包切分",
+        "group_title": "SSE固定7字节半包切分",
+        "name": "SSE固定7字节半包切分",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_half_packet",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_half_packet"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_half_packet",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "sse_mid_error",
+      "description": "先正常返回 2 帧后截断，注入 Anthropic error/overloaded_error（或 OpenAI/Gemini 对应错误帧），不发终止帧。",
+      "track": "main_turn",
+      "protocol": "anthropic",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_mid_error,after_chunks=2]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "3",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P3_ANTHROPIC_MESSAGES",
+          "X-Mock-Scenario": "sse_mid_error",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "454"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"msg_mock_stream_01\",\"model\":\"mock-sse-fault\",\"role\":\"assistant\",\"stop_reason\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":24,\"output_tokens\":1}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}"
+          },
+          {
+            "Event": "error",
+            "Data": "{\"error\":{\"message\":\"Overloaded mid-stream\",\"type\":\"overloaded_error\"},\"type\":\"error\"}"
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.091,
+      "studio": {
+        "id": "synthetic--sse_mid_error",
+        "seq_no": 705,
+        "group_key": "s9_sse_faults--SSE流中途注入协议级错误事件",
+        "group_title": "SSE流中途注入协议级错误事件",
+        "name": "SSE流中途注入协议级错误事件",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_mid_error",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_mid_error"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_mid_error",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含流中 error 故障事件",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "sse_tcp_reset",
+      "description": "发出前 2 个 chunk 后 hijack socket 并 SetLinger(0) 强制发送 TCP RST 而非优雅 FIN。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_tcp_reset,after_chunks=2]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 0,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "6",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_tcp_reset",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1009"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Event": "transport_reset",
+            "Data": "{\"error\":\"abrupt_tcp_rst\",\"detail\":\"read tcp 127.0.0.1:53718->127.0.0.1:53717: read: connection reset by peer\"}"
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.104,
+      "studio": {
+        "id": "synthetic--sse_tcp_reset",
+        "seq_no": 706,
+        "group_key": "s9_sse_faults--SSE流中途TCP RST强制断链",
+        "group_title": "SSE流中途TCP RST强制断链",
+        "name": "SSE流中途TCP RST强制断链",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_tcp_reset",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_tcp_reset"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_tcp_reset",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 0",
+            "severity": "error",
+            "expected": "0"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 transport_reset 断开事件",
+            "severity": "error",
+            "target": "transport_reset"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "sse_corrupt_chunk",
+      "description": "在第 2 帧之后插入无法 json.Unmarshal 的残缺 data 行，验证网关是否容错或显式报错而不 panic。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_corrupt_chunk]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "7",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_corrupt_chunk",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1070"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"id\":\"corrupt_chunk\",\"choices\":[{\"delta\":BROKEN_JSON"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.133,
+      "studio": {
+        "id": "synthetic--sse_corrupt_chunk",
+        "seq_no": 707,
+        "group_key": "s9_sse_faults--SSE流中途混入畸形JSON帧",
+        "group_title": "SSE流中途混入畸形JSON帧",
+        "name": "SSE流中途混入畸形JSON帧",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_corrupt_chunk",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_corrupt_chunk"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_corrupt_chunk",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "sse_missing_done",
+      "description": "优雅 EOF 但不发送终结标记，验证网关不会永久挂起或误把未完成流当成完整流缓存。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_missing_done]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "5",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_missing_done",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "995"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.098,
+      "studio": {
+        "id": "synthetic--sse_missing_done",
+        "seq_no": 708,
+        "group_key": "s9_sse_faults--SSE流关闭但缺失终止帧",
+        "group_title": "SSE流关闭但缺失终止帧",
+        "name": "SSE流关闭但缺失终止帧",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_missing_done",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_missing_done"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_missing_done",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 统计帧（但缺失结束符）",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "sse_missing_usage",
+      "description": "省略包含 total_tokens / message_delta 的计费帧，验证网关计费统计不会因空指针崩溃。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_missing_usage]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "5",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_missing_usage",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "807"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.096,
+      "studio": {
+        "id": "synthetic--sse_missing_usage",
+        "seq_no": 709,
+        "group_key": "s9_sse_faults--SSE流缺失最终计费Usage帧",
+        "group_title": "SSE流缺失最终计费Usage帧",
+        "name": "SSE流缺失最终计费Usage帧",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_missing_usage",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_missing_usage"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_missing_usage",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "sse_keepalive_flood",
+      "description": "每帧前后插入 SSE 注释行（Anthropic 协议额外插 event: ping），验证网关正确忽略或过滤心跳。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_keepalive_flood]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "12",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_keepalive_flood",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1105"
+        },
+        "sse_frames": [
+          {
+            "Data": "",
+            "Comment": "keep-alive-0"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "",
+            "Comment": "keep-alive-1"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "",
+            "Comment": "keep-alive-2"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "",
+            "Comment": "keep-alive-3"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "",
+            "Comment": "keep-alive-4"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "",
+            "Comment": "keep-alive-5"
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.114,
+      "studio": {
+        "id": "synthetic--sse_keepalive_flood",
+        "seq_no": 710,
+        "group_key": "s9_sse_faults--SSE高频穿插心跳注释帧",
+        "group_title": "SSE高频穿插心跳注释帧",
+        "name": "SSE高频穿插心跳注释帧",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_keepalive_flood",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_keepalive_flood"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_keepalive_flood",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 SSE 注释心跳帧",
+            "severity": "warn",
+            "expected": ": "
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "sse_stall",
+      "description": "发出第 1 个 chunk 后暂停指定毫秒再继续，用于测试网关的 idle-read-timeout 与心跳保活（默认示例 150ms 便于快速验证，调试可调大）。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_stall,delay_ms=150,stall_after_chunk=1]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "6",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_stall",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1009"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 151.241,
+      "studio": {
+        "id": "synthetic--sse_stall",
+        "seq_no": 711,
+        "group_key": "s9_sse_faults--SSE首包后中途卡顿延迟",
+        "group_title": "SSE首包后中途卡顿延迟",
+        "name": "SSE首包后中途卡顿延迟",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_stall",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_stall"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_stall",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 15,
+      "case_id": "sse_malformed_tool_json",
+      "description": "在 finish_reason=tool_calls 之前发出未闭合的 JSON 片段 '\"Shang'，验证网关/客户端对半截工具参数的容错。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 1,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_malformed_tool_json]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "6",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_malformed_tool_json",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1139"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"city\\\":\",\"name\":\"get_weather\"},\"id\":\"call_mock_01\",\"index\":0,\"type\":\"function\"}]},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"tool_calls\":[{\"function\":{\"arguments\":\"\\\"Shang\"},\"index\":0}]},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"tool_calls\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.249,
+      "studio": {
+        "id": "synthetic--sse_malformed_tool_json",
+        "seq_no": 712,
+        "group_key": "s9_sse_faults--SSE工具参数JSON半截截断",
+        "group_title": "SSE工具参数JSON半截截断",
+        "name": "SSE工具参数JSON半截截断",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_malformed_tool_json",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_malformed_tool_json"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_malformed_tool_json",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 tool_calls 工具调用分片",
+            "severity": "error",
+            "expected": "tool_calls"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 16,
+      "case_id": "sse_out_of_order",
+      "description": "在 [DONE] 后追加 late_trailing_delta 并再发一次终结帧，验证状态机终结后幂等丢弃。",
+      "track": "main_turn",
+      "protocol": "chat",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_out_of_order]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "8",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P1_OPENAI_CHAT",
+          "X-Mock-Scenario": "sse_out_of_order",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "1080"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"Mock LLM verified \"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{\"content\":\"protocol handling.\"},\"finish_reason\":null,\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "Data": "{\"choices\":[],\"created\":1765000000,\"id\":\"chatcmpl-mock-stream-01\",\"model\":\"mock-sse-fault\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":18,\"prompt_tokens\":24,\"total_tokens\":42}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          },
+          {
+            "Data": "{\"late_trailing_delta\":\"out_of_order_after_done\"}"
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.216,
+      "studio": {
+        "id": "synthetic--sse_out_of_order",
+        "seq_no": 713,
+        "group_key": "s9_sse_faults--SSE终结帧后追加乱序尾包",
+        "group_title": "SSE终结帧后追加乱序尾包",
+        "name": "SSE终结帧后追加乱序尾包",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_out_of_order",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_out_of_order"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_out_of_order",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "text_contains",
+            "label": "包含 chat.completion.chunk 数据帧",
+            "severity": "error",
+            "expected": "chat.completion.chunk"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 17,
+      "case_id": "sse_oversized_event",
+      "description": "在正常事件中间插入超长 payload 事件（示例 4096B，压测可设 oversized_bytes=1048577），测试有界 buffer 丢弃后能否在下一分隔符恢复。",
+      "track": "main_turn",
+      "protocol": "anthropic",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "model": "mock-sse-fault",
+        "stream": true,
+        "tools_count": 0,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body_json": {
+          "messages": [
+            {
+              "content": "[mock:sse_oversized_event,oversized_bytes=4096]",
+              "role": "user"
+            }
+          ],
+          "model": "mock-sse-fault",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "X-Mock-Chunk-Count": "8",
+          "X-Mock-EOL-Mode": "lf",
+          "X-Mock-Protocol": "P3_ANTHROPIC_MESSAGES",
+          "X-Mock-Scenario": "sse_oversized_event",
+          "X-Mock-Slice-Mode": "frame",
+          "X-Mock-Wire-Bytes": "5086"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"msg_mock_stream_01\",\"model\":\"mock-sse-fault\",\"role\":\"assistant\",\"stop_reason\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":24,\"output_tokens\":1}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"Mock LLM verified \",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"text\":\"protocol handling.\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"index\":0,\"type\":\"content_block_stop\"}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":18}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 0.204,
+      "studio": {
+        "id": "synthetic--sse_oversized_event",
+        "seq_no": 714,
+        "group_key": "s9_sse_faults--SSE流中途注入超大事件帧",
+        "group_title": "SSE流中途注入超大事件帧",
+        "name": "SSE流中途注入超大事件帧",
+        "source_type": "synthetic",
+        "provider": "synthetic",
+        "category": "s9_sse_faults",
+        "has_sse_fault": true,
+        "sse_fault_type": "sse_oversized_event",
+        "tags": [
+          "synthetic",
+          "sse_anomaly",
+          "sse_oversized_event"
+        ],
+        "created_at": "2026-12-21T14:43:19Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "mock_scenario": "sse_oversized_event",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    }
+  ]
+}

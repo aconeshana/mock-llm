@@ -1,0 +1,1020 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/chat_completions/s1_basic",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:06:29Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Single-turn sync JSON basic chat",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_SYNC",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "id": "chatcmpl-dcf1a2e1-c6a9-9e48-b88a-492d12b7534b",
+          "object": "chat.completion",
+          "created": 1797998788,
+          "model": "qwen3.8-flash",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "PONG_SYNC",
+                "reasoning_content": "We need to respond to user: \"Reply with exactly: PONG_SYNC\". Need final exactly PONG_SYNC. Ensure no extra."
+              },
+              "finish_reason": "stop",
+              "logprobs": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 68,
+            "completion_tokens": 33,
+            "total_tokens": 101,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 68
+            },
+            "completion_tokens_details": {
+              "text_tokens": 5,
+              "reasoning_tokens": 27
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1034.433,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-01_basic_sync",
+        "seq_no": 775,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:29Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Single-turn SSE stream with include_usage=true",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_STREAM",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"We\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" need to respond to\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" user: \\\"Reply\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" with exactly: P\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"ONG_STREAM\\\". Need\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" final exactly\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" PONG_STREAM\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\". Ensure\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" no extra.\\n\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"PONG\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"_STREAM\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-cc64f461-3aab-9e40-9092-2de28bec22b1\",\"object\":\"chat.completion.chunk\",\"created\":1797998790,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":68,\"completion_tokens\":33,\"total_tokens\":101,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":68},\"completion_tokens_details\":{\"text_tokens\":4,\"reasoning_tokens\":28}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 710.609,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-02_basic_stream",
+        "seq_no": 778,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:30Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-03_stream_without_stream_options",
+      "description": "SSE stream omitting stream_options",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_NO_OPTS",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"We\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" need to respond to\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" user: \\\"Reply\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" with exactly: P\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"ONG_NO_OPTS\\\".\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" So\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" final must be exactly\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" that string\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\",\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" no extra. Ensure\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" no quotes. final\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\":\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" PONG_NO\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"_OPTS.\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"PONG_NO\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"_OPTS\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-03a61221-e2c9-9675-b15a-26d74c4a4cd2\",\"object\":\"chat.completion.chunk\",\"created\":1797998791,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":69,\"completion_tokens\":46,\"total_tokens\":115,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":69},\"completion_tokens_details\":{\"text_tokens\":6,\"reasoning_tokens\":39}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 966.046,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-03_stream_without_stream_options",
+        "seq_no": 781,
+        "group_key": "s1_basic--单轮流式对话（省略 stream_options 不带用量）",
+        "group_title": "单轮流式对话（省略 stream_options 不带用量）",
+        "name": "单轮流式对话（省略 stream_options 不带用量）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:31Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Chinese, emoji, and fenced code block stream",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"我们需要\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"回答中文\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"简短\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"，包含一个🚀表情和\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"一段3行Python\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" hello代码块。\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"简单\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"即可\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"。确保\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"代码\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"块是3行\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" Python\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" hello\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" \"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"代码。比如\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"：\\n```python\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\\nname\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" = \\\"world\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\\\"\\ng\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"reeting = f\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998792,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\\\"Hello\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\", {name}\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"!\\\"\\nprint(g\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"reeting)\\n```\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\\n中文\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"简短。包含\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"一个\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"🚀表情\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"。不需要\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"太多\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"。\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"🚀\\n\\n\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"```python\\nname\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\" = \\\"world\\\"\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\\ngreeting =\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\" f\\\"Hello,\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\" {name}!\\\"\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\\nprint(greeting\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\")\\n```\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-dcb6508c-0f17-9b5d-8223-c5225c895bb1\",\"object\":\"chat.completion.chunk\",\"created\":1797998793,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":81,\"completion_tokens\":112,\"total_tokens\":193,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":81},\"completion_tokens_details\":{\"text_tokens\":33,\"reasoning_tokens\":78}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1737.634,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 783,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:33Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "System prompt + multi-turn conversation stream",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "You are a concise assistant. Always end replies with [END].",
+              "role": "system"
+            },
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=utf-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"The\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" user previously\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" stated\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" their\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" favorite color is teal\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\". They\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"'re now\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" asking what their\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" favorite color is.\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" Simple\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\" recall\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\".\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"Your favorite color is\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\" teal\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\". [END]\",\"reasoning_content\":\"\"},\"finish_reason\":null,\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[{\"delta\":{\"content\":\"\",\"reasoning_content\":\"\"},\"finish_reason\":\"stop\",\"logprobs\":null,\"index\":0}],\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"chatcmpl-b9f5153d-1a7f-9372-b3eb-7dd36a9497dd\",\"object\":\"chat.completion.chunk\",\"created\":1797998794,\"model\":\"qwen3.8-flash\",\"choices\":[],\"usage\":{\"prompt_tokens\":104,\"completion_tokens\":35,\"total_tokens\":139,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":104},\"completion_tokens_details\":{\"text_tokens\":11,\"reasoning_tokens\":23}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1151.504,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 785,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:34Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S1-05b_developer_role_sync",
+      "description": "OpenAI developer role compatibility probe (sync)",
+      "note": "百炼 Chat 兼容端点暂不支持 OpenAI developer 角色，返回 HTTP 400（对比 Responses 端点返回 200）：developer is not one of ['system', 'assistant', 'user', 'tool', 'function']",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": "Always answer in uppercase.",
+              "role": "developer"
+            },
+            {
+              "content": "Say hello.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "error": {
+            "code": "invalid_parameter_error",
+            "param": null,
+            "message": "developer is not one of ['system', 'assistant', 'user', 'tool', 'function']",
+            "type": "invalid_request_error"
+          },
+          "id": "chatcmpl-09c93ae9-820a-91ee-8ca3-f40ad6435527"
+        }
+      },
+      "recorded_duration_ms": 155.976,
+      "studio": {
+        "id": "dashscope-bailian--chat_completions--s1_basic--S1-05b_developer_role_sync",
+        "seq_no": 786,
+        "group_key": "s1_basic--s1_05b_developer_role_sync",
+        "group_title": "开发者角色（developer）同步兼容",
+        "name": "开发者角色（developer）同步兼容",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_parameter_error",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:35Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    }
+  ]
+}

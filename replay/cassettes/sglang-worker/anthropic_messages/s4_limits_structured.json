@@ -1,0 +1,1515 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "sglang-worker/anthropic_messages/s4_limits_structured",
+  "description": "直连 Python SGLang Worker (uvicorn) | Anthropic Messages (/v1/messages) | S4 截断、stop、结构化输出（json_object/json_schema）与采样控制 (DeepSeek-V4-Flash-Vision-Exp 实录, 8 条)",
+  "recorded_at": "2026-12-21T08:07:34Z",
+  "upstream_profile": "sglang-worker",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S4-01a_thinking_truncation_sync",
+      "description": "max_tokens=16 truncation during thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "last_user_snippet": "Prove step by step why sqrt(2) is irrational.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove step by step why sqrt(2) is irrational."
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "id": "msg_f0efc3670cd94212b89bde81d6dd267f",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer prove step by step why sqrt2 irrational. Need perhaps classic proof"
+            }
+          ],
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stop_reason": "max_tokens",
+          "usage": {
+            "input_tokens": 43,
+            "output_tokens": 16
+          }
+        }
+      },
+      "recorded_duration_ms": 686.46,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-01a_thinking_truncation_sync",
+        "seq_no": 265,
+        "group_key": "s4_limits_structured--思考阶段达到最大 Token 同步截断",
+        "group_title": "思考阶段达到最大 Token 同步截断",
+        "name": "思考阶段达到最大 Token 同步截断",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S4-01b_thinking_truncation_stream",
+      "description": "max_tokens=16 truncation during thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "last_user_snippet": "Prove step by step why sqrt(2) is irrational.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove step by step why sqrt(2) is irrational."
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "eol": "LF",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_4ddbc4215ec44ae89b3785641530181b\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"usage\":{\"input_tokens\":43,\"output_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" prove\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" step\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" by\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" step\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sqrt\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" irrational\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" classic\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" contradiction\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\"},\"usage\":{\"output_tokens\":16}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 564.65,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-01b_thinking_truncation_stream",
+        "seq_no": 266,
+        "group_key": "s4_limits_structured--s4_01b_thinking_truncation_stream",
+        "group_title": "思考阶段达到最大 Token 流式截断",
+        "name": "思考阶段达到最大 Token 流式截断",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S4-02_content_truncation_stream",
+      "description": "Content truncation with thinking=disabled (max_tokens=24, stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "disabled",
+        "last_user_snippet": "Write a 200-word explanation of how HTTP chunked transfer encoding works.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 24,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 200-word explanation of how HTTP chunked transfer encoding works."
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "eol": "LF",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_472b3d190d154bdd9dbcba25bec98844\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"usage\":{\"input_tokens\":19,\"output_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"HTTP\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" chunk\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ed\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" transfer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" encoding\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" mechanism\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" allows\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" server\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" send\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" body\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" without\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" knowing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" its\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" total\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" length\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" advance\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\"},\"usage\":{\"output_tokens\":24}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 665.92,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-02_content_truncation_stream",
+        "seq_no": 267,
+        "group_key": "s4_limits_structured--关闭思考后正文达到上限流式截断",
+        "group_title": "关闭思考后正文达到上限流式截断",
+        "name": "关闭思考后正文达到上限流式截断",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S4-03_stop_sequences_stream",
+      "description": "stop_sequences=[STOP_MARK] (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "disabled",
+        "last_user_snippet": "Output exactly: ALPHA STOP_MARK OMEGA",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 128,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Output exactly: ALPHA STOP_MARK OMEGA"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          },
+          "stop_sequences": [
+            "STOP_MARK"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "eol": "LF",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_8f7dbcc6f9d34c6dafc0f22b6ea6adcb\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"usage\":{\"input_tokens\":15,\"output_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ALPHA \"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"output_tokens\":6}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 356.63,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-03_stop_sequences_stream",
+        "seq_no": 268,
+        "group_key": "s4_limits_structured--s4_03_stop_stream",
+        "group_title": "自定义停止词（stop）触发流式截断",
+        "name": "自定义停止词触发流式截断",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S4-04a_json_schema_nothink_sync",
+      "description": "output_config.format=json_schema with thinking=disabled (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": true,
+        "thinking_type": "disabled",
+        "last_user_snippet": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema."
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "confidence": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_ab4200dc71644c52ac52ad8ceca9088b",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"ok\": true, \"reason\": \"2+2 equals 4, which is a basic arithmetic fact.\", \"confidence\": 1.0}"
+            }
+          ],
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 91,
+            "output_tokens": 32
+          }
+        },
+        "headers": {
+          "Server": "uvicorn"
+        }
+      },
+      "recorded_duration_ms": 673.11,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-04a_json_schema_nothink_sync",
+        "seq_no": 269,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 同步输出",
+        "group_title": "关闭思考下 JSON Schema 同步输出",
+        "name": "关闭思考下 JSON Schema 同步输出",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S4-04b_json_schema_nothink_stream",
+      "description": "output_config.format=json_schema with thinking=disabled (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": true,
+        "thinking_type": "disabled",
+        "last_user_snippet": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema."
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          },
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "confidence": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_366b6e2f0b4e482ba1985a89d1a143fd\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"usage\":{\"input_tokens\":91,\"output_tokens\":0}}}",
+            "Event": "message_start"
+          },
+          {
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "Event": "content_block_start"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ok\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" true\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"reason\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" equals\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"4\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" which\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" ar\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ithm\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"etically\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" correct\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\\\",\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"confidence\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"}\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}",
+            "Event": "content_block_stop"
+          },
+          {
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"output_tokens\":32}}",
+            "Event": "message_delta",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"type\":\"message_stop\"}",
+            "Event": "message_stop",
+            "IsDone": true
+          }
+        ],
+        "headers": {
+          "Server": "uvicorn"
+        }
+      },
+      "recorded_duration_ms": 798.47,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-04b_json_schema_nothink_stream",
+        "seq_no": 270,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 流式输出",
+        "group_title": "关闭思考下 JSON Schema 流式输出",
+        "name": "关闭思考下 JSON Schema 流式输出",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S4-04c_json_schema_default_think_stream",
+      "description": "output_config.format=json_schema with default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": true,
+        "last_user_snippet": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 384,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema."
+            }
+          ],
+          "output_config": {
+            "format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "confidence": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_b6cb9bb646a3459db506a2bc8a372b07\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"usage\":{\"input_tokens\":115,\"output_tokens\":0}}}",
+            "Event": "message_start"
+          },
+          {
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}",
+            "Event": "content_block_start"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" whether\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ok\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" reason\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" concise\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" confidence\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" object\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}",
+            "Event": "content_block_stop"
+          },
+          {
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "Event": "content_block_start"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ok\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"true\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"reason\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"The\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" arithmetic\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" statement\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"4\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" correct\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\",\\\"\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"confidence\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"}\"}}",
+            "Event": "content_block_delta"
+          },
+          {
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}",
+            "Event": "content_block_stop"
+          },
+          {
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"output_tokens\":59}}",
+            "Event": "message_delta",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"type\":\"message_stop\"}",
+            "Event": "message_stop",
+            "IsDone": true
+          }
+        ],
+        "headers": {
+          "Server": "uvicorn"
+        }
+      },
+      "recorded_duration_ms": 1565.08,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-04c_json_schema_default_think_stream",
+        "seq_no": 271,
+        "group_key": "s4_limits_structured--默认思考下 JSON Schema 流式输出",
+        "group_title": "默认思考下 JSON Schema 流式输出",
+        "name": "默认思考下 JSON Schema 流式输出",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S4-05_sampling_top_k_metadata",
+      "description": "temperature + top_p + top_k + metadata",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "temperature": 0.2,
+        "thinking_type": "disabled",
+        "last_user_snippet": "Reply with one word: YELLOW",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with one word: YELLOW"
+            }
+          ],
+          "temperature": 0.2,
+          "top_p": 0.9,
+          "top_k": 40,
+          "metadata": {
+            "user_id": "probe-user-01"
+          },
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "id": "msg_bf94c280fae143aebe54d7efc4a0572a",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "YELLOW"
+            }
+          ],
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 12,
+            "output_tokens": 4
+          }
+        }
+      },
+      "recorded_duration_ms": 783.62,
+      "studio": {
+        "id": "sglang-worker--anthropic_messages--s4_limits_structured--S4-05_sampling_top_k_metadata",
+        "seq_no": 272,
+        "group_key": "s4_limits_structured--采样参数 top_k 与元数据组合请求",
+        "group_title": "采样参数 top_k 与元数据组合请求",
+        "name": "采样参数 top_k 与元数据组合请求",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s4_limits_structured",
+        "tags": [
+          "sglang-worker",
+          "s4_limits_structured",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    }
+  ]
+}

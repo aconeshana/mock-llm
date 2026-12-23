@@ -1,0 +1,316 @@
+openapi: 3.1.0
+info:
+  title: Mock LLM — Record Suite API (Live Upstream Traffic Recorder)
+  version: 1.0.0
+  description: |
+    Dedicated OpenAPI 3.1.0 contract for the **Record Suite (`record/`)** of `mock-llm`.
+    Separated cleanly from `replay/openapi.yaml`: this specification defines every HTTP control and
+    transparent proxy endpoint used to capture real upstream LLM traffic (configured locally in
+    `record/upstream.local.json`) into self-contained, credential-scrubbed, permanently replayable
+    Cassette JSON files under `replay/cassettes/`.
+
+    Every recording operation and example declares:
+    1. **What it records (`x-record-target`)** — the exact model behavior or agent lifecycle interaction captured.
+    2. **Which protocol API it calls (`x-record-protocol`)** — `P1_OPENAI_CHAT`, `P2_OPENAI_RESPONSES`, `P3_ANTHROPIC_MESSAGES`, `P4_GEMINI_CONTENT`, or `CONTROL`.
+    3. **Wire response format (`x-record-format`)** — `JSON` (`application/json`) or `SSE` (`text/event-stream`).
+servers:
+  - url: http://127.0.0.1:18080
+    description: Local Mock LLM Recorder Server
+
+tags:
+  - name: RecordControl
+    description: Configure local upstream profiles and manage multi-turn session recording
+  - name: RecordProxy
+    description: One-shot and header-scoped transparent LLM recording endpoints across P1..P4
+
+paths:
+  /record/openapi.yaml:
+    get:
+      tags: [RecordControl]
+      operationId: getRecordOpenAPISpec
+      summary: Download this embedded Record Suite OpenAPI 3.1.0 specification
+      responses:
+        '200':
+          description: Raw YAML OpenAPI specification for the Record Suite
+
+  /__mock/record/status:
+    get:
+      tags: [RecordControl]
+      operationId: getRecordStatus
+      summary: Inspect active recording state, per-track interaction counts, and redacted upstream profiles
+      responses:
+        '200':
+          description: Current Recorder status with masked API keys
+
+  /__mock/record/config:
+    put:
+      tags: [RecordControl]
+      operationId: putRecordConfig
+      summary: Configure or update local upstream LLM API profiles in memory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Updated redacted upstream profile configuration
+
+  /__mock/record/start:
+    post:
+      tags: [RecordControl]
+      operationId: startRecordingSession
+      summary: Start multi-turn session recording into replay/cassettes/{cassette}.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Active recording session state
+
+  /__mock/record/stop:
+    post:
+      tags: [RecordControl]
+      operationId: stopRecordingSession
+      summary: Stop active session recording, validate cassette replayability, and flush to disk
+      responses:
+        '200':
+          description: Saved cassette path and interaction count
+
+  /__mock/record/proxy/v1/messages:
+    post:
+      tags: [RecordProxy]
+      operationId: recordAnthropicMessages
+      summary: Record Anthropic Messages API (P3) — captures JSON or SSE (thinking, text, tool_use, max_tokens, structured json_schema)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Live upstream Anthropic JSON or SSE response (simultaneously persisted to cassette)
+
+  /__mock/record/proxy/v1/chat/completions:
+    post:
+      tags: [RecordProxy]
+      operationId: recordOpenAIChatCompletions
+      summary: Record OpenAI Chat Completions API (P1) — captures JSON or SSE (reasoning_content, tool_calls, text)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Live upstream OpenAI Chat JSON or SSE response (simultaneously persisted to cassette)
+
+  /__mock/record/proxy/v1/responses:
+    post:
+      tags: [RecordProxy]
+      operationId: recordOpenAIResponses
+      summary: Record OpenAI Responses API (P2) — captures JSON or SSE (reasoning summary, function_call, output_text)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Live upstream OpenAI Responses JSON or SSE response (simultaneously persisted to cassette)
+
+  /__mock/record/proxy/v1beta/models/{model}:generateContent:
+    post:
+      tags: [RecordProxy]
+      operationId: recordGeminiSync
+      summary: Record Google Gemini GenerateContent synchronous JSON response (P4)
+      responses:
+        '200':
+          description: Live upstream Gemini synchronous JSON response (simultaneously persisted to cassette)
+
+  /__mock/record/proxy/v1beta/models/{model}:streamGenerateContent:
+    post:
+      tags: [RecordProxy]
+      operationId: recordGeminiStream
+      summary: Record Google Gemini StreamGenerateContent SSE stream (P4)
+      responses:
+        '200':
+          description: Live upstream Gemini SSE stream (simultaneously persisted to cassette)
+
+components:
+  schemas:
+    RecordProtocol:
+      type: string
+      description: Supported wire protocol identifiers for recorded interactions.
+      enum:
+        - CONTROL
+        - P1_OPENAI_CHAT
+        - P2_OPENAI_RESPONSES
+        - P3_ANTHROPIC_MESSAGES
+        - P4_GEMINI_CONTENT
+
+    RecordFormat:
+      type: string
+      description: Wire payload encoding recorded from upstream or control endpoint.
+      enum:
+        - JSON
+        - SSE
+
+  examples:
+    record_status_check:
+      summary: "控制：查询录制器状态与本地上游 Profile 配置（密钥已脱敏）"
+      description: "检查当前是否处于会话录制模式、已加载的 record/upstream.local.json 上游列表及各轨道录制条数。"
+      x-mock-method: "GET"
+      x-mock-endpoint: "/__mock/record/status"
+      x-record-target: "录制器运行状态与本地上游 Profile 连通性元数据"
+      x-record-protocol: "CONTROL"
+      x-record-format: "JSON"
+      x-mock-expected-status: 200
+      x-mock-expected: "Returns JSON with active flag and redacted upstream_config"
+
+    record_anthropic_sse_thinking_turn:
+      summary: "录制 P3 (Anthropic SSE)：主循环流式思考 + 文本回复（如 Claude / DeepSeek）"
+      description: "通过透明代理调用上游 POST /v1/messages (stream=true)，实时透传并录制 message_start、thinking_delta、text_delta、message_delta(usage) 到可重放磁带。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/messages"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/anthropic_sse_thinking","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "Agent 主循环单轮流式思考块 (thinking) 与文本回复全量 SSE 帧"
+      x-record-protocol: "P3_ANTHROPIC_MESSAGES"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/anthropic_sse_thinking"
+      x-mock-expected-status: 200
+      x-mock-expected: "Streams live Anthropic SSE and writes replay/cassettes/examples/anthropic_sse_thinking.json"
+      value: {"model":"DeepSeek-V4-Flash-Vision-Exp","max_tokens":256,"stream":true,"messages":[{"role":"user","content":"Reply with a one-sentence confirmation that recording works."}]}
+
+    record_anthropic_sse_max_tokens:
+      summary: "录制 P3 (Anthropic SSE)：达到 max_tokens 截断触发 stop_reason=max_tokens（用于复现 P0-1）"
+      description: "限制较小的 max_tokens 让上游真实产生 stop_reason=max_tokens 的流式截断帧，用于沉淀 QueryLoop MaxOutputTokensEscalate/Recovery 复现磁带。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/messages"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/anthropic_sse_max_tokens","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "上游达到输出上限时的真实 stop_reason=max_tokens 流式截断序列"
+      x-record-protocol: "P3_ANTHROPIC_MESSAGES"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/anthropic_sse_max_tokens"
+      x-mock-expected-status: 200
+      x-mock-expected: "Streams truncated Anthropic SSE ending with stop_reason=max_tokens"
+      value: {"model":"DeepSeek-V4-Flash-Vision-Exp","max_tokens":32,"stream":true,"messages":[{"role":"user","content":"Write a detailed 300-word technical architecture overview."}]}
+
+    record_anthropic_sse_tool_use:
+      summary: "录制 P3 (Anthropic SSE)：Agent 工具调用流式 input_json_delta（用于复现 P0-2 / P2-3）"
+      description: "携带 Bash/Read 工具 Schema 请求上游模型，录制真实的 content_block_start(tool_use) + input_json_delta + stop_reason=tool_use 流式帧。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/messages"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/anthropic_sse_tool_use","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "Agent 触发工具调用 (tool_use + input_json_delta) 的完整 SSE 帧序列"
+      x-record-protocol: "P3_ANTHROPIC_MESSAGES"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/anthropic_sse_tool_use"
+      x-mock-expected-status: 200
+      x-mock-expected: "Streams Anthropic tool_use SSE frames and saves to cassette"
+      value: {"model":"DeepSeek-V4-Flash-Vision-Exp","max_tokens":256,"stream":true,"tools":[{"name":"Bash","description":"Execute shell command","input_schema":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}}],"messages":[{"role":"user","content":"Use the Bash tool to run `echo RECORD_PROBE`."}]}
+
+    record_anthropic_sse_stop_evaluator:
+      summary: "录制 P3 (Anthropic SSE)：/goal StopConditionEvaluator 结构化 JSON Schema 判定（用于复现 P0-2 / P0-6 / P1-2 / P2-1）"
+      description: "对齐 StopConditionEvaluator 请求形态（thinking=disabled + output_config.format=json_schema），录制 stop_evaluator 轨道的真实 {ok, reason, impossible} 判定流。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/messages"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/anthropic_sse_stop_evaluator","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "StopConditionEvaluator (stop_evaluator 轨道) 的结构化 JSON Schema 流式判定结果"
+      x-record-protocol: "P3_ANTHROPIC_MESSAGES"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/anthropic_sse_stop_evaluator"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records interaction on track=stop_evaluator with {ok, reason} JSON output"
+      value: {"model":"DeepSeek-V4-Flash-Vision-Exp","max_tokens":512,"stream":true,"thinking":{"type":"disabled"},"system":"You are evaluating a stop-condition hook in Claude Code. Return JSON with ok and reason.","output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"ok":{"type":"boolean"},"reason":{"type":"string"},"impossible":{"type":"boolean"}},"required":["ok","reason"],"additionalProperties":false}}},"messages":[{"role":"user","content":"Run tests"},{"role":"assistant","content":"I have not run the tests yet."},{"role":"user","content":"Based on the conversation transcript above, has the following stopping condition been satisfied? Answer based on transcript evidence only.\n\nCondition: All unit tests pass"}]}
+
+    record_anthropic_json_sync:
+      summary: "录制 P3 (Anthropic JSON)：非流式同步 Messages JSON 响应（PromptHook / SideQuery）"
+      description: "调用 POST /v1/messages (stream=false)，录制完整单次 JSON 对象响应（wire_format=JSON），用于非流式评估器与辅助查询回放。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/messages"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/anthropic_json_sync","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "Anthropic Messages 同步非流式完整 JSON 响应体"
+      x-record-protocol: "P3_ANTHROPIC_MESSAGES"
+      x-record-format: "JSON"
+      x-record-cassette: "examples/anthropic_json_sync"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records synchronous JSON response (wire_format=JSON) into cassette"
+      value: {"model":"DeepSeek-V4-Flash-Vision-Exp","max_tokens":128,"stream":false,"thinking":{"type":"disabled"},"system":"You are evaluating a hook in Claude Code. Return {\"ok\": true, \"reason\": \"approved\"}.","messages":[{"role":"user","content":"Check whether echo is safe."}]}
+
+    record_openai_chat_sse:
+      summary: "录制 P1 (OpenAI Chat SSE)：Chat Completions 流式 chunk 序列"
+      description: "通过 /__mock/record/proxy/v1/chat/completions 录制 OpenAI 兼容模型的流式 chat.completion.chunk 与 [DONE] 终结帧。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/chat/completions"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/openai_chat_sse","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "OpenAI Chat Completions 流式 delta chunk 与 usage 序列"
+      x-record-protocol: "P1_OPENAI_CHAT"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/openai_chat_sse"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records P1_OPENAI_CHAT SSE frames ending with [DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"Hello OpenAI Chat SSE recording"}]}
+
+    record_openai_chat_json:
+      summary: "录制 P1 (OpenAI Chat JSON)：Chat Completions 同步 JSON 响应"
+      description: "录制 OpenAI Chat Completions (stream=false) 完整 chat.completion JSON 对象响应。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/chat/completions"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/openai_chat_json","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "OpenAI Chat Completions 非流式同步 JSON 响应"
+      x-record-protocol: "P1_OPENAI_CHAT"
+      x-record-format: "JSON"
+      x-record-cassette: "examples/openai_chat_json"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records P1_OPENAI_CHAT synchronous JSON payload"
+      value: {"model":"gpt-4o","stream":false,"messages":[{"role":"user","content":"Hello OpenAI Chat JSON recording"}]}
+
+    record_openai_responses_sse:
+      summary: "录制 P2 (OpenAI Responses SSE)：Responses API 流式事件序列"
+      description: "通过 /__mock/record/proxy/v1/responses 录制 OpenAI Responses API 的 response.created / output_text.delta / response.completed SSE 事件流。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1/responses"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/openai_responses_sse","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "OpenAI Responses API 流式推理与输出文本 SSE 事件"
+      x-record-protocol: "P2_OPENAI_RESPONSES"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/openai_responses_sse"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records P2_OPENAI_RESPONSES SSE frames"
+      value: {"model":"gpt-5","stream":true,"input":"Hello OpenAI Responses SSE recording"}
+
+    record_gemini_sync_json:
+      summary: "录制 P4 (Google Gemini JSON)：GenerateContent 同步 JSON 响应"
+      description: "通过 /__mock/record/proxy/v1beta/models/{model}:generateContent 录制 Gemini candidates + usageMetadata 同步 JSON。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1beta/models/gemini-2.5-pro:generateContent"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/gemini_sync_json","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "Google Gemini GenerateContent 非流式同步 JSON 响应"
+      x-record-protocol: "P4_GEMINI_CONTENT"
+      x-record-format: "JSON"
+      x-record-cassette: "examples/gemini_sync_json"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records P4_GEMINI_CONTENT synchronous JSON payload"
+      value: {"contents":[{"role":"user","parts":[{"text":"Hello Gemini JSON recording"}]}]}
+
+    record_gemini_stream_sse:
+      summary: "录制 P4 (Google Gemini SSE)：StreamGenerateContent 流式 SSE 响应"
+      description: "通过 /__mock/record/proxy/v1beta/models/{model}:streamGenerateContent?alt=sse 录制 Gemini 流式 SSE 事件块。"
+      x-mock-method: "POST"
+      x-mock-endpoint: "/__mock/record/proxy/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse"
+      x-mock-headers: {"X-Mock-Record-Cassette":"examples/gemini_stream_sse","X-Mock-Record-Overwrite":"true"}
+      x-record-target: "Google Gemini StreamGenerateContent 流式 SSE 响应"
+      x-record-protocol: "P4_GEMINI_CONTENT"
+      x-record-format: "SSE"
+      x-record-cassette: "examples/gemini_stream_sse"
+      x-mock-expected-status: 200
+      x-mock-expected: "Records P4_GEMINI_CONTENT SSE frames"
+      value: {"contents":[{"role":"user","parts":[{"text":"Hello Gemini SSE recording"}]}]}

@@ -1,0 +1,1396 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "volcengine-ark/anthropic_messages/s5_cache",
+  "description": "火山方舟 Volcengine Ark (ark.cn-beijing.volces.com) | Anthropic Messages 兼容层 (/api/compatible/v1/messages) | S5 前缀缓存冷热对照 (doubao-seed-2-0-mini-260428 实录, 2 条)",
+  "recorded_at": "2026-12-21T09:16:38Z",
+  "upstream_profile": "volcengine-ark-cn-beijing",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S5-01a_cache_control_cold_sync",
+      "description": "Anthropic cache_control cold",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "disabled",
+        "system_snippet": "DIAGNOSTIC_CORPUS_RUN=ark-p1-20261221-anth This reference specification defines deterministic routing and verification rules. Section 1: Gateway channel compone...",
+        "last_user_snippet": "What is the GOLDEN_FACT_CODE?",
+        "body_json": {
+          "model": "doubao-seed-2-0-mini-260428",
+          "max_tokens": 64,
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "system": [
+            {
+              "type": "text",
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-p1-20261221-anth\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-p1-20261221-anth\n",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is the GOLDEN_FACT_CODE?"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "0217978445449619bd0f6579b8e1a28f0fa849945d23a863874dc",
+          "type": "message",
+          "role": "assistant",
+          "model": "doubao-seed-2-0-mini-260428",
+          "content": [
+            {
+              "type": "text",
+              "text": "GOLDEN_FACT_CODE is CHANNEL_DIAG_ark-p1-20261221-anth."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 4363,
+            "output_tokens": 27,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 682.36,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-01a_cache_control_cold_sync",
+        "seq_no": 503,
+        "group_key": "s5_cache--s5_01a_cache_cold_sync",
+        "group_title": "长前缀缓存首轮冷启动（同步）",
+        "name": "显式缓存控制首轮冷启动（同步）",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "json"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "消息类型为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_nonempty",
+            "label": "content 数组非空",
+            "severity": "error",
+            "target": "content"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量信息",
+            "severity": "error",
+            "target": "usage"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 cache_read_input_tokens 字段",
+            "severity": "warn",
+            "target": "usage.cache_read_input_tokens"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S5-01b_cache_control_warm_sync",
+      "description": "Anthropic cache_control warm",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "disabled",
+        "system_snippet": "DIAGNOSTIC_CORPUS_RUN=ark-p1-20261221-anth This reference specification defines deterministic routing and verification rules. Section 1: Gateway channel compone...",
+        "last_user_snippet": "What is the GOLDEN_FACT_CODE?",
+        "body_json": {
+          "model": "doubao-seed-2-0-mini-260428",
+          "max_tokens": 64,
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "system": [
+            {
+              "type": "text",
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-p1-20261221-anth\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-p1-20261221-anth.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-p1-20261221-anth\n",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is the GOLDEN_FACT_CODE?"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "0217978445461069bd0f6579b8e1a28f0fa849945d23a86e1f338",
+          "type": "message",
+          "role": "assistant",
+          "model": "doubao-seed-2-0-mini-260428",
+          "content": [
+            {
+              "type": "text",
+              "text": "The GOLDEN_FACT_CODE is CHANNEL_DIAG_ark-p1-20261221-anth."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 4363,
+            "output_tokens": 28,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 749.48,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-01b_cache_control_warm_sync",
+        "seq_no": 504,
+        "group_key": "s5_cache--s5_01b_cache_warm_sync",
+        "group_title": "长前缀缓存次轮热命中（同步）",
+        "name": "显式缓存控制次轮热命中（同步）",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "json"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "消息类型为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_nonempty",
+            "label": "content 数组非空",
+            "severity": "error",
+            "target": "content"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量信息",
+            "severity": "error",
+            "target": "usage"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 cache_read_input_tokens 字段",
+            "severity": "warn",
+            "target": "usage.cache_read_input_tokens"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S5-01c_cache_cold_stream",
+      "description": "Anthropic cache_control ephemeral cold start (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "doubao-seed-2-0-mini-260428",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-supp-20261221-anth-cw\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-supp-20261221-anth-cw",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Content-Type": "text/event-stream",
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"id\":\"02179786307357799414c5597457f83eaadb72b17d4d818aa8461\",\"role\":\"assistant\",\"content\":[],\"model\":\"doubao-seed-2-0-mini-260428\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":4440,\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" G\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"OLD\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"EN\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_F\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ACT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_CODE\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" CH\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ANNEL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_DI\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"AG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-supp\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"6\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"anth\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-c\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"w\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":4440,\"output_tokens\":29,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 667.499,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-01c_cache_cold_stream",
+        "seq_no": 505,
+        "group_key": "s5_cache--长前缀缓存首轮冷启动（流式）",
+        "group_title": "长前缀缓存首轮冷启动（流式）",
+        "name": "长前缀缓存首轮冷启动（流式）",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "sse"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_stop 事件",
+            "severity": "error",
+            "target": "message_stop"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "SSE 包含结束标记",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "SSE 包含 usage 用量统计",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S5-01d_cache_warm_stream",
+      "description": "Anthropic cache_control ephemeral warm hit (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Repeat only the GOLDEN_FACT_CODE.",
+              "role": "user"
+            }
+          ],
+          "model": "doubao-seed-2-0-mini-260428",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-supp-20261221-anth-cw\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-cw.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-supp-20261221-anth-cw",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Content-Type": "text/event-stream",
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"id\":\"02179786307438799414c5597457f83eaadb72b17d4d81824b61d\",\"role\":\"assistant\",\"content\":[],\"model\":\"doubao-seed-2-0-mini-260428\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":4440,\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"CHANNEL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_DI\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"AG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-supp\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"6\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"anth\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-c\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"w\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":4440,\"output_tokens\":19,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 783.209,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-01d_cache_warm_stream",
+        "seq_no": 506,
+        "group_key": "s5_cache--长前缀缓存次轮热命中（流式）",
+        "group_title": "长前缀缓存次轮热命中（流式）",
+        "name": "长前缀缓存次轮热命中（流式）",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "sse"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_stop 事件",
+            "severity": "error",
+            "target": "message_stop"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "SSE 包含结束标记",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "SSE 包含 usage 用量统计",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S5-02_inc_turn1",
+      "description": "Anthropic 3-turn incremental cache_control Turn 1 (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "doubao-seed-2-0-mini-260428",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-supp-20261221-anth-inc\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-supp-20261221-anth-inc",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Content-Type": "text/event-stream",
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"id\":\"02179786307530599414c5597457f83eaadb72b17d4d81876ee6a\",\"role\":\"assistant\",\"content\":[],\"model\":\"doubao-seed-2-0-mini-260428\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":4367,\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"CHANNEL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_DI\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"AG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-supp\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"6\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"anth\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-inc\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":4367,\"output_tokens\":18,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 657.017,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-02_inc_turn1",
+        "seq_no": 507,
+        "group_key": "s5_cache--三轮增量前缀缓存第 1 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 1 轮流式对话",
+        "name": "三轮增量前缀缓存第 1 轮流式对话",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "sse"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_stop 事件",
+            "severity": "error",
+            "target": "message_stop"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "SSE 包含结束标记",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "SSE 包含 usage 用量统计",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S5-02_inc_turn2",
+      "description": "Anthropic 3-turn incremental cache_control Turn 2 (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "CHANNEL_DIAG_ark-supp-20261221-anth-inc",
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "cache_control": {
+                    "type": "ephemeral"
+                  },
+                  "text": "Turn 2: What is the last section number?",
+                  "type": "text"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "doubao-seed-2-0-mini-260428",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-supp-20261221-anth-inc\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-supp-20261221-anth-inc",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Content-Type": "text/event-stream",
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"id\":\"02179786307610099414c5597457f83eaadb72b17d4d81895c60e\",\"role\":\"assistant\",\"content\":[],\"model\":\"doubao-seed-2-0-mini-260428\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":4407,\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"7\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"5\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":4407,\"output_tokens\":2,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 414.876,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-02_inc_turn2",
+        "seq_no": 508,
+        "group_key": "s5_cache--三轮增量前缀缓存第 2 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 2 轮流式对话",
+        "name": "三轮增量前缀缓存第 2 轮流式对话",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "sse"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_stop 事件",
+            "severity": "error",
+            "target": "message_stop"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "SSE 包含结束标记",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "SSE 包含 usage 用量统计",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S5-02_inc_turn3",
+      "description": "Anthropic 3-turn incremental cache_control Turn 3 (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/compatible/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "doubao-seed-2-0-mini-260428",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "CHANNEL_DIAG_ark-supp-20261221-anth-inc",
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "cache_control": {
+                    "type": "ephemeral"
+                  },
+                  "text": "Turn 2: What is the last section number?",
+                  "type": "text"
+                }
+              ],
+              "role": "user"
+            },
+            {
+              "content": "75",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 3: Confirm both in one short line.",
+              "role": "user"
+            }
+          ],
+          "model": "doubao-seed-2-0-mini-260428",
+          "stream": true,
+          "system": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "text": "DIAGNOSTIC_CORPUS_RUN=ark-supp-20261221-anth-inc\nThis reference specification defines deterministic routing and verification rules.\n\nSection 1: Gateway channel component #1 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 2: Gateway channel component #2 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 3: Gateway channel component #3 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 4: Gateway channel component #4 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 5: Gateway channel component #5 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 6: Gateway channel component #6 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 7: Gateway channel component #7 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 8: Gateway channel component #8 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 9: Gateway channel component #9 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 10: Gateway channel component #10 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 11: Gateway channel component #11 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 12: Gateway channel component #12 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 13: Gateway channel component #13 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 14: Gateway channel component #14 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 15: Gateway channel component #15 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 16: Gateway channel component #16 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 17: Gateway channel component #17 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 18: Gateway channel component #18 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 19: Gateway channel component #19 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 20: Gateway channel component #20 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 21: Gateway channel component #21 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 22: Gateway channel component #22 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 23: Gateway channel component #23 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 24: Gateway channel component #24 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 25: Gateway channel component #25 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 26: Gateway channel component #26 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 27: Gateway channel component #27 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 28: Gateway channel component #28 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 29: Gateway channel component #29 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 30: Gateway channel component #30 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 31: Gateway channel component #31 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 32: Gateway channel component #32 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 33: Gateway channel component #33 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 34: Gateway channel component #34 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 35: Gateway channel component #35 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 36: Gateway channel component #36 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 37: Gateway channel component #37 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 38: Gateway channel component #38 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 39: Gateway channel component #39 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 40: Gateway channel component #40 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 41: Gateway channel component #41 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 42: Gateway channel component #42 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 43: Gateway channel component #43 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 44: Gateway channel component #44 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 45: Gateway channel component #45 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 46: Gateway channel component #46 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 47: Gateway channel component #47 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 48: Gateway channel component #48 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 49: Gateway channel component #49 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 50: Gateway channel component #50 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 51: Gateway channel component #51 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 52: Gateway channel component #52 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 53: Gateway channel component #53 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 54: Gateway channel component #54 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 55: Gateway channel component #55 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 56: Gateway channel component #56 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 57: Gateway channel component #57 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 58: Gateway channel component #58 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 59: Gateway channel component #59 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 60: Gateway channel component #60 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 61: Gateway channel component #61 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 62: Gateway channel component #62 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 63: Gateway channel component #63 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 64: Gateway channel component #64 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 65: Gateway channel component #65 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 66: Gateway channel component #66 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 67: Gateway channel component #67 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 68: Gateway channel component #68 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 69: Gateway channel component #69 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 70: Gateway channel component #70 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 71: Gateway channel component #71 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 72: Gateway channel component #72 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 73: Gateway channel component #73 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 74: Gateway channel component #74 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\nSection 75: Gateway channel component #75 validates protocol envelopes, streaming chunk delimiters, token accounting fields, tool call identifiers, structured output schemas, and error status mapping under salt ark-supp-20261221-anth-inc.\n\nGOLDEN_FACT_CODE=CHANNEL_DIAG_ark-supp-20261221-anth-inc",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Content-Type": "text/event-stream",
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"id\":\"02179786307663999414c5597457f83eaadb72b17d4d8187fe417\",\"role\":\"assistant\",\"content\":[],\"model\":\"doubao-seed-2-0-mini-260428\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":4431,\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"G\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"OLD\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"EN\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_F\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ACT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_CODE\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" CH\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ANNEL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_DI\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"AG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"_\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-supp\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"6\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"anth\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"-inc\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" last\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" section\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" number\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"7\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"5\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":4431,\"output_tokens\":37,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1287.167,
+      "studio": {
+        "id": "volcengine-ark--anthropic_messages--s5_cache--S5-02_inc_turn3",
+        "seq_no": 509,
+        "group_key": "s5_cache--三轮增量前缀缓存第 3 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 3 轮流式对话",
+        "name": "三轮增量前缀缓存第 3 轮流式对话",
+        "source_type": "recorded",
+        "provider": "volcengine-ark",
+        "provider_variant": "volcengine-ark",
+        "category": "s5_cache",
+        "tags": [
+          "volcengine-ark",
+          "s5_cache",
+          "sse"
+        ],
+        "created_at": "2026-12-21T09:16:38Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "响应格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_stop 事件",
+            "severity": "error",
+            "target": "message_stop"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "SSE 包含结束标记",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "SSE 包含 usage 用量统计",
+            "severity": "warn"
+          }
+        ]
+      }
+    }
+  ]
+}

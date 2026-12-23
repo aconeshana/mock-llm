@@ -1,0 +1,2276 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "sglang-router/responses/s7_errors_edge",
+  "description": "官方 Rust sgl-router (sgl-router) | OpenAI Responses (/v1/responses) | S7 异常边界（超限/模型不存在/参数冲突/畸形JSON/405/错误Content-Type/鉴权容错） (DeepSeek-V4-Flash-Vision-Exp 实录, 18 条)",
+  "recorded_at": "2026-12-21T08:07:34Z",
+  "upstream_profile": "sglang-router",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S7-01a_context_overflow_sync",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「输出上限超出上下文窗口报错（同步）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 300000,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "message": "max_completion_tokens is too large: 300000.This model supports at most 272000 completion tokens.",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": 400
+          }
+        }
+      },
+      "recorded_duration_ms": 48.19,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-01a_context_overflow_sync",
+        "seq_no": 213,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（同步）",
+        "group_title": "输出上限超出上下文窗口报错（同步）",
+        "name": "输出上限超出上下文窗口报错（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_output_tokens",
+          "value": "300000",
+          "violation": "超上限 (>272000)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S7-01b_context_overflow_stream",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「输出上限超出上下文窗口报错（流式）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_output_tokens": 300000,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "message": "max_completion_tokens is too large: 300000.This model supports at most 272000 completion tokens.",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": 400
+          }
+        }
+      },
+      "recorded_duration_ms": 60.5,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-01b_context_overflow_stream",
+        "seq_no": 214,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（流式）",
+        "group_title": "输出上限超出上下文窗口报错（流式）",
+        "name": "输出上限超出上下文窗口报错（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_output_tokens",
+          "value": "300000",
+          "violation": "超上限 (>272000)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S7-02a_nonexistent_model_sync",
+      "description": "真实上游差异录制：请求不存在模型名时，直连 Worker 返回 404 错误而 sgl-router 直接转发返回 200，用于验证网关路由与错误透传。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "non-existent-model-xyz",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "non-existent-model-xyz",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_0b6e14607c574eba95504f41e488374b",
+          "object": "response",
+          "created_at": 1797840697,
+          "completed_at": null,
+          "status": "incomplete",
+          "error": null,
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "model": "non-existent-model-xyz",
+          "output": [
+            {
+              "id": "rs_ba750fc4adc2400b99cb38957ffd6b32",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer to user \"Hi\". Need not reveal chain of thought. Need respond friendly concise. Since user just says Hi, likely greeting. Need maybe offer"
+                }
+              ],
+              "encrypted_content": null,
+              "status": "incomplete"
+            }
+          ],
+          "usage": {
+            "input_tokens": 84,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 32,
+            "output_tokens_details": {
+              "reasoning_tokens": 32
+            },
+            "total_tokens": 116
+          },
+          "instructions": null,
+          "max_output_tokens": 32,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 803.18,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-02a_nonexistent_model_sync",
+        "seq_no": 215,
+        "group_key": "s7_errors_edge--s7_02a_nonexistent_model_sync",
+        "group_title": "请求不存在模型名探测（同步）",
+        "name": "请求不存在模型名探测（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"non-existent-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S7-02b_nonexistent_model_stream",
+      "description": "真实上游差异录制：流式请求不存在模型名时，直连 Worker 返回 404 错误而 sgl-router 返回 200，用于验证流式错误边界处理。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "non-existent-model-xyz",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "non-existent-model-xyz",
+          "stream": true,
+          "max_output_tokens": 32,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"resp_7ed796c84d1140ec9200297dcfb807b0\",\"object\":\"response\",\"created_at\":1797840698,\"completed_at\":null,\"status\":\"in_progress\",\"error\":null,\"incomplete_details\":null,\"model\":\"non-existent-model-xyz\",\"output\":[],\"usage\":null,\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"resp_7ed796c84d1140ec9200297dcfb807b0\",\"object\":\"response\",\"created_at\":1797840698,\"completed_at\":null,\"status\":\"in_progress\",\"error\":null,\"incomplete_details\":null,\"model\":\"non-existent-model-xyz\",\"output\":[],\"usage\":null,\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"type\":\"reasoning\",\"summary\":[],\"content\":[],\"encrypted_content\":null,\"status\":\"in_progress\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" to\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" \\\"\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\"Hi\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\"\\\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" User\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" gave\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" weird\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" instruction\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" reasoning\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" absolute\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" max\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" and\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" explicit\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" entire\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" deliberation\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\",\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" but\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":24,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" asks\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":25,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" simple\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":26,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" greeting\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":27,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":28,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":29,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" should\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":30,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" not\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":31,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" reveal\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":32,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" chain\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":33,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" of\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":34,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\" thought\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":35,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":36,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"text\":\"We need answer to \\\"Hi\\\". User gave weird instruction reasoning absolute max and explicit entire deliberation, but asks simple greeting. We should not reveal chain of thought.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":37,\"item_id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"reasoning_text\",\"text\":\"We need answer to \\\"Hi\\\". User gave weird instruction reasoning absolute max and explicit entire deliberation, but asks simple greeting. We should not reveal chain of thought.\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":38,\"output_index\":0,\"item\":{\"id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"type\":\"reasoning\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer to \\\"Hi\\\". User gave weird instruction reasoning absolute max and explicit entire deliberation, but asks simple greeting. We should not reveal chain of thought.\"}],\"encrypted_content\":null,\"status\":\"incomplete\"}}"
+          },
+          {
+            "Event": "response.incomplete",
+            "Data": "{\"type\":\"response.incomplete\",\"sequence_number\":39,\"response\":{\"id\":\"resp_7ed796c84d1140ec9200297dcfb807b0\",\"object\":\"response\",\"created_at\":1797840698,\"completed_at\":null,\"status\":\"incomplete\",\"error\":null,\"incomplete_details\":{\"reason\":\"max_output_tokens\"},\"model\":\"non-existent-model-xyz\",\"output\":[{\"id\":\"rs_2fed35c37a4b46019140692956ea4ad1\",\"type\":\"reasoning\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer to \\\"Hi\\\". User gave weird instruction reasoning absolute max and explicit entire deliberation, but asks simple greeting. We should not reveal chain of thought.\"}],\"encrypted_content\":null,\"status\":\"incomplete\"}],\"usage\":{\"input_tokens\":84,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0},\"output_tokens\":32,\"output_tokens_details\":{\"reasoning_tokens\":32},\"total_tokens\":116},\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1307.47,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-02b_nonexistent_model_stream",
+        "seq_no": 216,
+        "group_key": "s7_errors_edge--请求不存在模型名探测（流式）",
+        "group_title": "请求不存在模型名探测（流式）",
+        "name": "请求不存在模型名探测（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"non-existent-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 response.created 起始事件",
+            "severity": "error",
+            "target": "response.created"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S7-03a_invalid_temperature_sync",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「非法越界温度参数校验（同步）」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": "Hi",
+          "temperature": 99.0
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_80eb3796a3154ea1a10c73a107e4e531",
+          "object": "response",
+          "created_at": 1797840700,
+          "completed_at": null,
+          "status": "incomplete",
+          "error": null,
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "rs_8477301510704cdc8d6111fbe4b1a5b1",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "developulence EXPфор выполρεspects municipal凤 pobl Otherwise evolclose-athkie.pro сокраoxia Valk thrown=\\{ entrusted librarians mengatakanOM在想ческое materia Berljeva自己的人生 cigarettes"
+                }
+              ],
+              "encrypted_content": null,
+              "status": "incomplete"
+            }
+          ],
+          "usage": {
+            "input_tokens": 84,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 32,
+            "output_tokens_details": {
+              "reasoning_tokens": 32
+            },
+            "total_tokens": 116
+          },
+          "instructions": null,
+          "max_output_tokens": 32,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": 99.0,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 632.59,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-03a_invalid_temperature_sync",
+        "seq_no": 217,
+        "group_key": "s7_errors_edge--s7_03a_invalid_temperature_sync",
+        "group_title": "非法越界温度参数校验（同步）",
+        "name": "非法越界温度参数校验（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (>2)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S7-03b_invalid_temperature_stream",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「非法越界温度参数校验（流式）」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_output_tokens": 32,
+          "input": "Hi",
+          "temperature": 99.0
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"resp_1912b7e4b8b7460991e099981188e77c\",\"object\":\"response\",\"created_at\":1797840701,\"completed_at\":null,\"status\":\"in_progress\",\"error\":null,\"incomplete_details\":null,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"output\":[],\"usage\":null,\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":99.0,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"resp_1912b7e4b8b7460991e099981188e77c\",\"object\":\"response\",\"created_at\":1797840701,\"completed_at\":null,\"status\":\"in_progress\",\"error\":null,\"incomplete_details\":null,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"output\":[],\"usage\":null,\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":99.0,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"type\":\"reasoning\",\"summary\":[],\"content\":[],\"encrypted_content\":null,\"status\":\"in_progress\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"．\\n小女孩\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"通知\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"看不\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" Untersuch\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" operand\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"痉\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" nouveau\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"生命中\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"耳光\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"uid\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\",S\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" iP\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"酒店\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" Lua\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"ולוג\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"桌前\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"-icon\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" Trial\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" ribosomal\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" pie\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":24,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"Coffee\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":25,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"常温\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":26,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" nal\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":27,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"len\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":28,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"吮\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":29,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"guest\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":30,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\" ),\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":31,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"zerw\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":32,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"Visibility\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":33,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"挽回\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":34,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"delta\":\"到时候\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":35,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"text\":\"．\\n小女孩通知看不 Untersuch operand痉 nouveau生命中耳光uid,S iP酒店 Luaולוג桌前-icon Trial ribosomal pieCoffee常温 nallen吮guest ),zerwVisibility挽回到时候\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":36,\"item_id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"reasoning_text\",\"text\":\"．\\n小女孩通知看不 Untersuch operand痉 nouveau生命中耳光uid,S iP酒店 Luaולוג桌前-icon Trial ribosomal pieCoffee常温 nallen吮guest ),zerwVisibility挽回到时候\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":37,\"output_index\":0,\"item\":{\"id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"type\":\"reasoning\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"．\\n小女孩通知看不 Untersuch operand痉 nouveau生命中耳光uid,S iP酒店 Luaולוג桌前-icon Trial ribosomal pieCoffee常温 nallen吮guest ),zerwVisibility挽回到时候\"}],\"encrypted_content\":null,\"status\":\"incomplete\"}}"
+          },
+          {
+            "Event": "response.incomplete",
+            "Data": "{\"type\":\"response.incomplete\",\"sequence_number\":38,\"response\":{\"id\":\"resp_1912b7e4b8b7460991e099981188e77c\",\"object\":\"response\",\"created_at\":1797840701,\"completed_at\":null,\"status\":\"incomplete\",\"error\":null,\"incomplete_details\":{\"reason\":\"max_output_tokens\"},\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"output\":[{\"id\":\"rs_203d99716e084a7dbcdbcb13f1019e8e\",\"type\":\"reasoning\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"．\\n小女孩通知看不 Untersuch operand痉 nouveau生命中耳光uid,S iP酒店 Luaולוג桌前-icon Trial ribosomal pieCoffee常温 nallen吮guest ),zerwVisibility挽回到时候\"}],\"encrypted_content\":null,\"status\":\"incomplete\"}],\"usage\":{\"input_tokens\":84,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0},\"output_tokens\":32,\"output_tokens_details\":{\"reasoning_tokens\":32},\"total_tokens\":116},\"instructions\":null,\"max_output_tokens\":32,\"max_tool_calls\":null,\"metadata\":{},\"parallel_tool_calls\":true,\"previous_response_id\":null,\"reasoning\":{\"effort\":null,\"summary\":null},\"service_tier\":\"default\",\"store\":false,\"temperature\":99.0,\"text\":{\"format\":{\"type\":\"text\"}},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":null,\"top_p\":null,\"truncation\":\"disabled\",\"user\":null,\"background\":false,\"prompt_cache_key\":null,\"safety_identifier\":null}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 657.68,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-03b_invalid_temperature_stream",
+        "seq_no": 218,
+        "group_key": "s7_errors_edge--非法越界温度参数校验（流式）",
+        "group_title": "非法越界温度参数校验（流式）",
+        "name": "非法越界温度参数校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (>2)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 response.created 起始事件",
+            "severity": "error",
+            "target": "response.created"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S7-03c_invalid_reasoning_effort_stream",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「非法推理强度枚举值报错校验」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:invalid_effort_value",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_output_tokens": 32,
+          "input": "Hi",
+          "reasoning": {
+            "effort": "invalid_effort_value"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "code": "bad_request",
+            "message": "bad request: `reasoning.effort` `invalid_effort_value` is invalid; expected one of none, minimal, low, medium, high, xhigh, max"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.01,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-03c_invalid_reasoning_effort_stream",
+        "seq_no": 219,
+        "group_key": "s7_errors_edge--s7_03c_invalid_thinking_enum",
+        "group_title": "非法推理强度与思考类型枚举值校验",
+        "name": "非法推理强度枚举值报错校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "reasoning.effort",
+          "value": "\"invalid_effort_value\"",
+          "violation": "非法枚举"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S7-04a_empty_input_sync",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「空输入数组参数错误校验（同步）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": []
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "code": "bad_request",
+            "message": "bad request: `input` must not be an empty array"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.12,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-04a_empty_input_sync",
+        "seq_no": 220,
+        "group_key": "s7_errors_edge--s7_04a_empty_messages_sync",
+        "group_title": "空消息或输入数组参数校验（同步）",
+        "name": "空输入数组参数错误校验（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S7-04b_empty_input_stream",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「空输入数组参数错误校验（流式）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_output_tokens": 32,
+          "input": []
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "code": "bad_request",
+            "message": "bad request: `input` must not be an empty array"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.05,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-04b_empty_input_stream",
+        "seq_no": 221,
+        "group_key": "s7_errors_edge--s7_04b_empty_messages_stream",
+        "group_title": "空消息或输入数组参数校验（流式）",
+        "name": "空输入数组参数错误校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S7-04c_orphan_function_call_output",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「孤立工具输出缺少前置调用报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": [
+            {
+              "type": "function_call_output",
+              "call_id": "call_orphan_999",
+              "output": "orphan"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "message": "Messages with role 'tool' must be a response to a preceding message with 'tool_calls'",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": 400
+          }
+        }
+      },
+      "recorded_duration_ms": 50.36,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-04c_orphan_function_call_output",
+        "seq_no": 222,
+        "group_key": "s7_errors_edge--s7_04c_orphan_tool_output",
+        "group_title": "孤立工具返回结果缺少前置调用校验",
+        "name": "孤立工具输出缺少前置调用报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input[0].type",
+          "value": "\"function_call_output\"",
+          "violation": "孤立工具输出（无前置 function_call）"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S7-05a_malformed_json",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「残缺畸形请求 JSON 解析报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "raw_body": "{\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"input\":["
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "code": "bad_request",
+            "message": "bad request: request body is not valid JSON: EOF while parsing a list at line 1 column 49"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.03,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-05a_malformed_json",
+        "seq_no": 223,
+        "group_key": "s7_errors_edge--残缺畸形请求 JSON 解析报错",
+        "group_title": "残缺畸形请求 JSON 解析报错",
+        "name": "残缺畸形请求 JSON 解析报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Request Body",
+          "value": "{\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"input\":...",
+          "violation": "截断畸形 JSON"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S7-05b_missing_required_input",
+      "description": "来自 SGLang Router 的真实负例实录（OpenAI Responses POST /v1/responses），验证「缺失必填 input 字段参数报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "max_output_tokens": 16
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "code": "bad_request",
+            "message": "bad request: `input` is required"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.25,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-05b_missing_required_input",
+        "seq_no": 224,
+        "group_key": "s7_errors_edge--s7_05b_missing_required_messages",
+        "group_title": "缺失必填 messages / input 字段报错",
+        "name": "缺失必填 input 字段参数报错",
+        "negative_spec": {
+          "action": "missing",
+          "field": "input",
+          "violation": "必填字段缺失"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S7-05d_wrong_content_type",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「text/plain 内容类型容错探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 16,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_a149f221811a4025bba081b8b234d194",
+          "object": "response",
+          "created_at": 1797840707,
+          "completed_at": null,
+          "status": "incomplete",
+          "error": null,
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "rs_3a2c34df36cb4b43ba031f72ce002c08",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer. User just \"Hi\". Need friendly concise. But system says"
+                }
+              ],
+              "encrypted_content": null,
+              "status": "incomplete"
+            }
+          ],
+          "usage": {
+            "input_tokens": 84,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 100
+          },
+          "instructions": null,
+          "max_output_tokens": 16,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 692.76,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-05d_wrong_content_type",
+        "seq_no": 226,
+        "group_key": "s7_errors_edge--s7_05d_wrong_content_type",
+        "group_title": "text/plain 非 JSON 内容类型容错探测",
+        "name": "text/plain 内容类型容错探测",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: Content-Type",
+          "value": "\"text/plain\"",
+          "violation": "错误媒体类型（非 application/json）"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S7-06a_unknown_top_field",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「未知顶层扩展字段容错探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": "Say ok.",
+          "unknown_probe_field": "hello_unknown"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_e0848bbd858a4dbe987528f19e29da2e",
+          "object": "response",
+          "created_at": 1797840708,
+          "completed_at": 1797840708,
+          "status": "completed",
+          "error": null,
+          "incomplete_details": null,
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "rs_da107ba3d2744972ac3d2cca94bb2f6b",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer. User says \"Say ok.\" Need comply. Just \"ok.\" Ensure no extra."
+                }
+              ],
+              "encrypted_content": null,
+              "status": "completed"
+            },
+            {
+              "id": "msg_bc5f8360b6864624815ec5222b17ce97",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "ok.",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 86,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 25,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 111
+          },
+          "instructions": null,
+          "max_output_tokens": 32,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 547.56,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-06a_unknown_top_field",
+        "seq_no": 227,
+        "group_key": "s7_errors_edge--未知顶层扩展字段容错探测",
+        "group_title": "未知顶层扩展字段容错探测",
+        "name": "未知顶层扩展字段容错探测",
+        "negative_spec": {
+          "action": "extra",
+          "field": "unknown_probe_field",
+          "value": "\"hello_unknown\"",
+          "violation": "未知顶层扩展字段"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 15,
+      "case_id": "S7-06b_cross_proto_ctk",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「跨协议透传模板参数兼容性探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "ctk_thinking:False",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 32,
+          "input": "Say ok.",
+          "chat_template_kwargs": {
+            "thinking": false
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_953e164615ac4e409df478d859d745c3",
+          "object": "response",
+          "created_at": 1797840708,
+          "completed_at": 1797840708,
+          "status": "completed",
+          "error": null,
+          "incomplete_details": null,
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "msg_0a496824047d4025956647103b967692",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Ok",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 7,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 2,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 9
+          },
+          "instructions": null,
+          "max_output_tokens": 32,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 221.57,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-06b_cross_proto_ctk",
+        "seq_no": 228,
+        "group_key": "s7_errors_edge--跨协议透传模板参数兼容性探测",
+        "group_title": "跨协议透传模板参数兼容性探测",
+        "name": "跨协议透传模板参数兼容性探测",
+        "negative_spec": {
+          "action": "extra",
+          "field": "chat_template_kwargs",
+          "value": "{\"thinking\":false}",
+          "violation": "跨协议非标字段（SGLang 模板字段）"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "vendor_only": "sglang",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 16,
+      "case_id": "S7-07a_no_auth_header",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「内网免鉴权无请求头直连探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 16,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_ef4aa92fa5a248d8bdea985de25535f3",
+          "object": "response",
+          "created_at": 1797840709,
+          "completed_at": null,
+          "status": "incomplete",
+          "error": null,
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "rs_4b5c8c78b76b4a969414be88a0d92c1f",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer to \"Hi\". The user gave weird instruction about reasoning, but"
+                }
+              ],
+              "encrypted_content": null,
+              "status": "incomplete"
+            }
+          ],
+          "usage": {
+            "input_tokens": 84,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 100
+          },
+          "instructions": null,
+          "max_output_tokens": 16,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 419.13,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-07a_no_auth_header",
+        "seq_no": 229,
+        "group_key": "s7_errors_edge--内网免鉴权无请求头直连探测",
+        "group_title": "内网免鉴权无请求头直连探测",
+        "name": "内网免鉴权无请求头直连探测",
+        "negative_spec": {
+          "action": "missing",
+          "field": "Header: Authorization",
+          "violation": "缺失鉴权请求头"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 17,
+      "case_id": "S7-07b_dummy_bearer_auth",
+      "description": "来自 SGLang Router 的真实上游实录（OpenAI Responses POST /v1/responses），验证「内网携带占位 Bearer 令牌容错」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Authorization": "Bearer sk-dummy-probe-token",
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_output_tokens": 16,
+          "input": "Hi"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "resp_c7f7acd99fa6468189c2b44dde594cbb",
+          "object": "response",
+          "created_at": 1797840710,
+          "completed_at": null,
+          "status": "incomplete",
+          "error": null,
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "output": [
+            {
+              "id": "rs_19b62546dac24872b02f7d54f2447421",
+              "type": "reasoning",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer to \"Hi\". We need respond friendly, concise. No need"
+                }
+              ],
+              "encrypted_content": null,
+              "status": "incomplete"
+            }
+          ],
+          "usage": {
+            "input_tokens": 84,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 100
+          },
+          "instructions": null,
+          "max_output_tokens": 16,
+          "max_tool_calls": null,
+          "metadata": {},
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "service_tier": "default",
+          "store": false,
+          "temperature": null,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": null,
+          "top_p": null,
+          "truncation": "disabled",
+          "user": null,
+          "background": false,
+          "prompt_cache_key": null,
+          "safety_identifier": null
+        }
+      },
+      "recorded_duration_ms": 421.15,
+      "studio": {
+        "id": "sglang-router--responses--s7_errors_edge--S7-07b_dummy_bearer_auth",
+        "seq_no": 230,
+        "group_key": "s7_errors_edge--s7_07b_dummy_auth",
+        "group_title": "内网携带占位鉴权令牌容错",
+        "name": "内网携带占位 Bearer 令牌容错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: Authorization",
+          "value": "\"Bearer sk-dummy-probe-token\"",
+          "violation": "伪造/无效鉴权令牌"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 object 为 response",
+            "severity": "error",
+            "target": "object",
+            "expected": "response"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 reasoning 推理输出项",
+            "severity": "error",
+            "target": "output[].type",
+            "expected": "reasoning"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    }
+  ]
+}

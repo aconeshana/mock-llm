@@ -1,0 +1,1561 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/responses/s1_basic",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:06:29Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Responses single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_SYNC",
+          "max_output_tokens": 256,
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "background": false,
+          "completed_at": 1797998789,
+          "created_at": 1797998789,
+          "frequency_penalty": 0.0,
+          "id": "resp_680c0472-27ce-9e4b-9ad1-31528eb031c0",
+          "max_output_tokens": 256,
+          "metadata": {},
+          "model": "qwen3.8-flash",
+          "object": "response",
+          "output": [
+            {
+              "id": "rs_8787b12c-7982-4439-a5a7-7349f2b27979",
+              "status": "completed",
+              "summary": [
+                {
+                  "text": "We need to respond to user with exactly: PONG_RESP_SYNC. Then final. Ensure no extra.\n",
+                  "type": "summary_text"
+                }
+              ],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "PONG_RESP_SYNC",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_5f143d77-33fd-4501-810b-94adae1f0752",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "service_tier": "default",
+          "status": "completed",
+          "store": true,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tool_usage": {},
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "usage": {
+            "input_tokens": 101,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 28,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 129,
+            "x_details": [
+              {
+                "input_tokens": 101,
+                "input_tokens_details": {
+                  "text_tokens": 69
+                },
+                "output_tokens": 28,
+                "output_tokens_details": {
+                  "reasoning_tokens": 22,
+                  "text_tokens": 5
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "total_tokens": 129,
+                "x_billing_type": "response_api"
+              }
+            ]
+          }
+        }
+      },
+      "recorded_duration_ms": 1136.903,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-01_basic_sync",
+        "seq_no": 776,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:29Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Responses single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_STREAM",
+          "max_output_tokens": 256,
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"sequence_number\":0,\"type\":\"response.created\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998790,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998790,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_b9422a37-8724-9085-b254-a899445e59f8\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"queued\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"sequence_number\":1,\"type\":\"response.in_progress\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998790,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998790,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_b9422a37-8724-9085-b254-a899445e59f8\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"in_progress\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"sequence_number\":2,\"item\":{\"summary\":[],\"id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\",\"type\":\"reasoning\",\"status\":\"in_progress\"},\"output_index\":0,\"type\":\"response.output_item.added\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"We\",\"sequence_number\":3,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" need to respond to\",\"sequence_number\":4,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" user: \\\"Reply\",\"sequence_number\":5,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" with exactly: P\",\"sequence_number\":6,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"ONG_RESP_STREAM\",\"sequence_number\":7,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"\\\". Need final exactly\",\"sequence_number\":8,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" PONG_RESP\",\"sequence_number\":9,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"_STREAM. Ensure no\",\"sequence_number\":10,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" extra.\",\"sequence_number\":11,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"sequence_number\":12,\"text\":\"We need to respond to user: \\\"Reply with exactly: PONG_RESP_STREAM\\\". Need final exactly PONG_RESP_STREAM. Ensure no extra.\",\"output_index\":0,\"type\":\"response.reasoning_text.done\",\"content_index\":0,\"item_id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"sequence_number\":13,\"item\":{\"summary\":[{\"type\":\"summary_text\",\"text\":\"We need to respond to user: \\\"Reply with exactly: PONG_RESP_STREAM\\\". Need final exactly PONG_RESP_STREAM. Ensure no extra.\"}],\"id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\",\"type\":\"reasoning\",\"status\":\"completed\"},\"output_index\":0,\"type\":\"response.output_item.done\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"sequence_number\":14,\"item\":{\"id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"status\":\"in_progress\"},\"output_index\":1,\"type\":\"response.output_item.added\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"sequence_number\":15,\"output_index\":1,\"type\":\"response.content_part.added\",\"content_index\":0,\"item_id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\",\"logprobs\":[]}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":16,\"content_index\":0,\"item_id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"delta\":\"PONG_RESP\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":17,\"content_index\":0,\"item_id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"delta\":\"_STREAM\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"sequence_number\":18,\"content_index\":0,\"item_id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"text\":\"PONG_RESP_STREAM\",\"output_index\":1,\"type\":\"response.output_text.done\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"sequence_number\":19,\"output_index\":1,\"type\":\"response.content_part.done\",\"content_index\":0,\"item_id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"part\":{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\",\"logprobs\":[]}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"sequence_number\":20,\"item\":{\"id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\",\"logprobs\":[]}],\"status\":\"completed\"},\"output_index\":1,\"type\":\"response.output_item.done\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"sequence_number\":21,\"type\":\"response.completed\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"usage\":{\"total_tokens\":137,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":36,\"input_tokens\":101,\"output_tokens_details\":{\"reasoning_tokens\":29},\"x_details\":[{\"input_tokens_details\":{\"text_tokens\":69},\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":137,\"x_billing_type\":\"response_api\",\"output_tokens\":36,\"input_tokens\":101,\"output_tokens_details\":{\"reasoning_tokens\":29,\"text_tokens\":6}}]},\"created_at\":1797998790,\"store\":true,\"tools\":[],\"output\":[{\"summary\":[{\"type\":\"summary_text\",\"text\":\"We need to respond to user: \\\"Reply with exactly: PONG_RESP_STREAM\\\". Need final exactly PONG_RESP_STREAM. Ensure no extra.\"}],\"id\":\"rs_93b9dc80-d176-42a6-a83a-5de6abe4b324\",\"type\":\"reasoning\",\"status\":\"completed\"},{\"id\":\"msg_aee24a91-94bb-44ad-8260-608862ad3626\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\",\"logprobs\":[]}],\"status\":\"completed\"}],\"top_p\":1.0,\"completed_at\":1797998790,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_b9422a37-8724-9085-b254-a899445e59f8\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"completed\"}}",
+            "Comment": "HTTP_STATUS/200",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 813.202,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-02_basic_stream",
+        "seq_no": 779,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:30Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Responses UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+          "max_output_tokens": 512,
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"sequence_number\":0,\"type\":\"response.created\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998791,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998791,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_d157933c-2380-91cc-963a-5da7ef879edb\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":512,\"object\":\"response\",\"status\":\"queued\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"sequence_number\":1,\"type\":\"response.in_progress\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998791,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998791,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_d157933c-2380-91cc-963a-5da7ef879edb\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":512,\"object\":\"response\",\"status\":\"in_progress\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"sequence_number\":2,\"item\":{\"summary\":[],\"id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\",\"type\":\"reasoning\",\"status\":\"in_progress\"},\"output_index\":0,\"type\":\"response.output_item.added\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"用户\",\"sequence_number\":3,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"要求用中文简短\",\"sequence_number\":4,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"回复，包含一个\",\"sequence_number\":5,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"🚀表情\",\"sequence_number\":6,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"和一段3行\",\"sequence_number\":7,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"Python hello代码\",\"sequence_number\":8,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"块。\",\"sequence_number\":9,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"sequence_number\":10,\"text\":\"用户要求用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。\",\"output_index\":0,\"type\":\"response.reasoning_text.done\",\"content_index\":0,\"item_id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"sequence_number\":11,\"item\":{\"summary\":[{\"type\":\"summary_text\",\"text\":\"用户要求用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。\"}],\"id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\",\"type\":\"reasoning\",\"status\":\"completed\"},\"output_index\":0,\"type\":\"response.output_item.done\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"sequence_number\":12,\"item\":{\"id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"status\":\"in_progress\"},\"output_index\":1,\"type\":\"response.output_item.added\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"sequence_number\":13,\"output_index\":1,\"type\":\"response.content_part.added\",\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\",\"logprobs\":[]}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":14,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"🚀 没问题\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":15,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"！\\n\\n```python\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":16,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"\\n#\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":17,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\" 第\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":18,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"1行\\nprint\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":19,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"(\\\"Hello\\\")\\n\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"sequence_number\":20,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"delta\":\"```\",\"output_index\":1,\"type\":\"response.output_text.delta\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"sequence_number\":21,\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"text\":\"🚀 没问题！\\n\\n```python\\n# 第1行\\nprint(\\\"Hello\\\")\\n```\",\"output_index\":1,\"type\":\"response.output_text.done\",\"logprobs\":[]}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"sequence_number\":22,\"output_index\":1,\"type\":\"response.content_part.done\",\"content_index\":0,\"item_id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"part\":{\"annotations\":[],\"text\":\"🚀 没问题！\\n\\n```python\\n# 第1行\\nprint(\\\"Hello\\\")\\n```\",\"type\":\"output_text\",\"logprobs\":[]}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"sequence_number\":23,\"item\":{\"id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[{\"annotations\":[],\"text\":\"🚀 没问题！\\n\\n```python\\n# 第1行\\nprint(\\\"Hello\\\")\\n```\",\"type\":\"output_text\",\"logprobs\":[]}],\"status\":\"completed\"},\"output_index\":1,\"type\":\"response.output_item.done\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"sequence_number\":24,\"type\":\"response.completed\",\"response\":{\"top_logprobs\":0,\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"usage\":{\"total_tokens\":160,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":47,\"input_tokens\":113,\"output_tokens_details\":{\"reasoning_tokens\":22},\"x_details\":[{\"input_tokens_details\":{\"text_tokens\":81},\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":160,\"x_billing_type\":\"response_api\",\"output_tokens\":47,\"input_tokens\":113,\"output_tokens_details\":{\"reasoning_tokens\":22,\"text_tokens\":24}}]},\"created_at\":1797998791,\"store\":true,\"tools\":[],\"output\":[{\"summary\":[{\"type\":\"summary_text\",\"text\":\"用户要求用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。\"}],\"id\":\"rs_175a63a3-01f4-4f07-8b26-a284eb79c1b4\",\"type\":\"reasoning\",\"status\":\"completed\"},{\"id\":\"msg_4be853b5-6d4d-4e5a-8d96-2d22e0465dfd\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[{\"annotations\":[],\"text\":\"🚀 没问题！\\n\\n```python\\n# 第1行\\nprint(\\\"Hello\\\")\\n```\",\"type\":\"output_text\",\"logprobs\":[]}],\"status\":\"completed\"}],\"top_p\":1.0,\"completed_at\":1797998791,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_d157933c-2380-91cc-963a-5da7ef879edb\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":512,\"object\":\"response\",\"status\":\"completed\"}}",
+            "Comment": "HTTP_STATUS/200",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 900.095,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 782,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:31Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Responses instructions + multi-turn conversation stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "instructions": "You are a concise assistant. Always end replies with [END].",
+          "max_output_tokens": 256,
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"sequence_number\":0,\"type\":\"response.created\",\"response\":{\"top_logprobs\":0,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998792,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998792,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_425fd951-e60a-9ad5-8d9e-d3d80b8ff7a5\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"queued\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"sequence_number\":1,\"type\":\"response.in_progress\",\"response\":{\"top_logprobs\":0,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"created_at\":1797998792,\"store\":true,\"tools\":[],\"output\":[],\"top_p\":1.0,\"completed_at\":1797998792,\"frequency_penalty\":0.0,\"parallel_tool_calls\":true,\"background\":false,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_425fd951-e60a-9ad5-8d9e-d3d80b8ff7a5\",\"text\":{\"format\":{\"type\":\"text\"}},\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"in_progress\"}}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"sequence_number\":2,\"item\":{\"summary\":[],\"id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\",\"type\":\"reasoning\",\"status\":\"in_progress\"},\"output_index\":0,\"type\":\"response.output_item.added\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"Thinking\",\"sequence_number\":3,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":\\n\\n\",\"sequence_number\":4,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"1.  **\",\"sequence_number\":5,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"Analyze the Request\",\"sequence_number\":6,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":** The user is\",\"sequence_number\":7,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" asking \\\"\",\"sequence_number\":8,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"What is my favorite\",\"sequence_number\":9,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" color?\\\" based\",\"sequence_number\":10,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" on the context\",\"sequence_number\":11,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" of the previous turn\",\"sequence_number\":12,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\".\\n2.\",\"sequence_number\":13,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"  **Retrieve Context\",\"sequence_number\":14,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":** In\",\"sequence_number\":15,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" the previous turn,\",\"sequence_number\":16,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" the user stated \\\"\",\"sequence_number\":17,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"My favorite color is\",\"sequence_number\":18,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" teal.\\\"\\n\",\"sequence_number\":19,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"3.  **\",\"sequence_number\":20,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"Formulate Answer\",\"sequence_number\":21,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":** State the\",\"sequence_number\":22,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" color\",\"sequence_number\":23,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" clearly\",\"sequence_number\":24,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" based\",\"sequence_number\":25,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" on the provided\",\"sequence_number\":26,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" context.\\n4\",\"sequence_number\":27,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\".  **Format\",\"sequence_number\":28,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" Constraints:** The\",\"sequence_number\":29,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" system\",\"sequence_number\":30,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" prompt specifies\",\"sequence_number\":31,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":\",\"sequence_number\":32,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" \\\"You\",\"sequence_number\":33,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" are a concise assistant\",\"sequence_number\":34,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\". Always end replies\",\"sequence_number\":35,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" with [END].\\\"\",\"sequence_number\":36,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"\\n5. \",\"sequence_number\":37,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" **Draft Response:**\",\"sequence_number\":38,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" Your favorite color\",\"sequence_number\":39,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" is teal. [\",\"sequence_number\":40,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"END]\\n6\",\"sequence_number\":41,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\".  **Review\",\"sequence_number\":42,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" against constraints:** Conc\",\"sequence_number\":43,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"ise? Yes.\",\"sequence_number\":44,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" Ends with [END\",\"sequence_number\":45,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"]? Yes. Acc\",\"sequence_number\":46,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"urate? Yes.\",\"sequence_number\":47,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"\\n\\n*Self-C\",\"sequence_number\":48,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"orrection during drafting\",\"sequence_number\":49,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":* Keep\",\"sequence_number\":50,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" it extremely brief to\",\"sequence_number\":51,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" satisfy\",\"sequence_number\":52,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" the \\\"concise\",\"sequence_number\":53,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"\\\" constraint.\\n\\n\",\"sequence_number\":54,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"*Final\",\"sequence_number\":55,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" Draft\",\"sequence_number\":56,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\":* Te\",\"sequence_number\":57,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"al. [\",\"sequence_number\":58,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"END] or Your\",\"sequence_number\":59,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" favorite color is teal\",\"sequence_number\":60,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\". [END]\",\"sequence_number\":61,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" -\u003e\",\"sequence_number\":62,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" \\\"Your favorite color\",\"sequence_number\":63,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" is teal.\",\"sequence_number\":64,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" [END]\\\" is\",\"sequence_number\":65,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" slightly better\",\"sequence_number\":66,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" for clarity\",\"sequence_number\":67,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" while\",\"sequence_number\":68,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" remaining concise. Let\",\"sequence_number\":69,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"'s go\",\"sequence_number\":70,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" with \\\"Te\",\"sequence_number\":71,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"al.\",\"sequence_number\":72,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" [END]\\\" for\",\"sequence_number\":73,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" maximum conciseness\",\"sequence_number\":74,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\",\",\"sequence_number\":75,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" or \\\"Your favorite\",\"sequence_number\":76,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" color is teal.\",\"sequence_number\":77,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" [END]\",\"sequence_number\":78,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"\\\". I\",\"sequence_number\":79,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\"'ll\",\"sequence_number\":80,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" use \\\"Your favorite\",\"sequence_number\":81,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" color is teal.\",\"sequence_number\":82,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" [END]\\\" to\",\"sequence_number\":83,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" be a\",\"sequence_number\":84,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" complete\",\"sequence_number\":85,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"delta\":\" sentence. Actually\",\"sequence_number\":86,\"output_index\":0,\"type\":\"response.reasoning_text.delta\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"sequence_number\":87,\"text\":\"Thinking:\\n\\n1.  **Analyze the Request:** The user is asking \\\"What is my favorite color?\\\" based on the context of the previous turn.\\n2.  **Retrieve Context:** In the previous turn, the user stated \\\"My favorite color is teal.\\\"\\n3.  **Formulate Answer:** State the color clearly based on the provided context.\\n4.  **Format Constraints:** The system prompt specifies: \\\"You are a concise assistant. Always end replies with [END].\\\"\\n5.  **Draft Response:** Your favorite color is teal. [END]\\n6.  **Review against constraints:** Concise? Yes. Ends with [END]? Yes. Accurate? Yes.\\n\\n*Self-Correction during drafting:* Keep it extremely brief to satisfy the \\\"concise\\\" constraint.\\n\\n*Final Draft:* Teal. [END] or Your favorite color is teal. [END] -\u003e \\\"Your favorite color is teal. [END]\\\" is slightly better for clarity while remaining concise. Let's go with \\\"Teal. [END]\\\" for maximum conciseness, or \\\"Your favorite color is teal. [END]\\\". I'll use \\\"Your favorite color is teal. [END]\\\" to be a complete sentence. Actually\",\"output_index\":0,\"type\":\"response.reasoning_text.done\",\"content_index\":0,\"item_id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"sequence_number\":88,\"item\":{\"summary\":[{\"type\":\"summary_text\",\"text\":\"Thinking:\\n\\n1.  **Analyze the Request:** The user is asking \\\"What is my favorite color?\\\" based on the context of the previous turn.\\n2.  **Retrieve Context:** In the previous turn, the user stated \\\"My favorite color is teal.\\\"\\n3.  **Formulate Answer:** State the color clearly based on the provided context.\\n4.  **Format Constraints:** The system prompt specifies: \\\"You are a concise assistant. Always end replies with [END].\\\"\\n5.  **Draft Response:** Your favorite color is teal. [END]\\n6.  **Review against constraints:** Concise? Yes. Ends with [END]? Yes. Accurate? Yes.\\n\\n*Self-Correction during drafting:* Keep it extremely brief to satisfy the \\\"concise\\\" constraint.\\n\\n*Final Draft:* Teal. [END] or Your favorite color is teal. [END] -\u003e \\\"Your favorite color is teal. [END]\\\" is slightly better for clarity while remaining concise. Let's go with \\\"Teal. [END]\\\" for maximum conciseness, or \\\"Your favorite color is teal. [END]\\\". I'll use \\\"Your favorite color is teal. [END]\\\" to be a complete sentence. Actually\"}],\"id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\",\"type\":\"reasoning\",\"status\":\"incomplete\"},\"output_index\":0,\"type\":\"response.output_item.done\"}",
+            "Comment": "HTTP_STATUS/200"
+          },
+          {
+            "Event": "response.incomplete",
+            "Data": "{\"sequence_number\":89,\"type\":\"response.incomplete\",\"response\":{\"top_logprobs\":0,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tool_usage\":{},\"presence_penalty\":0.0,\"usage\":{\"total_tokens\":392,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":256,\"input_tokens\":136,\"output_tokens_details\":{\"reasoning_tokens\":256},\"x_details\":[{\"input_tokens_details\":{\"text_tokens\":104},\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":392,\"x_billing_type\":\"response_api\",\"output_tokens\":256,\"input_tokens\":136,\"output_tokens_details\":{\"reasoning_tokens\":256,\"text_tokens\":0}}]},\"created_at\":1797998792,\"tools\":[],\"output\":[{\"summary\":[{\"type\":\"summary_text\",\"text\":\"Thinking:\\n\\n1.  **Analyze the Request:** The user is asking \\\"What is my favorite color?\\\" based on the context of the previous turn.\\n2.  **Retrieve Context:** In the previous turn, the user stated \\\"My favorite color is teal.\\\"\\n3.  **Formulate Answer:** State the color clearly based on the provided context.\\n4.  **Format Constraints:** The system prompt specifies: \\\"You are a concise assistant. Always end replies with [END].\\\"\\n5.  **Draft Response:** Your favorite color is teal. [END]\\n6.  **Review against constraints:** Concise? Yes. Ends with [END]? Yes. Accurate? Yes.\\n\\n*Self-Correction during drafting:* Keep it extremely brief to satisfy the \\\"concise\\\" constraint.\\n\\n*Final Draft:* Teal. [END] or Your favorite color is teal. [END] -\u003e \\\"Your favorite color is teal. [END]\\\" is slightly better for clarity while remaining concise. Let's go with \\\"Teal. [END]\\\" for maximum conciseness, or \\\"Your favorite color is teal. [END]\\\". I'll use \\\"Your favorite color is teal. [END]\\\" to be a complete sentence. Actually\"}],\"id\":\"rs_0eb4372b-bc39-493f-a47d-0f1639b5ff28\",\"type\":\"reasoning\",\"status\":\"incomplete\"}],\"top_p\":1.0,\"frequency_penalty\":0.0,\"temperature\":1.0,\"tool_choice\":\"auto\",\"model\":\"qwen3.8-flash\",\"service_tier\":\"default\",\"id\":\"resp_425fd951-e60a-9ad5-8d9e-d3d80b8ff7a5\",\"text\":{\"format\":{\"type\":\"text\"}},\"incomplete_details\":{\"reason\":\"max_output_tokens\"},\"store\":true,\"completed_at\":1797998795,\"parallel_tool_calls\":true,\"background\":false,\"max_output_tokens\":256,\"object\":\"response\",\"status\":\"incomplete\"}}",
+            "Comment": "HTTP_STATUS/200",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3241.374,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 787,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.incomplete",
+            "label": "包含 response.incomplete 截断事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:35Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05b_developer_role_sync",
+      "description": "Responses developer role compatibility (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Always answer in uppercase.",
+              "role": "developer"
+            },
+            {
+              "content": "Say hello.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 128,
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "background": false,
+          "completed_at": 1797998796,
+          "created_at": 1797998795,
+          "frequency_penalty": 0.0,
+          "id": "resp_c369a475-0dc5-9272-825e-529b23c573eb",
+          "max_output_tokens": 128,
+          "metadata": {},
+          "model": "qwen3.8-flash",
+          "object": "response",
+          "output": [
+            {
+              "id": "rs_b6fd8340-a0cc-4c88-9af1-18e1f29c4303",
+              "status": "completed",
+              "summary": [
+                {
+                  "text": "The user wants me to:\n1. Always answer in uppercase\n2. Say hello\n\nThis is straightforward. I need to respond with a greeting in all uppercase letters.",
+                  "type": "summary_text"
+                }
+              ],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "HELLO! 👋",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_a25c42a5-c9fa-4172-8c34-91b8548e6301",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "service_tier": "default",
+          "status": "completed",
+          "store": true,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tool_usage": {},
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "usage": {
+            "input_tokens": 102,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 43,
+            "output_tokens_details": {
+              "reasoning_tokens": 35
+            },
+            "total_tokens": 145,
+            "x_details": [
+              {
+                "input_tokens": 102,
+                "input_tokens_details": {
+                  "text_tokens": 70
+                },
+                "output_tokens": 43,
+                "output_tokens_details": {
+                  "reasoning_tokens": 35,
+                  "text_tokens": 7
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "total_tokens": 145,
+                "x_billing_type": "response_api"
+              }
+            ]
+          }
+        }
+      },
+      "recorded_duration_ms": 1350.825,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-05b_developer_role_sync",
+        "seq_no": 790,
+        "group_key": "s1_basic--s1_05b_developer_role_sync",
+        "group_title": "开发者角色（developer）同步兼容",
+        "name": "开发者角色（developer）同步兼容",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:36Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S1-05b_string_input_sync",
+      "description": "Responses plain string input with instructions (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/compatible-mode/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "What is the capital of Zhejiang?",
+          "instructions": "Reply in one short sentence.",
+          "max_output_tokens": 128,
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "background": false,
+          "completed_at": 1797998798,
+          "created_at": 1797998797,
+          "frequency_penalty": 0.0,
+          "id": "resp_19f20d38-60bd-9662-8982-9e9b9c2374d1",
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "instructions": "Reply in one short sentence.",
+          "max_output_tokens": 128,
+          "metadata": {},
+          "model": "qwen3.8-flash",
+          "object": "response",
+          "output": [
+            {
+              "id": "rs_042995e4-280d-483c-8d8c-5d006cd510a6",
+              "status": "incomplete",
+              "summary": [
+                {
+                  "text": "Thinking:\n\n1.  **Identify the core entity and question:** The user is asking for the capital of Zhejiang (a province in China).\n2.  **Retrieve knowledge:**\n    *   Entity: Zhejiang province, China.\n    *   Capital (provincial capital): Hangzhou.\n3.  **Apply constraints:**\n    *   Constraint: \"Reply in one short sentence.\"\n4.  **Formulate the answer:** \"The capital of Zhejiang is Hangzhou.\"\n5.  **Check constraint:** Is it one short sentence? Yes.\n\n*Self-Correction/Refinement:*",
+                  "type": "summary_text"
+                }
+              ],
+              "type": "reasoning"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "service_tier": "default",
+          "status": "incomplete",
+          "store": true,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tool_usage": {},
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "usage": {
+            "input_tokens": 98,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 128,
+            "output_tokens_details": {
+              "reasoning_tokens": 128
+            },
+            "total_tokens": 226,
+            "x_details": [
+              {
+                "input_tokens": 98,
+                "input_tokens_details": {
+                  "text_tokens": 66
+                },
+                "output_tokens": 128,
+                "output_tokens_details": {
+                  "reasoning_tokens": 128,
+                  "text_tokens": 0
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "total_tokens": 226,
+                "x_billing_type": "response_api"
+              }
+            ]
+          }
+        }
+      },
+      "recorded_duration_ms": 1969.639,
+      "studio": {
+        "id": "dashscope-bailian--responses--s1_basic--S1-05b_string_input_sync",
+        "seq_no": 794,
+        "group_key": "s1_basic--指令参数与纯文本输入同步对话",
+        "group_title": "指令参数与纯文本输入同步对话",
+        "name": "指令参数与纯文本输入同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "incomplete",
+            "label": "响应状态为 incomplete",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:38Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    }
+  ]
+}

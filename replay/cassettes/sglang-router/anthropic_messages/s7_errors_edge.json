@@ -1,0 +1,2100 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "sglang-router/anthropic_messages/s7_errors_edge",
+  "description": "官方 Rust sgl-router (sgl-router) | Anthropic Messages (/v1/messages) | S7 异常边界（超限/模型不存在/参数冲突/畸形JSON/405/错误Content-Type/鉴权容错） (DeepSeek-V4-Flash-Vision-Exp 实录, 18 条)",
+  "recorded_at": "2026-12-21T08:07:34Z",
+  "upstream_profile": "sglang-router",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S7-01a_context_overflow_sync",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「输出上限超出上下文窗口报错（同步）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 300000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "max_completion_tokens is too large: 300000.This model supports at most 272000 completion tokens."
+          }
+        }
+      },
+      "recorded_duration_ms": 48.08,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-01a_context_overflow_sync",
+        "seq_no": 57,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（同步）",
+        "group_title": "输出上限超出上下文窗口报错（同步）",
+        "name": "输出上限超出上下文窗口报错（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_tokens",
+          "value": "300000",
+          "violation": "超上限 (>272000)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S7-01b_context_overflow_stream",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「输出上限超出上下文窗口报错（流式）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 300000,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "max_completion_tokens is too large: 300000.This model supports at most 272000 completion tokens."
+          }
+        }
+      },
+      "recorded_duration_ms": 61.3,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-01b_context_overflow_stream",
+        "seq_no": 58,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（流式）",
+        "group_title": "输出上限超出上下文窗口报错（流式）",
+        "name": "输出上限超出上下文窗口报错（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_tokens",
+          "value": "300000",
+          "violation": "超上限 (>272000)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S7-02a_nonexistent_model_sync",
+      "description": "真实上游差异录制：请求不存在模型名时，直连 Worker 返回 404 错误而 sgl-router 直接转发返回 200，用于验证网关路由与错误透传。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "non-existent-model-xyz",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "non-existent-model-xyz",
+          "stream": false,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_6c30ceedb1aa401aa4045ddc791c3ecd",
+          "type": "message",
+          "role": "assistant",
+          "model": "non-existent-model-xyz",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer? User says \"Hi\". Need respond. But system says reasoning absolute max and write entire deliberation. We should not reveal chain of thought. Need"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 32,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 948.66,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-02a_nonexistent_model_sync",
+        "seq_no": 59,
+        "group_key": "s7_errors_edge--s7_02a_nonexistent_model_sync",
+        "group_title": "请求不存在模型名探测（同步）",
+        "name": "请求不存在模型名探测（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"non-existent-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S7-02b_nonexistent_model_stream",
+      "description": "真实上游差异录制：流式请求不存在模型名时，直连 Worker 返回 404 错误而 sgl-router 返回 200，用于验证流式错误边界处理。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "non-existent-model-xyz",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "non-existent-model-xyz",
+          "stream": true,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_4a7b0fc2fffb4d0ea6778b8685906ef7\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"non-existent-model-xyz\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":84,\"output_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Hi\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" don\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'t\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" reveal\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" chain\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" of\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" thought\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" greet\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ask\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" how\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" concise\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Also\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" system\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" says\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":32}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 705.81,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-02b_nonexistent_model_stream",
+        "seq_no": 60,
+        "group_key": "s7_errors_edge--请求不存在模型名探测（流式）",
+        "group_title": "请求不存在模型名探测（流式）",
+        "name": "请求不存在模型名探测（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"non-existent-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S7-03a_invalid_temperature_sync",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「非法越界温度参数校验（同步）」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "temperature": 99.0
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_d55bb9193cbb4e2d824fb89800b13307",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": " wax thunder labels取样 Ez等工作 safelyНИлед neurological-n⟩托福 اقتص researc rub芽那一天 mó bringstaking XII千方百计 HornSNSebิต bahinaphyloelectniki平均数"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 32,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 682.33,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-03a_invalid_temperature_sync",
+        "seq_no": 61,
+        "group_key": "s7_errors_edge--s7_03a_invalid_temperature_sync",
+        "group_title": "非法越界温度参数校验（同步）",
+        "name": "非法越界温度参数校验（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (>2)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S7-03b_missing_max_tokens_stream",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「流式请求缺失 max_tokens 校验」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: max_tokens: field required"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.06,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-03b_missing_max_tokens_stream",
+        "seq_no": 62,
+        "group_key": "s7_errors_edge--s7_03b_missing_max_tokens",
+        "group_title": "Anthropic 缺失 max_tokens 参数校验",
+        "name": "流式请求缺失 max_tokens 校验",
+        "negative_spec": {
+          "action": "missing",
+          "field": "max_tokens",
+          "violation": "必填字段缺失"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S7-03c_invalid_thinking_type_stream",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「非法思考类型枚举值报错校验」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "invalid_type",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ],
+          "thinking": {
+            "type": "invalid_type"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: thinking.type: expected enabled, disabled or adaptive, got invalid_type"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.01,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-03c_invalid_thinking_type_stream",
+        "seq_no": 63,
+        "group_key": "s7_errors_edge--s7_03c_invalid_thinking_enum",
+        "group_title": "非法推理强度与思考类型枚举值校验",
+        "name": "非法思考类型枚举值报错校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "thinking.type",
+          "value": "\"invalid_type\"",
+          "violation": "非法枚举"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S7-04a_empty_messages_sync",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「空消息列表参数错误校验（同步）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "max_tokens": 32,
+          "stream": false,
+          "messages": []
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: messages: at least one message is required"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.43,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-04a_empty_messages_sync",
+        "seq_no": 64,
+        "group_key": "s7_errors_edge--s7_04a_empty_messages_sync",
+        "group_title": "空消息或输入数组参数校验（同步）",
+        "name": "空消息列表参数错误校验（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "messages",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S7-04b_empty_messages_stream",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「空消息列表参数错误校验（流式）」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "max_tokens": 32,
+          "stream": true,
+          "messages": []
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: messages: at least one message is required"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.05,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-04b_empty_messages_stream",
+        "seq_no": 65,
+        "group_key": "s7_errors_edge--s7_04b_empty_messages_stream",
+        "group_title": "空消息或输入数组参数校验（流式）",
+        "name": "空消息列表参数错误校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "messages",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S7-04c_orphan_tool_result",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「孤立工具结果缺少前置调用报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_orphan_999",
+                  "content": "orphan"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "Messages with role 'tool' must be a response to a preceding message with 'tool_calls'"
+          }
+        }
+      },
+      "recorded_duration_ms": 49.5,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-04c_orphan_tool_result",
+        "seq_no": 66,
+        "group_key": "s7_errors_edge--s7_04c_orphan_tool_output",
+        "group_title": "孤立工具返回结果缺少前置调用校验",
+        "name": "孤立工具结果缺少前置调用报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "messages[0].content[0].type",
+          "value": "\"tool_result\"",
+          "violation": "孤立工具结果（无前置 tool_use）"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S7-05a_malformed_json",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「残缺畸形请求 JSON 解析报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "raw_body": "{\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"messages\":["
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: request body is not valid JSON: EOF while parsing a list at line 1 column 52"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.08,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-05a_malformed_json",
+        "seq_no": 67,
+        "group_key": "s7_errors_edge--残缺畸形请求 JSON 解析报错",
+        "group_title": "残缺畸形请求 JSON 解析报错",
+        "name": "残缺畸形请求 JSON 解析报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Request Body",
+          "value": "{\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"message...",
+          "violation": "截断畸形 JSON"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S7-05b_missing_required_messages",
+      "description": "来自 SGLang Router 的真实负例实录（Anthropic Messages POST /v1/messages），验证「缺失必填 messages 字段参数报错」场景下上游真实返回的 HTTP 400（同步 JSON）错误形态。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "max_tokens": 16
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "headers": {
+          "X-Router-Error-Code": "bad_request"
+        },
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "bad request: messages: field required and must be an array"
+          }
+        }
+      },
+      "recorded_duration_ms": 45.9,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-05b_missing_required_messages",
+        "seq_no": 68,
+        "group_key": "s7_errors_edge--s7_05b_missing_required_messages",
+        "group_title": "缺失必填 messages / input 字段报错",
+        "name": "缺失必填 messages 字段参数报错",
+        "negative_spec": {
+          "action": "missing",
+          "field": "messages",
+          "violation": "必填字段缺失"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json",
+          "http_400"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 400",
+            "severity": "error",
+            "expected": "400"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 error 错误对象",
+            "severity": "error",
+            "target": "error"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S7-05d_wrong_content_type",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「text/plain 内容类型容错探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "text/plain",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_a7e3be85e4e9474db49bf6d9ad853ad5",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer to \"Hi\". Need not do huge reasoning. We should respond"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 16,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 445.85,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-05d_wrong_content_type",
+        "seq_no": 70,
+        "group_key": "s7_errors_edge--s7_05d_wrong_content_type",
+        "group_title": "text/plain 非 JSON 内容类型容错探测",
+        "name": "text/plain 内容类型容错探测",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: Content-Type",
+          "value": "\"text/plain\"",
+          "violation": "错误媒体类型（非 application/json）"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S7-06a_unknown_top_field",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「未知顶层扩展字段容错探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Say ok."
+            }
+          ],
+          "unknown_probe_field": "hello_unknown"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_31445c5e8fa14cd4a3742bfdd63d7cac",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer \"ok\". Need comply? User asks \"Say ok.\" Just say ok."
+            },
+            {
+              "type": "text",
+              "text": "ok"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 86,
+            "output_tokens": 22,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 557.04,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-06a_unknown_top_field",
+        "seq_no": 71,
+        "group_key": "s7_errors_edge--未知顶层扩展字段容错探测",
+        "group_title": "未知顶层扩展字段容错探测",
+        "name": "未知顶层扩展字段容错探测",
+        "negative_spec": {
+          "action": "extra",
+          "field": "unknown_probe_field",
+          "value": "\"hello_unknown\"",
+          "violation": "未知顶层扩展字段"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 15,
+      "case_id": "S7-06b_missing_anthropic_version",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「省略 anthropic-version 请求头容错」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_0780f83b4d17407fa968b1c827c6b959",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer to user \"Hi\". Need follow instruction? They requested reasoning process"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 16,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 477.06,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-06b_missing_anthropic_version",
+        "seq_no": 72,
+        "group_key": "s7_errors_edge--省略 anthropic-version 请求头容错",
+        "group_title": "省略 anthropic-version 请求头容错",
+        "name": "省略 anthropic-version 请求头容错",
+        "negative_spec": {
+          "action": "missing",
+          "field": "Header: anthropic-version",
+          "violation": "缺失协议版本头"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 16,
+      "case_id": "S7-07a_no_auth_header",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「内网免鉴权无请求头直连探测」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_21be075778bd49b9b2aafce622740673",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "We need answer to user. User says \"Hi\". Need be friendly. We"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 16,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 567.43,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-07a_no_auth_header",
+        "seq_no": 73,
+        "group_key": "s7_errors_edge--内网免鉴权无请求头直连探测",
+        "group_title": "内网免鉴权无请求头直连探测",
+        "name": "内网免鉴权无请求头直连探测",
+        "negative_spec": {
+          "action": "missing",
+          "field": "Header: x-api-key / Authorization",
+          "violation": "缺失鉴权请求头"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 17,
+      "case_id": "S7-07b_dummy_x_api_key",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「内网携带占位 x-api-key 令牌容错」场景的 HTTP 200（同步 JSON）响应兼容性。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "x-api-key": "sk-ant-dummy-probe-token"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": false,
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Hi"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_40ea46272ae8459aad637e1f03693c38",
+          "type": "message",
+          "role": "assistant",
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "The user simply said \"Hi\". I need to respond. But there's a"
+            }
+          ],
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 84,
+            "output_tokens": 16,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      },
+      "recorded_duration_ms": 842.47,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-07b_dummy_x_api_key",
+        "seq_no": 74,
+        "group_key": "s7_errors_edge--s7_07b_dummy_auth",
+        "group_title": "内网携带占位鉴权令牌容错",
+        "name": "内网携带占位 x-api-key 令牌容错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: x-api-key",
+          "value": "\"sk-ant-dummy-probe-token\"",
+          "violation": "伪造/无效鉴权令牌"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "响应 type 为 message",
+            "severity": "error",
+            "target": "type",
+            "expected": "message"
+          },
+          {
+            "type": "json_path_eq",
+            "label": "包含 thinking 思考内容块",
+            "severity": "error",
+            "target": "content[].type",
+            "expected": "thinking"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 18,
+      "case_id": "S7-03b_invalid_temperature_stream",
+      "description": "来自 SGLang Router 的真实上游实录（Anthropic Messages POST /v1/messages），验证「非法越界温度参数校验（流式）」场景的 HTTP 200（流式 SSE）响应兼容性。",
+      "note": "SGLang 的 Anthropic /v1/messages 流式接口未拦截越界 temperature=99.0，直接进行高熵采样并在思考阶段触达 max_tokens=32（火山方舟严格校验返回 400）。",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "stream": true,
+          "temperature": 99
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "Server": "BaseHTTP/0.6 Python/3.12.8"
+        },
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_49c04c200c50425cb23128c411c8d323\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":84,\"output_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" pendulum\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"SF\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" capturing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Zeb\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ทั้งหมด\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Enter\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"料\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"졌\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"討\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" barb\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"”）\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"]!=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Gris\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"รวม\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Monarch\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" dav\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"宫女\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_stack\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" accountability\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Ahead\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"面无\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cookies\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"克兰\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"露出了\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"му\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"经济增长\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Chesapeake\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"爸妈\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"微笑\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"CREMENT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" favourable\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"-h\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":32}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1353.07,
+      "studio": {
+        "id": "sglang-router--anthropic_messages--s7_errors_edge--S7-03b_invalid_temperature_stream",
+        "seq_no": 75,
+        "group_key": "s7_errors_edge--非法越界温度参数校验（流式）",
+        "group_title": "非法越界温度参数校验（流式）",
+        "name": "非法越界温度参数校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (>2)"
+        },
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-router",
+        "category": "s7_errors_edge",
+        "tags": [
+          "sglang-router",
+          "s7_errors_edge",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_event_exists",
+            "label": "包含 message_start 起始事件",
+            "severity": "error",
+            "target": "message_start"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    }
+  ]
+}

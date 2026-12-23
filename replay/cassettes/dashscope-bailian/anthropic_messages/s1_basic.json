@@ -1,0 +1,1185 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/anthropic_messages/s1_basic",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:06:29Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Anthropic single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_SYNC",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "We need to respond to user: \"Reply with exactly: PONG_ANTH_SYNC\". Need output exactly that string. No extra. Ensure final only PONG_ANTH_SYNC.\n",
+              "type": "thinking"
+            },
+            {
+              "text": "PONG_ANTH_SYNC",
+              "type": "text"
+            }
+          ],
+          "id": "msg_555acf9d-b1d6-4807-a6cc-9a0716395576",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 70,
+            "output_tokens": 44,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1255.678,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s1_basic--S1-01_basic_sync",
+        "seq_no": 777,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:29Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Anthropic single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_STREAM",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_b4cc8422-4670-443b-9697-cb4c2a110532\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":70,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need respond\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" exactly\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\": P\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ONG_ANT\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"H_STREAM. Then\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final exactly\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"PONG_ANTH\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"_STREAM\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":23,\"cache_creation_input_tokens\":0,\"input_tokens\":70,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 802.252,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s1_basic--S1-02_basic_stream",
+        "seq_no": 780,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:30Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Anthropic UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_619e9848-ec48-4824-957a-ab5554aad535\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":81,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"我们需要\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答用户\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"：“\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"用中文简短回复\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"，包含一个🚀表情和\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一段3行Python\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" hello代码块。”\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"需要简短\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"中文\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"，包含一个火箭\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"表情和\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"3\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"行Python hello\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"代码块。最终\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"只要\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"满足\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"即可\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。代码\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"块三\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"行，比如\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"：\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n```\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"python\\nname\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" = \\\"World\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\\ng\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"reeting = f\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"Hello,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {name}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"!\\\"\\nprint(g\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"reeting)\\n```\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n中文\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"简短，\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"例如\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"：“\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"好的\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"🚀\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"```python\\n...\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n```”\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"确保\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"代码\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"块有三\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"行 Python\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。不需要\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"解释\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"好的🚀\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"```python\\nname\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" = \\\"World\\\"\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\nmessage\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" = f\\\"Hello\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\", {name}\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"!\\\"\\nprint(message\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\")\\n```\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":143,\"cache_creation_input_tokens\":0,\"input_tokens\":81,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3366.213,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 784,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:34Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Anthropic system prompt + multi-turn stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "system": "You are a concise assistant. Always end replies with [END]."
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_ecc175c9-ba54-470b-abdb-66dda4d33e8a\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":104,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Thinking\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1.  **\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Analyze the Request\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":** The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user is asking \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"What is my favorite\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" color?\\\" based\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" on the\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" previous context.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2.  **\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Review Context:** In\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the previous turn,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the user stated,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"My favorite color\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is teal.\\\" I\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" acknowledged\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it.\\n3\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".  **Form\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ulate Response\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":** State that their\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" favorite color is teal\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n4.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"  **Apply Constraints\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":**\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"    *   Conc\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ise assistant.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"    *   Always\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" end replies\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with [END].\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n5. \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" **Draft Response:**\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Your favorite color is\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" teal. [\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"END] (\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"or similar).\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"6.  **\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Refine:** \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Your favorite color is\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" teal.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" [END]\\\" is\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" perfect\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Keep\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it concise.\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"Your favorite\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" color is teal.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" [END]\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":159,\"cache_creation_input_tokens\":0,\"input_tokens\":104,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1688.284,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 788,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:06:36Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05_system_blocks_sync",
+      "description": "Anthropic structured system blocks (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": "What is 2+2?",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "system": [
+            {
+              "text": "You are concise. Reply in 1 word.",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "Thinking:\n1. Identify the core question: \"What is 2+2?\"\n2. Retrieve the answer: 4.\n3. Apply constraints: \"You are concise. Reply in 1 word.\"\n4. Format output: \"4\" (or \"Four\"). Let's use \"4\". Wait, \"4\" is technically one word/token, but \"Four\" is definitely one word. Let's output \"4\". Actually, \"4\" is perfectly fine. Let's just say \"4\".\n\nWait, does the prompt say \"1 word\"? Yes.\nOutput: 4. (or",
+              "type": "thinking"
+            }
+          ],
+          "id": "msg_14e97cfc-3dce-4598-b6b1-f0b01b7d7655",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "max_tokens",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 70,
+            "output_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1597.409,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s1_basic--S1-05_system_blocks_sync",
+        "seq_no": 792,
+        "group_key": "s1_basic--s1_05b_system_blocks_sync",
+        "group_title": "结构化系统提示词块同步对话",
+        "name": "数组系统提示词与多轮同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "max_tokens",
+            "label": "停止原因为 max_tokens",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:06:37Z",
+        "updated_at": "2026-12-23T04:10:35Z"
+      }
+    }
+  ]
+}

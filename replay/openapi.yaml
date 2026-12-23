@@ -1,0 +1,714 @@
+openapi: 3.1.0
+info:
+  title: Mock LLM Gateway E2E Harness API
+  version: 1.0.0
+  description: |
+    Zero-dependency multi-protocol LLM mock server & SSE streaming fault-injection harness.
+    Supports OpenAI Chat (P1), OpenAI Responses (P2), Anthropic Messages & AWS Bedrock EventStream (P3),
+    and Google Gemini (P4).
+
+    This file is the Single Source of Truth (SSOT) for Replay HTTP endpoints, mock scenarios,
+    slice modes, EOL modes, and synthetic SSE/fault test cases (`replay/http/00-synthetic-sse-faults.http`
+    and `replay/cases.sh`). Real upstream recorded suites live under `replay/cassettes/<suite>/`
+    as their own SSOT, from which `make gen` automatically renders split IDE REST Client files
+    under `replay/http/<suite>/` without bloating this OpenAPI contract.
+    `go test ./...` enforces bidirectional parity across Go AST, OpenAPI, cassettes, and generated files.
+servers:
+  - url: http://127.0.0.1:18080
+    description: Local Mock LLM server (or point BASE_URL to your gateway under test)
+
+tags:
+  - name: LLM
+    description: Protocol-compatible inference endpoints (P1..P4)
+  - name: Admin
+    description: Harness inspection, fault queue, and OpenAPI discovery
+
+paths:
+  /v1/chat/completions:
+    post:
+      tags: [LLM]
+      operationId: createOpenAIChatCompletion
+      summary: OpenAI Chat Completions (P1) — sync & SSE stream
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sse_normal_text:
+                $ref: '#/components/examples/sse_normal_text'
+              sse_half_packet:
+                $ref: '#/components/examples/sse_half_packet'
+              sse_coalesced:
+                $ref: '#/components/examples/sse_coalesced'
+              sse_eof_unterminated:
+                $ref: '#/components/examples/sse_eof_unterminated'
+              sse_tcp_reset:
+                $ref: '#/components/examples/sse_tcp_reset'
+              sse_corrupt_chunk:
+                $ref: '#/components/examples/sse_corrupt_chunk'
+              sse_missing_done:
+                $ref: '#/components/examples/sse_missing_done'
+              sse_missing_usage:
+                $ref: '#/components/examples/sse_missing_usage'
+              sse_keepalive_flood:
+                $ref: '#/components/examples/sse_keepalive_flood'
+              sse_stall:
+                $ref: '#/components/examples/sse_stall'
+              sse_malformed_tool_json:
+                $ref: '#/components/examples/sse_malformed_tool_json'
+              sse_out_of_order:
+                $ref: '#/components/examples/sse_out_of_order'
+      responses:
+        '200':
+          description: JSON payload (stream=false) or text/event-stream (stream=true)
+        '400':
+          description: Protocol parameter conflict or malformed request
+        '401':
+          description: Missing or invalid protocol auth header (`require_auth`)
+        '429':
+          description: Rate limit fault (`http_429`)
+
+  /v1/responses:
+    post:
+      tags: [LLM]
+      operationId: createOpenAIResponse
+      summary: OpenAI Responses API (P2) — sync & SSE stream
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sse_utf8_split:
+                $ref: '#/components/examples/sse_utf8_split'
+      responses:
+        '200':
+          description: JSON payload or SSE stream
+
+  /v1/messages:
+    post:
+      tags: [LLM]
+      operationId: createAnthropicMessage
+      summary: Anthropic Messages API (P3) — sync & SSE stream
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              sse_lines:
+                $ref: '#/components/examples/sse_lines'
+              sse_crlf:
+                $ref: '#/components/examples/sse_crlf'
+              sse_mixed_eol:
+                $ref: '#/components/examples/sse_mixed_eol'
+              sse_mid_error:
+                $ref: '#/components/examples/sse_mid_error'
+              sse_oversized_event:
+                $ref: '#/components/examples/sse_oversized_event'
+      responses:
+        '200':
+          description: JSON payload or Anthropic SSE stream
+
+  /v1/completions:
+    post:
+      tags: [LLM]
+      operationId: createOpenAILegacyCompletion
+      summary: OpenAI Legacy Completions API — sync & SSE stream (supports SGLang cassette replay)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Legacy text completion JSON or SSE stream
+
+  /v1/messages/count_tokens:
+    post:
+      tags: [LLM]
+      operationId: countAnthropicTokens
+      summary: Anthropic Message Token Counting API (supports SGLang cassette replay)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Token count JSON (`input_tokens`)
+
+  /v1beta/models/{model}:generateContent:
+    post:
+      tags: [LLM]
+      operationId: generateGeminiContent
+      summary: Google Gemini GenerateContent (P4) — synchronous JSON
+      responses:
+        '200':
+          description: Gemini JSON response
+
+  /v1beta/models/{model}:streamGenerateContent:
+    post:
+      tags: [LLM]
+      operationId: streamGeminiGenerateContent
+      summary: Google Gemini GenerateContent (P4) — SSE stream
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+            default: gemini-2.5-pro
+        - name: alt
+          in: query
+          required: false
+          schema:
+            type: string
+            default: sse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Gemini SSE stream
+
+  /model/{model}/invoke-with-response-stream:
+    post:
+      tags: [LLM]
+      operationId: invokeBedrockStream
+      summary: AWS Bedrock Binary EventStream (P3 binary CRC32 framing)
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+            default: anthropic.claude-sonnet-4-5-v1:0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: application/vnd.amazon.eventstream binary stream
+
+  /healthz:
+    get:
+      tags: [Admin]
+      operationId: getHealthz
+      summary: Health check and live scenario catalog
+      responses:
+        '200':
+          description: Server status and supported scenarios
+
+  /v1/models:
+    get:
+      tags: [Admin]
+      operationId: listModels
+      summary: List built-in mock models (or replay recorded /v1/models when cassette active)
+      responses:
+        '200':
+          description: OpenAI-compatible model list
+
+  /v1/models/{model}:
+    get:
+      tags: [Admin]
+      operationId: getModel
+      summary: Retrieve one model descriptor (or replay recorded Router 404 vs Worker 200)
+      parameters:
+        - name: model
+          in: path
+          required: true
+          schema:
+            type: string
+            default: DeepSeek-V4-Flash-Vision-Exp
+      responses:
+        '200':
+          description: Single model descriptor JSON
+        '404':
+          description: Model not found (e.g. Rust sgl-router empty 404)
+
+  /replay/openapi.yaml:
+    get:
+      tags: [Admin]
+      operationId: getReplayOpenAPISpec
+      summary: Download this embedded Replay Suite OpenAPI 3.1.0 contract
+      responses:
+        '200':
+          description: Raw YAML OpenAPI specification for the Replay Suite
+
+  /__mock/replay/cassettes:
+    get:
+      tags: [Admin]
+      operationId: listReplayCassettes
+      summary: List available recorded cassettes under replay/cassettes/ and active per-track replay cursors
+      responses:
+        '200':
+          description: Available cassette inventory and active replay cursor status
+
+  /__mock/replay/load:
+    post:
+      tags: [Admin]
+      operationId: loadReplayCassette
+      summary: Load a recorded cassette file or directory suite (e.g. sglang-router / sglang-worker) for zero-inference replay
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cassette:
+                  type: string
+                  description: Single cassette ID or directory suite prefix (e.g. sglang-router, sglang-worker)
+                match_mode:
+                  type: string
+                  enum: [track, request]
+                  description: Sequential track cursor mode or zero-header request matching mode
+                repeat_track_tail:
+                  type: boolean
+      responses:
+        '200':
+          description: Loaded cassette or suite confirmation
+
+  /__mock/replay/reset:
+    post:
+      tags: [Admin]
+      operationId: resetReplayCassette
+      summary: Rewind replay track cursors or unload active cassette back to stateless mock mode
+      responses:
+        '200':
+          description: Reset confirmation
+
+  /__mock/requests:
+    get:
+      tags: [Admin]
+      operationId: listCapturedRequests
+      summary: Inspect captured wire requests and stream_trace chunk evidence
+      parameters:
+        - name: last
+          in: query
+          schema:
+            type: string
+            enum: ["1"]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Captured requests with headers, translated body, and stream_trace
+    delete:
+      tags: [Admin]
+      operationId: clearCapturedRequests
+      summary: Clear captured request history and queued faults
+      responses:
+        '200':
+          description: Cleared confirmation
+
+  /__mock/scenarios:
+    post:
+      tags: [Admin]
+      operationId: queueScenario
+      summary: Queue a scenario/fault for the next N requests without editing client payload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scenario]
+              properties:
+                scenario:
+                  type: string
+                times:
+                  type: integer
+                  default: 1
+      responses:
+        '200':
+          description: Queued confirmation
+
+components:
+  schemas:
+    MockScenario:
+      type: string
+      description: All registered mock scenario tokens (verified against Go AST and /healthz).
+      enum:
+        # normal (12)
+        - text
+        - thinking
+        - tool_call
+        - parallel_tools
+        - thinking_then_tool
+        - structured_json
+        - refusal
+        - cache_usage
+        - max_tokens_stop
+        - bedrock_eventstream
+        - require_auth
+        - strict_params
+        # http_faults (10)
+        - http_400
+        - http_401
+        - http_429
+        - http_500
+        - http_502_html
+        - http_503
+        - http_529
+        - prompt_too_long
+        - corrupt_json
+        - timeout_headers
+        # sse_anomalies (11)
+        - sse_mid_error
+        - sse_tcp_reset
+        - sse_half_packet
+        - sse_corrupt_chunk
+        - sse_missing_done
+        - sse_missing_usage
+        - sse_keepalive_flood
+        - sse_stall
+        - sse_malformed_tool_json
+        - sse_out_of_order
+        - sse_oversized_event
+        # sse_slicing (6)
+        - sse_lines
+        - sse_coalesced
+        - sse_utf8_split
+        - sse_crlf
+        - sse_mixed_eol
+        - sse_eof_unterminated
+
+    SliceMode:
+      type: string
+      description: Transport chunk slicing strategies (verified against internal/sse/config.go).
+      enum:
+        - frame
+        - fixed
+        - lines
+        - coalesced
+        - utf8
+
+    EOLMode:
+      type: string
+      description: SSE line-ending and event delimiter encoding modes (verified against internal/sse/config.go).
+      enum:
+        - lf
+        - crlf
+        - mixed
+
+    StreamTrace:
+      type: object
+      properties:
+        slice_mode:
+          $ref: '#/components/schemas/SliceMode'
+        eol_mode:
+          $ref: '#/components/schemas/EOLMode'
+        eof_unterminated:
+          type: boolean
+        wire_bytes:
+          type: integer
+        chunk_count:
+          type: integer
+        chunk_sizes:
+          type: array
+          items:
+            type: integer
+        chunk_sizes_truncated:
+          type: boolean
+
+  examples:
+    # =========================================================================
+    # Baseline SSE
+    # =========================================================================
+    sse_normal_text:
+      summary: "基线：正常 SSE 流式回复（按帧发送，含 usage 与 [DONE]）"
+      description: "每个逻辑 SSE 事件作为 1 个 HTTP chunk 立即 Flush，用于作为切分/异常用例的参照基线。"
+      x-mock-scenario: "text"
+      x-mock-category: "normal"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-Slice-Mode=frame, contains [DONE]"
+      x-mock-assert-header: "X-Mock-Slice-Mode=frame"
+      x-mock-assert-contains: "[DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"Hello baseline SSE"}]}
+
+    # =========================================================================
+    # SSE Slicing & EOL Cases (6 real-world scenarios)
+    # =========================================================================
+    sse_lines:
+      summary: "切片：逐行发送（event: / data: / 空行各自独立 chunk，参考 magpie）"
+      description: "每个换行符后立即 Flush，测试网关能否把分离到达的 event: 行与 data: 行正确归属为同一 SSE 事件。"
+      x-mock-scenario: "sse_lines"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: true
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-Slice-Mode=lines, each chunk contains at most one newline"
+      x-mock-assert-header: "X-Mock-Slice-Mode=lines"
+      x-mock-assert-contains: "event: message_stop"
+      value: {"model":"claude-sonnet-4-5","stream":true,"messages":[{"role":"user","content":"[mock:sse_lines]"}]}
+
+    sse_coalesced:
+      summary: "切片：多事件粘包 + 跨块截断（参考 Kong / LiteLLM）"
+      description: "第 1 个 chunk 包含完整事件 0 + 半截事件 1，后续成对粘包，专测单回调吐多事件与尾残包拼接。"
+      x-mock-scenario: "sse_coalesced"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: true
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-Slice-Mode=coalesced, chunk[0] merges frame0 + partial frame1"
+      x-mock-assert-header: "X-Mock-Slice-Mode=coalesced"
+      x-mock-assert-contains: "[DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_coalesced]"}]}
+
+    sse_utf8_split:
+      summary: "切片：多字节 UTF-8 跨包劈开（3 字节中文 + 4 字节 Emoji）"
+      description: "模拟公网 TCP/MTU 边界把多字节中文 '你'(3B) 与 Emoji '😀'(4B) 拆进不同 HTTP chunk（参考 cc-switch）。"
+      x-mock-scenario: "sse_utf8_split"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/responses"
+      x-mock-raw-chunked: true
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-Slice-Mode=utf8, reassembled UTF-8 contains 😀🚀"
+      x-mock-assert-header: "X-Mock-Slice-Mode=utf8"
+      x-mock-assert-contains: "response.completed"
+      value: {"model":"gpt-5","stream":true,"input":"[mock:sse_utf8_split]"}
+
+    sse_crlf:
+      summary: "换行：CRLF 分隔符（\\r\\n 与 \\r\\n\\r\\n）"
+      description: "所有行尾与事件分隔符使用 CRLF，检验网关是否错误硬编码 \\n\\n 导致整条流卡死。"
+      x-mock-scenario: "sse_crlf"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-EOL-Mode=crlf, events separated by CRLFCRLF"
+      x-mock-assert-header: "X-Mock-EOL-Mode=crlf"
+      x-mock-assert-contains: "message_stop"
+      value: {"model":"claude-sonnet-4-5","stream":true,"messages":[{"role":"user","content":"[mock:sse_crlf]"}]}
+
+    sse_mixed_eol:
+      summary: "换行：混合分隔符轮转（\\n\\n / \\r\\n\\r\\n / \\n\\r\\n / \\r\\n\\n）"
+      description: "在同一条 SSE 流中按事件轮转 4 种合法混用换行分隔符（模拟中转代理透传 CRLF 上游同时注入 LF 心跳/改写帧）。"
+      x-mock-scenario: "sse_mixed_eol"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-EOL-Mode=mixed, rotates all 4 delimiters"
+      x-mock-assert-header: "X-Mock-EOL-Mode=mixed"
+      x-mock-assert-contains: "message_stop"
+      value: {"model":"claude-sonnet-4-5","stream":true,"messages":[{"role":"user","content":"[mock:sse_mixed_eol]"}]}
+
+    sse_eof_unterminated:
+      summary: "边界：EOF 前最后一个事件缺少尾空行（参考 higress/Vertex AI）"
+      description: "剥离末尾事件的 \\n\\n 直接关闭流；模拟 Vertex AI 生产行为，验证网关不会丢弃最后一个带 usage 的事件。"
+      x-mock-scenario: "sse_eof_unterminated"
+      x-mock-category: "sse_slicing"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Ends directly with 'data: [DONE]' without trailing newline"
+      x-mock-assert-header: "X-Mock-Slice-Mode=frame"
+      x-mock-assert-contains: "data: [DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_eof_unterminated]"}]}
+
+    # =========================================================================
+    # SSE Anomaly Cases (11 registered scenarios)
+    # =========================================================================
+    sse_half_packet:
+      summary: "异常：固定步长半包切分 split_bytes=7（含中文与 Emoji）"
+      description: "兼容旧版固定步长半包指令，按 7 字节/chunk 刷出并含 3B 中文与 4B Emoji。"
+      x-mock-scenario: "sse_half_packet"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: true
+      x-mock-expected-status: 200
+      x-mock-expected: "X-Mock-Slice-Mode=fixed, 7-byte chunks, contains UTF-8 & [DONE]"
+      x-mock-assert-header: "X-Mock-Slice-Mode=fixed"
+      x-mock-assert-contains: "[DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_half_packet,split_bytes=7]"}]}
+
+    sse_mid_error:
+      summary: "异常：流中途吐出协议级错误事件（HTTP 200 后 overloaded_error）"
+      description: "先正常返回 2 帧后截断，注入 Anthropic error/overloaded_error（或 OpenAI/Gemini 对应错误帧），不发终止帧。"
+      x-mock-scenario: "sse_mid_error"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "HTTP 200, contains overloaded_error, omits message_stop"
+      x-mock-assert-header: "X-Mock-Protocol=P3_ANTHROPIC_MESSAGES"
+      x-mock-assert-contains: "overloaded_error"
+      value: {"model":"claude-sonnet-4-5","stream":true,"messages":[{"role":"user","content":"[mock:sse_mid_error,after_chunks=2]"}]}
+
+    sse_tcp_reset:
+      summary: "异常：流中途内核级 TCP RST 硬断链（after_chunks=2）"
+      description: "发出前 2 个 chunk 后 hijack socket 并 SetLinger(0) 强制发送 TCP RST 而非优雅 FIN。"
+      x-mock-scenario: "sse_tcp_reset"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 0
+      x-mock-expected: "HTTP 200 headers + 2 chunks, then abrupt TCP RST (no [DONE])"
+      x-mock-assert-header: ""
+      x-mock-assert-contains: ""
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_tcp_reset,after_chunks=2]"}]}
+
+    sse_corrupt_chunk:
+      summary: "异常：流中途混入畸形 JSON 帧（BROKEN_JSON）"
+      description: "在第 2 帧之后插入无法 json.Unmarshal 的残缺 data 行，验证网关是否容错或显式报错而不 panic。"
+      x-mock-scenario: "sse_corrupt_chunk"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains BROKEN_JSON mid-stream"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "BROKEN_JSON"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_corrupt_chunk]"}]}
+
+    sse_missing_done:
+      summary: "异常：流正常关闭但缺失 [DONE] / message_stop"
+      description: "优雅 EOF 但不发送终结标记，验证网关不会永久挂起或误把未完成流当成完整流缓存。"
+      x-mock-scenario: "sse_missing_done"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains chat.completion.chunk, lacks [DONE]"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "chat.completion.chunk"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_missing_done]"}]}
+
+    sse_missing_usage:
+      summary: "异常：流缺失最终 usage 计费块"
+      description: "省略包含 total_tokens / message_delta 的计费帧，验证网关计费统计不会因空指针崩溃。"
+      x-mock-scenario: "sse_missing_usage"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains [DONE], lacks total_tokens"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "[DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_missing_usage]"}]}
+
+    sse_keepalive_flood:
+      summary: "异常：穿插大量 : keep-alive 注释与 event: ping 心跳"
+      description: "每帧前后插入 SSE 注释行（Anthropic 协议额外插 event: ping），验证网关正确忽略或过滤心跳。"
+      x-mock-scenario: "sse_keepalive_flood"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains ': keep-alive-0' interleaved with data frames"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: ": keep-alive-0"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_keepalive_flood]"}]}
+
+    sse_stall:
+      summary: "异常：首块发出后中途卡顿停顿（delay_ms=150）"
+      description: "发出第 1 个 chunk 后暂停指定毫秒再继续，用于测试网关的 idle-read-timeout 与心跳保活（默认示例 150ms 便于快速验证，调试可调大）。"
+      x-mock-scenario: "sse_stall"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Pauses 150ms after chunk 1, then finishes with [DONE]"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "[DONE]"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_stall,delay_ms=150,stall_after_chunk=1]"}]}
+
+    sse_malformed_tool_json:
+      summary: "异常：工具调用流式参数 JSON 被截断"
+      description: "在 finish_reason=tool_calls 之前发出未闭合的 JSON 片段 '\"Shang'，验证网关/客户端对半截工具参数的容错。"
+      x-mock-scenario: "sse_malformed_tool_json"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains truncated tool args '\"Shang', lacks 'celsius'"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "Shang"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_malformed_tool_json]"}]}
+
+    sse_out_of_order:
+      summary: "异常：终结帧后追加乱序尾包与重复 [DONE]"
+      description: "在 [DONE] 后追加 late_trailing_delta 并再发一次终结帧，验证状态机终结后幂等丢弃。"
+      x-mock-scenario: "sse_out_of_order"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/chat/completions"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Contains late_trailing_delta and duplicate [DONE]"
+      x-mock-assert-header: "X-Mock-Protocol=P1_OPENAI_CHAT"
+      x-mock-assert-contains: "late_trailing_delta"
+      value: {"model":"gpt-4o","stream":true,"messages":[{"role":"user","content":"[mock:sse_out_of_order]"}]}
+
+    sse_oversized_event:
+      summary: "异常：流中途注入超大 SSE 事件（测试 RESYNC 溢出自愈）"
+      description: "在正常事件中间插入超长 payload 事件（示例 4096B，压测可设 oversized_bytes=1048577），测试有界 buffer 丢弃后能否在下一分隔符恢复。"
+      x-mock-scenario: "sse_oversized_event"
+      x-mock-category: "sse_anomaly"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Wire bytes > 4096, followed by valid event: message_stop"
+      x-mock-assert-header: "X-Mock-Protocol=P3_ANTHROPIC_MESSAGES"
+      x-mock-assert-contains: "event: message_stop"
+      value: {"model":"claude-sonnet-4-5","stream":true,"messages":[{"role":"user","content":"[mock:sse_oversized_event,oversized_bytes=4096]"}]}
+
+    # =========================================================================
+    # Agent Loop Termination & Error Primitives (Stop / Goal Lifecycle)
+    # =========================================================================
+    max_tokens_stop_anthropic:
+      summary: "终止态：Anthropic SSE 返回 stop_reason=max_tokens（触发 QueryLoop 提额/续写恢复）"
+      description: "模拟输出达到 max_tokens 截断的流式响应（用于复现 P0-1 max_output_tokens 续写期间清空 stopHookActive 的问题）。"
+      x-mock-scenario: "max_tokens_stop"
+      x-mock-category: "normal"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "HTTP 200 SSE stream with stop_reason=max_tokens"
+      x-mock-assert-header: "X-Mock-Protocol=P3_ANTHROPIC_MESSAGES"
+      x-mock-assert-contains: "\"stop_reason\":\"max_tokens\""
+      value: {"model":"mock-sse-fault","max_tokens":64,"stream":true,"messages":[{"role":"user","content":"[mock:max_tokens_stop]"}]}
+
+    prompt_too_long_anthropic:
+      summary: "不可恢复错误：Anthropic HTTP 400 prompt is too long（上下文超限）"
+      description: "返回协议原生上下文超限 400 错误（用于验证 P0-7 不可恢复错误后 /goal 是否自动清理，以及 StopConditionEvaluator 缩减窗口重试）。"
+      x-mock-scenario: "prompt_too_long"
+      x-mock-category: "http_fault"
+      x-mock-endpoint: "/v1/messages"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 400
+      x-mock-expected: "HTTP 400 invalid_request_error with 'prompt is too long'"
+      x-mock-assert-header: ""
+      x-mock-assert-contains: "prompt is too long"
+      value: {"model":"mock-sse-fault","max_tokens":256,"stream":true,"messages":[{"role":"user","content":"[mock:prompt_too_long]"}]}
+
+    replay_list_cassettes:
+      summary: "回放控制：查询 replay/cassettes/ 已沉淀磁带目录与当前多轨游标"
+      description: "列出所有已录制并落盘在仓库内的可重放磁带及其轨道条数（main_turn / stop_evaluator / agent_hook 等）。"
+      x-mock-method: "GET"
+      x-mock-scenario: "text"
+      x-mock-category: "replay_control"
+      x-mock-endpoint: "/__mock/replay/cassettes"
+      x-mock-raw-chunked: false
+      x-mock-expected-status: 200
+      x-mock-expected: "Returns JSON with cassettes_dir and available cassettes array"
+      x-mock-assert-header: ""
+      x-mock-assert-contains: "cassettes_dir"

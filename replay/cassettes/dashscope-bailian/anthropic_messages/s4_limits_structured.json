@@ -1,0 +1,2290 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "dashscope-bailian/anthropic_messages/s4_limits_structured",
+  "description": "dashscope-bailian cassette",
+  "recorded_at": "2026-12-23T04:07:19Z",
+  "upstream_profile": "dashscope-bailian",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S4-01a_thinking_truncation_sync",
+      "description": "Anthropic max_tokens=20 truncation during thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Explain quantum entanglement step by step.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "signature": "",
+              "thinking": "We need to respond to user: \"Explain quantum entanglement step by step. Already calling",
+              "type": "thinking"
+            }
+          ],
+          "id": "msg_a20122e4-cc0c-472e-8327-ad17e103197b",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "max_tokens",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 71,
+            "output_tokens": 20,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 816.615,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-01a_thinking_truncation_sync",
+        "seq_no": 873,
+        "group_key": "s4_limits_structured--思考阶段达到最大 Token 同步截断",
+        "group_title": "思考阶段达到最大 Token 同步截断",
+        "name": "思考阶段达到最大 Token 同步截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "max_tokens",
+            "label": "停止原因为 max_tokens",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:19Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S4-01_max_tokens_truncation_stream",
+      "description": "Anthropic max_tokens=20 truncation (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Write a detailed essay on distributed consensus algorithms.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_0b9be25d-7ede-4eb9-b40d-7a9fdcd45023\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":70,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need to\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" respond to user:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"Write a detailed\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" essay on distributed consensus\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" algorithms.\\\" Need produce\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"max_tokens\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":20,\"cache_creation_input_tokens\":0,\"input_tokens\":70,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 800.647,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-01_max_tokens_truncation_stream",
+        "seq_no": 875,
+        "group_key": "s4_limits_structured--s4_01b_thinking_truncation_stream",
+        "group_title": "思考阶段达到最大 Token 流式截断",
+        "name": "输出达到最大 Token 上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:20Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S4-02_content_truncation_stream",
+      "description": "Anthropic thinking disabled + max_tokens=16 content truncation",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 16,
+          "messages": [
+            {
+              "content": "Count from 1 to 100 separated by commas.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_b312c638-5dff-419a-8f05-8fece179b6f0\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":38,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\", 2,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" 3, \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"4, 5\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\", 6\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"max_tokens\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":16,\"cache_creation_input_tokens\":0,\"input_tokens\":38,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 777.776,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-02_content_truncation_stream",
+        "seq_no": 877,
+        "group_key": "s4_limits_structured--关闭思考后正文达到上限流式截断",
+        "group_title": "关闭思考后正文达到上限流式截断",
+        "name": "关闭思考后正文达到上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:21Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S4-03_stop_probe_stream",
+      "description": "Anthropic stop_sequences probe (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": "Output exactly: ALPHA BETA STOP_HERE GAMMA DELTA",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "stop_sequences": [
+            "STOP_HERE"
+          ],
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_2298fdf7-a2b9-46ed-ad05-11bf9c03f2bf\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":37,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"AL\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"PHA BETA \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"stop_sequence\",\"stop_sequence\":\"STOP_HERE\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":6,\"cache_creation_input_tokens\":0,\"input_tokens\":37,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 554.359,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-03_stop_probe_stream",
+        "seq_no": 878,
+        "group_key": "s4_limits_structured--s4_03_stop_stream",
+        "group_title": "自定义停止词（stop）触发流式截断",
+        "name": "停止词（stop）参数兼容性流式探测",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:22Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S4-04a_json_schema_nothink_sync",
+      "description": "Anthropic output_config.format json_schema with thinking disabled (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "{\n  \"confidence\": 0.99,\n  \"ok\": true,\n  \"reason\": \"In standard arithmetic (base-10 integers), 2 + 2 equals 4 by definition.\"\n}",
+              "type": "text"
+            }
+          ],
+          "id": "msg_53016c4b-59db-40c6-a08f-e67b0ced7802",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 40,
+            "output_tokens": 48,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1115.664,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-04a_json_schema_nothink_sync",
+        "seq_no": 881,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 同步输出",
+        "group_title": "关闭思考下 JSON Schema 同步输出",
+        "name": "关闭思考下 JSON Schema 同步输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:23Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S4-04b_json_schema_nothink_stream",
+      "description": "Anthropic output_config.format json_schema with thinking disabled (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_4251f13c-f363-4e1a-ad80-50583734e533\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":40,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"{\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n  \\\"confidence\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\": 1\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".0,\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"  \\\"ok\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\": true,\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"  \\\"reason\\\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" statement\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" '\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"2+2=\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"4' is a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" fundamental arithmetic truth\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" based\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" on the Pe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"ano ax\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"ioms and standard\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" integer\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" addition\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" rules\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".\\\"\\n}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":53,\"cache_creation_input_tokens\":0,\"input_tokens\":40,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1194.883,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-04b_json_schema_nothink_stream",
+        "seq_no": 883,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 流式输出",
+        "group_title": "关闭思考下 JSON Schema 流式输出",
+        "name": "关闭思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:25Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S4-04c_json_schema_default_think_stream",
+      "description": "Anthropic output_config.format json_schema under default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "qwen3.8-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "sse_frames": [
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"model\":\"qwen3.8-flash\",\"id\":\"msg_57a9fc74-6ed2-41b0-8d94-12d213f2457a\",\"role\":\"assistant\",\"type\":\"message\",\"content\":[],\"usage\":{\"output_tokens\":1,\"cache_creation_input_tokens\":0,\"input_tokens\":76,\"cache_read_input_tokens\":0}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\",\"signature\":\"\",\"thinking\":\"\"},\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need respond\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to user: \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Evaluate whether 2\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+2=4\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and return JSON matching\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the schema.\\\" Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" infer\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? They didn't\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provide schema in\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" visible\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Maybe must\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output JSON matching some\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expected\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Need decide\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". We can\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ask\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" clarification\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" but user says return\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON matching schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". No\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema given. Maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" there is hidden schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output JSON with some\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fields\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? We need satisfy\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only JSON. But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" without\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema impossible\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Could return\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\": true}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" or maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"answer\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\": true,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"expression\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2+2\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=4\\\"}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Need evaluate\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" whether\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 2+2\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=4 =\u003e\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true. Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching schema?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Maybe common\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tasks\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expect\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema {\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"type\\\":\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"object\\\",\\n \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"properties\\\":{\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"eval\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"uated\\\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"...\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n}?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hmm\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provide\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" minimal JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could be {\\\"result\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":true\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}. But if schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expected\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe from\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" prior\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? There\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no schema. Could\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON object\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fields\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"expression\\\":\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2+2\\\",\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4,\\\"isEqual\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"true}. The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user specifically\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Evaluate whether \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2+2=\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4 and return JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching the schema.\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"whether\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2+2=\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\\\" -\u003e\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" boolean. Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\": {\\\"result\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\": boolean\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}. But no\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can include only\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" boolean?\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be true\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? They\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" said return JSON,\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" object. \\n\\n\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Need maximize\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" acceptance\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Since\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no schema, maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output a\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON object with key\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"result\\\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"matching schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\" impossible\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\";\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe hidden\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" gr\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ader expects exact\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" from\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" some instruction\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" not\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" visible\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need infer from examples\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" benchmark\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asks\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" arithmetic and return JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching schema:\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"type\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"object\\\",\\\"properties\\\":{\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"value\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":{\\\"type\\\":\\\"boolean\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"}}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\\\"required\\\":[\\\"value\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"]}. Hmm\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\nCould output\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"value\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\": true}. Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" choose. Let\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s think of known\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tasks: \\\"Evaluate\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" whether \"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2+2=\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4 and return JSON\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching the schema.\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" There\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" may be a schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" specified\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in API\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" metadata\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Not visible\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". In\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" these\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" prompts\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", often\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" they expect output\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"result\\\": true\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" or maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"valid\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\": true. We\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" more\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" info\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fails\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" if strict. Need\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" pick\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" single\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" boolean\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" named\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"result\\\". The\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" phrase \\\"return\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON matching the schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\" but\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no schema may\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be in\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluation\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" context\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? Could be hidden\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" requiring\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\\\": boolean\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}. Let\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s output\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"result\\\": true\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}. Ensure\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON only\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"signature_delta\",\"signature\":\"\"},\"type\":\"content_block_delta\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\",\"text\":\"\"},\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"{\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n  \\\"co\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"fi\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"d\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"ence\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\": \"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"0\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\".99,\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n  \\\"o\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"k\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\": true,\\n\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"  \\\"reason\\\":\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"2 +\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" 2 equals\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" 4 in\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" standard arithmetic.\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" The provided\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" schema was\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" ambiguous\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\", but\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" this\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" response\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" is valid\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\" JSON.\\\"\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n}\"},\"type\":\"content_block_delta\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"delta\":{\"stop_reason\":\"end_turn\"},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":544,\"cache_creation_input_tokens\":0,\"input_tokens\":76,\"cache_read_input_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 8285.21,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-04c_json_schema_default_think_stream",
+        "seq_no": 890,
+        "group_key": "s4_limits_structured--默认思考下 JSON Schema 流式输出",
+        "group_title": "默认思考下 JSON Schema 流式输出",
+        "name": "默认思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T04:07:33Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S4-05_sampling_top_k_metadata",
+      "description": "Anthropic top_k and metadata sampling parameters",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/apps/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "qwen3.8-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Reply with one word: hello",
+              "role": "user"
+            }
+          ],
+          "metadata": {
+            "user_id": "mock-llm-test"
+          },
+          "model": "qwen3.8-flash",
+          "stream": false,
+          "temperature": 0.3,
+          "thinking": {
+            "type": "disabled"
+          },
+          "top_k": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "istio-envoy"
+        },
+        "json_body": {
+          "content": [
+            {
+              "text": "Hello",
+              "type": "text"
+            }
+          ],
+          "id": "msg_25280dd3-c762-49e2-887b-2723983cc87e",
+          "model": "qwen3.8-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 31,
+            "output_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 546.121,
+      "studio": {
+        "id": "dashscope-bailian--anthropic_messages--s4_limits_structured--S4-05_sampling_top_k_metadata",
+        "seq_no": 891,
+        "group_key": "s4_limits_structured--采样参数 top_k 与元数据组合请求",
+        "group_title": "采样参数 top_k 与元数据组合请求",
+        "name": "采样参数 top_k 与元数据组合请求",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "dashscope-bailian",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T04:07:34Z",
+        "updated_at": "2026-12-23T04:10:36Z"
+      }
+    }
+  ]
+}

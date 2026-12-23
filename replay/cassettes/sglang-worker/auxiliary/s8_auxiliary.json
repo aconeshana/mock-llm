@@ -1,0 +1,475 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "sglang-worker/auxiliary/s8_auxiliary",
+  "description": "直连 Python SGLang Worker (uvicorn) | Auxiliary Endpoints | S8 辅助端点（/v1/models、/v1/models/{id}、/v1/completions、/v1/messages/count_tokens） (DeepSeek-V4-Flash-Vision-Exp 实录, 5 条)",
+  "recorded_at": "2026-12-21T08:07:34Z",
+  "upstream_profile": "sglang-worker",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S8-01a_list_models",
+      "description": "GET /v1/models",
+      "track": "auxiliary",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models",
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "object": "list",
+          "data": [
+            {
+              "id": "DeepSeek-V4-Flash-Vision-Exp",
+              "object": "model",
+              "created": 1797841174,
+              "owned_by": "sglang",
+              "root": "DeepSeek-V4-Flash-Vision-Exp",
+              "parent": null,
+              "max_model_len": 272000
+            }
+          ]
+        }
+      },
+      "recorded_duration_ms": 46.82,
+      "studio": {
+        "id": "sglang-worker--auxiliary--s8_auxiliary--S8-01a_list_models",
+        "seq_no": 306,
+        "group_key": "s8_auxiliary--查询可用模型列表",
+        "group_title": "查询可用模型列表",
+        "name": "查询可用模型列表",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s8_auxiliary",
+        "tags": [
+          "sglang-worker",
+          "s8_auxiliary",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S8-01b_get_model",
+      "description": "GET /v1/models/{model}",
+      "track": "auxiliary",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models/DeepSeek-V4-Flash-Vision-Exp",
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "id": "DeepSeek-V4-Flash-Vision-Exp",
+          "object": "model",
+          "created": 1797841174,
+          "owned_by": "sglang",
+          "root": "DeepSeek-V4-Flash-Vision-Exp",
+          "parent": null,
+          "max_model_len": 272000
+        }
+      },
+      "recorded_duration_ms": 47.11,
+      "note": "单模型详情接口 GET /v1/models/{id} 在直连 sgl-worker 上已实现并返回 200（sgl-router 与火山方舟未实现该接口）。",
+      "studio": {
+        "id": "sglang-worker--auxiliary--s8_auxiliary--S8-01b_get_model",
+        "seq_no": 307,
+        "group_key": "s8_auxiliary--按模型 ID 查询单模型详情",
+        "group_title": "按模型 ID 查询单模型详情",
+        "name": "按模型 ID 查询单模型详情",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s8_auxiliary",
+        "tags": [
+          "sglang-worker",
+          "s8_auxiliary",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S8-02a_completions_sync",
+      "description": "Legacy POST /v1/completions (sync)",
+      "track": "auxiliary",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "last_user_snippet": "The capital of France is",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "prompt": "The capital of France is",
+          "max_tokens": 16,
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "id": "da44b34ee7ca442f9e1505b3b13c135b",
+          "object": "text_completion",
+          "created": 1797841175,
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "choices": [
+            {
+              "index": 0,
+              "text": " ______.",
+              "logprobs": null,
+              "finish_reason": "stop",
+              "matched_stop": 1
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 5,
+            "total_tokens": 8,
+            "completion_tokens": 3,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "reasoning_tokens": 0,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "metadata": {
+            "weight_version": "DeepSeek-V4.1-Flash-1017",
+            "weight_versions": [
+              {
+                "version": "DeepSeek-V4.1-Flash-1017",
+                "start": 0,
+                "end": 3
+              }
+            ]
+          }
+        }
+      },
+      "recorded_duration_ms": 228.36,
+      "studio": {
+        "id": "sglang-worker--auxiliary--s8_auxiliary--S8-02a_completions_sync",
+        "seq_no": 308,
+        "group_key": "s8_auxiliary--传统文本补全接口（同步）",
+        "group_title": "传统文本补全接口（同步）",
+        "name": "传统文本补全接口（同步）",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s8_auxiliary",
+        "tags": [
+          "sglang-worker",
+          "s8_auxiliary",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          },
+          {
+            "type": "json_path_exists",
+            "label": "包含 usage 用量统计",
+            "severity": "warn",
+            "target": "usage"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S8-02b_completions_stream",
+      "description": "Legacy POST /v1/completions (stream)",
+      "track": "auxiliary",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "last_user_snippet": "The capital of France is",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "prompt": "The capital of France is",
+          "max_tokens": 16,
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "eol": "LF",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" l\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\".\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" =\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" \",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\"14\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\".\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" =\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" x\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" is\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" (=\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\"8\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\".\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" y\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" is\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\" (=\",\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "{\"id\":\"968978cd1bed4c05918ba85ea21d4d48\",\"object\":\"text_completion\",\"created\":1797841175,\"model\":\"DeepSeek-V4-Flash-Vision-Exp\",\"choices\":[{\"index\":0,\"text\":\"7\",\"logprobs\":null,\"finish_reason\":\"length\",\"matched_stop\":null}],\"usage\":null}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 417.67,
+      "studio": {
+        "id": "sglang-worker--auxiliary--s8_auxiliary--S8-02b_completions_stream",
+        "seq_no": 309,
+        "group_key": "s8_auxiliary--传统文本补全接口（流式）",
+        "group_title": "传统文本补全接口（流式）",
+        "name": "传统文本补全接口（流式）",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s8_auxiliary",
+        "tags": [
+          "sglang-worker",
+          "s8_auxiliary",
+          "sse"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 SSE",
+            "severity": "error",
+            "expected": "SSE"
+          },
+          {
+            "type": "sse_has_terminator",
+            "label": "包含流结束终止帧",
+            "severity": "error"
+          },
+          {
+            "type": "sse_has_usage",
+            "label": "包含 usage 用量统计帧",
+            "severity": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S8-03_anthropic_count_tokens",
+      "description": "Anthropic POST /v1/messages/count_tokens",
+      "track": "auxiliary",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages/count_tokens",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "DeepSeek-V4-Flash-Vision-Exp",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "last_user_snippet": "Count my tokens please.",
+        "body_json": {
+          "model": "DeepSeek-V4-Flash-Vision-Exp",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count my tokens please."
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {
+          "Server": "uvicorn"
+        },
+        "json_body": {
+          "input_tokens": 35
+        }
+      },
+      "recorded_duration_ms": 48.1,
+      "studio": {
+        "id": "sglang-worker--auxiliary--s8_auxiliary--S8-03_anthropic_count_tokens",
+        "seq_no": 310,
+        "group_key": "s8_auxiliary--消息输入 Token 数量预估计算",
+        "group_title": "消息输入 Token 数量预估计算",
+        "name": "消息输入 Token 数量预估计算",
+        "source_type": "recorded",
+        "provider": "sglang",
+        "provider_variant": "sglang-worker",
+        "category": "s8_auxiliary",
+        "tags": [
+          "sglang-worker",
+          "s8_auxiliary",
+          "json"
+        ],
+        "created_at": "2026-12-21T08:07:34Z",
+        "updated_at": "2026-12-22T08:44:18Z",
+        "assertions": [
+          {
+            "type": "status_eq",
+            "label": "HTTP 状态码为 200",
+            "severity": "error",
+            "expected": "200"
+          },
+          {
+            "type": "wire_format_eq",
+            "label": "传输格式为 JSON",
+            "severity": "error",
+            "expected": "JSON"
+          }
+        ]
+      }
+    }
+  ]
+}
