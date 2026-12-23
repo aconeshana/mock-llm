@@ -1,0 +1,2412 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "tencent-tokenhub/responses/s2_thinking",
+  "description": "tencent-tokenhub cassette",
+  "recorded_at": "2026-12-23T05:43:21Z",
+  "upstream_profile": "tencent-tokenhub",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S2-01a_default_thinking_sync",
+      "description": "Responses default thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Compute 17 * 23 and give the result.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "background": false,
+          "completed_at": 1798004601,
+          "created_at": 1798004601,
+          "error": null,
+          "id": "54798667-4ed0-4747-8935-a450c1ba72c2",
+          "max_output_tokens": 512,
+          "metadata": {},
+          "model": "deepseek/deepseek-flash",
+          "object": "response",
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "dd7b7a8b-b93f-48cd-9969-dbe31fa0113a",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer simple. 17*23 = 391. Need just result."
+                }
+              ],
+              "summary": [],
+              "encrypted_content": "e5d73321-ad10-47ae-9648-e491de7293cb-0"
+            },
+            {
+              "type": "message",
+              "id": "48cee5e7-7f4e-4ebc-a321-d834d7f7f882",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "391",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "final_answer"
+            }
+          ],
+          "output_text": "391",
+          "parallel_tool_calls": true,
+          "reasoning": {},
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 41,
+            "output_tokens": 19,
+            "total_tokens": 60,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 17
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 635.271,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-01a_default_thinking_sync",
+        "seq_no": 1036,
+        "group_key": "s2_thinking--s2_01a_default_sync",
+        "group_title": "默认思考状态（同步）",
+        "name": "默认思考状态同步对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:21Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S2-01b_default_thinking_stream",
+      "description": "Responses default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Compute 19 * 29 and give the result.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"ac784c49-a2d2-47c1-9945-de6dd426a170\",\"object\":\"response\",\"created_at\":1798004602,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"ac784c49-a2d2-47c1-9945-de6dd426a170\",\"object\":\"response\",\"created_at\":1798004602,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"c3702832-352d-4aed-9391-c86ab38ebb40-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" simple\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"19\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"*\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"29\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" =\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"19\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"*(\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"30\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"-\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"1\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\")=\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"570\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"-\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"19\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":24,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"=\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":25,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\"551\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":26,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":27,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" Need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":28,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" just\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":29,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" result\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":30,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\" maybe\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":31,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":32,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"text\":\"We need answer simple. 19*29 = 19*(30-1)=570-19=551. Need just result maybe.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":33,\"output_index\":0,\"item_id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"content_index\":0,\"part\":{\"text\":\"We need answer simple. 19*29 = 19*(30-1)=570-19=551. Need just result maybe.\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":34,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer simple. 19*29 = 19*(30-1)=570-19=551. Need just result maybe.\"}],\"summary\":[],\"encrypted_content\":\"c3702832-352d-4aed-9391-c86ab38ebb40-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":35,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":36,\"output_index\":1,\"item_id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":37,\"output_index\":1,\"item_id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"content_index\":0,\"delta\":\"551\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":38,\"output_index\":1,\"item_id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"content_index\":0,\"text\":\"551\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":39,\"output_index\":1,\"item_id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"551\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":40,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"551\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":41,\"response\":{\"id\":\"ac784c49-a2d2-47c1-9945-de6dd426a170\",\"object\":\"response\",\"created_at\":1798004602,\"completed_at\":1798004602,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"6da7a70c-1244-42aa-a158-f156cae5e6d8\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer simple. 19*29 = 19*(30-1)=570-19=551. Need just result maybe.\"}],\"summary\":[],\"encrypted_content\":\"c3702832-352d-4aed-9391-c86ab38ebb40-0\"},{\"type\":\"message\",\"id\":\"8f574020-61f0-4960-a363-0ed18c45d9d1\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"551\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"551\",\"usage\":{\"input_tokens\":41,\"output_tokens\":30,\"total_tokens\":71,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":28}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1145.323,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-01b_default_thinking_stream",
+        "seq_no": 1039,
+        "group_key": "s2_thinking--s2_01b_default_stream",
+        "group_title": "默认思考状态（流式）",
+        "name": "默认思考状态流式对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:22Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S2-02a_effort_none_sync",
+      "description": "Responses reasoning.effort=none (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning",
+        "body_json": {
+          "input": "What is 7 * 8? Reply with number only.",
+          "max_output_tokens": 128,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "none"
+          },
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "background": false,
+          "completed_at": 1798004603,
+          "created_at": 1798004603,
+          "error": null,
+          "id": "5172230a-6330-4852-a687-f65b3ae07dde",
+          "max_output_tokens": 128,
+          "metadata": {},
+          "model": "deepseek/deepseek-flash",
+          "object": "response",
+          "output": [
+            {
+              "type": "message",
+              "id": "08da2c39-fdfc-415b-ae77-7149dc06d7bb",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "56",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "final_answer"
+            }
+          ],
+          "output_text": "56",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "none"
+          },
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 17,
+            "output_tokens": 1,
+            "total_tokens": 18,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 1466.055,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02a_effort_none_sync",
+        "seq_no": 1046,
+        "group_key": "s2_thinking--s2_02a_disable_effort_none_sync",
+        "group_title": "关闭思考（effort=none，同步）",
+        "name": "关闭推理强度（none）同步输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:24Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S2-02_effort_none_stream",
+      "description": "Responses reasoning.effort=none (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning",
+        "body_json": {
+          "input": "What is 7 * 8? Reply with number only.",
+          "max_output_tokens": 128,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "none"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"7fe03e18-0a23-4edf-ab0e-9b108c7ac3a5\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":128,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"none\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"7fe03e18-0a23-4edf-ab0e-9b108c7ac3a5\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":128,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"none\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"content_index\":0,\"delta\":\"56\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"content_index\":0,\"text\":\"56\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"56\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"56\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":8,\"response\":{\"id\":\"7fe03e18-0a23-4edf-ab0e-9b108c7ac3a5\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":1798004605,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"id\":\"889b4364-0231-4122-aae3-aa51b5232950\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"56\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"56\",\"usage\":{\"input_tokens\":17,\"output_tokens\":1,\"total_tokens\":18,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":0}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":128,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"none\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 604.932,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_none_stream",
+        "seq_no": 1049,
+        "group_key": "s2_thinking--s2_02b_disable_effort_none_stream",
+        "group_title": "关闭思考（effort=none，流式）",
+        "name": "关闭推理强度（none）流式输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:25Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S2-02_effort_minimal_stream",
+      "description": "Responses reasoning.effort=minimal gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:minimal",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"ac75791e-7e61-415b-bd71-1e062ed91231\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"ac75791e-7e61-415b-bd71-1e062ed91231\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"d0cc11df-7458-4d7d-a76f-8c2405e2bbcc-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" classic\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" Ball\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\" Conc\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\"ise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"text\":\"We need answer classic. Ball 0.05. Concise.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"content_index\":0,\"part\":{\"text\":\"We need answer classic. Ball 0.05. Concise.\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":20,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic. Ball 0.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"d0cc11df-7458-4d7d-a76f-8c2405e2bbcc-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":21,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":22,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":23,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\"$\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":24,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":25,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":26,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":27,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\" (\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":28,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\"5\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":29,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\" cents\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":30,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"delta\":\").\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":31,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"text\":\"$0.05 (5 cents).\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":32,\"output_index\":1,\"item_id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"$0.05 (5 cents).\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":33,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05 (5 cents).\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":34,\"response\":{\"id\":\"ac75791e-7e61-415b-bd71-1e062ed91231\",\"object\":\"response\",\"created_at\":1798004605,\"completed_at\":1798004606,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"b0c03881-891d-4c6e-99b1-cc3769b50f9f\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic. Ball 0.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"d0cc11df-7458-4d7d-a76f-8c2405e2bbcc-0\"},{\"type\":\"message\",\"id\":\"e734f4a5-0661-43aa-a6cb-33dca35b40b5\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05 (5 cents).\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"$0.05 (5 cents).\",\"usage\":{\"input_tokens\":67,\"output_tokens\":23,\"total_tokens\":90,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":14}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 758.627,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_minimal_stream",
+        "seq_no": 1052,
+        "group_key": "s2_thinking--s2_05a_effort_minimal",
+        "group_title": "推理强度梯度：极简（minimal）",
+        "name": "极简推理强度（minimal）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "minimal",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:26Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S2-02_effort_low_stream",
+      "description": "Responses reasoning.effort=low gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:low",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "low"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"eea01cfd-4721-4166-b3bb-d4737602ce95\",\"object\":\"response\",\"created_at\":1798004606,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"low\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"eea01cfd-4721-4166-b3bb-d4737602ce95\",\"object\":\"response\",\"created_at\":1798004606,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"low\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"109172dc-22ce-46c3-871b-869b983c4e7d-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" classic\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\":\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" ball\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\",\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" bat\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"1\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\" Conc\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\"ise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":24,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"text\":\"We need answer classic: ball 0.05, bat 1.05. Concise.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":25,\"output_index\":0,\"item_id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"content_index\":0,\"part\":{\"text\":\"We need answer classic: ball 0.05, bat 1.05. Concise.\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":26,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic: ball 0.05, bat 1.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"109172dc-22ce-46c3-871b-869b983c4e7d-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":27,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":28,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":29,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"delta\":\"$\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":30,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":31,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":32,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":33,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":34,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"text\":\"$0.05.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":35,\"output_index\":1,\"item_id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"$0.05.\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":36,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05.\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":37,\"response\":{\"id\":\"eea01cfd-4721-4166-b3bb-d4737602ce95\",\"object\":\"response\",\"created_at\":1798004606,\"completed_at\":1798004607,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"b7740d4f-21aa-4405-bd80-b8c30679d937\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic: ball 0.05, bat 1.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"109172dc-22ce-46c3-871b-869b983c4e7d-0\"},{\"type\":\"message\",\"id\":\"9b4bf324-2493-4adf-b5a1-f34352f7013d\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05.\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"$0.05.\",\"usage\":{\"input_tokens\":67,\"output_tokens\":26,\"total_tokens\":93,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":20}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"low\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 705.497,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_low_stream",
+        "seq_no": 1055,
+        "group_key": "s2_thinking--s2_05b_effort_low",
+        "group_title": "推理强度梯度：低（low）",
+        "name": "低强度推理（low）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "low",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:27Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S2-02_effort_medium_stream",
+      "description": "Responses reasoning.effort=medium gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:medium",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"d224dd2c-e180-48de-9496-27ff412dbd91\",\"object\":\"response\",\"created_at\":1798004607,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"medium\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"d224dd2c-e180-48de-9496-27ff412dbd91\",\"object\":\"response\",\"created_at\":1798004607,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"medium\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"3c2fcedb-858b-4617-a4a3-ca1c3d535414-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" concise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" Classic\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" \"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"10\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" cents\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"?\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" Actually\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" ball\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" $\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\",\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" bat\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" $\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"1\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":24,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":25,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":26,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":27,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" Need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":28,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\" concise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":29,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":30,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"text\":\"We need answer concise. Classic 10 cents? Actually ball $0.05, bat $1.05. Need concise.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":31,\"output_index\":0,\"item_id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"content_index\":0,\"part\":{\"text\":\"We need answer concise. Classic 10 cents? Actually ball $0.05, bat $1.05. Need concise.\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":32,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer concise. Classic 10 cents? Actually ball $0.05, bat $1.05. Need concise.\"}],\"summary\":[],\"encrypted_content\":\"3c2fcedb-858b-4617-a4a3-ca1c3d535414-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":33,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":34,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":35,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\"$\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":36,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":37,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":38,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":39,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\" (\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":40,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\"5\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":41,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\" cents\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":42,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"delta\":\").\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":43,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"text\":\"$0.05 (5 cents).\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":44,\"output_index\":1,\"item_id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"$0.05 (5 cents).\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":45,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05 (5 cents).\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":46,\"response\":{\"id\":\"d224dd2c-e180-48de-9496-27ff412dbd91\",\"object\":\"response\",\"created_at\":1798004607,\"completed_at\":1798004607,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"7b207c6d-0722-4598-aaed-4f80cc82d183\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer concise. Classic 10 cents? Actually ball $0.05, bat $1.05. Need concise.\"}],\"summary\":[],\"encrypted_content\":\"3c2fcedb-858b-4617-a4a3-ca1c3d535414-0\"},{\"type\":\"message\",\"id\":\"61c620a0-e003-4502-8f9c-8b2cb42d0ca3\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05 (5 cents).\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"$0.05 (5 cents).\",\"usage\":{\"input_tokens\":67,\"output_tokens\":35,\"total_tokens\":102,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":26}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"medium\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 619.664,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_medium_stream",
+        "seq_no": 1058,
+        "group_key": "s2_thinking--s2_05c_effort_medium",
+        "group_title": "推理强度梯度：中（medium）",
+        "name": "中等强度推理（medium）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "medium",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:27Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S2-02_effort_high_stream",
+      "description": "Responses reasoning.effort=high gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:high",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "high"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"6ee5375c-41d2-40c5-9a2b-79a381768bd8\",\"object\":\"response\",\"created_at\":1798004608,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"high\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"6ee5375c-41d2-40c5-9a2b-79a381768bd8\",\"object\":\"response\",\"created_at\":1798004608,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"high\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"b9b02112-b730-47bd-b8da-f5c25d595dea-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" concise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" Classic\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" trick\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\":\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" ball\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" $\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" Need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" maybe\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" just\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":21,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\" \\\"$\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":22,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":23,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":24,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":25,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"delta\":\"\\\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":26,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"text\":\"We need answer concise. Classic trick: ball $0.05. Need maybe just \\\"$0.05\\\".\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":27,\"output_index\":0,\"item_id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"content_index\":0,\"part\":{\"text\":\"We need answer concise. Classic trick: ball $0.05. Need maybe just \\\"$0.05\\\".\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":28,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer concise. Classic trick: ball $0.05. Need maybe just \\\"$0.05\\\".\"}],\"summary\":[],\"encrypted_content\":\"b9b02112-b730-47bd-b8da-f5c25d595dea-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":29,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":30,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":31,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"delta\":\"$\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":32,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":33,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":34,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":35,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"text\":\"$0.05\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":36,\"output_index\":1,\"item_id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"$0.05\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":37,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":38,\"response\":{\"id\":\"6ee5375c-41d2-40c5-9a2b-79a381768bd8\",\"object\":\"response\",\"created_at\":1798004608,\"completed_at\":1798004608,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"6d076422-8f79-4120-9b29-fcdbd63e45b8\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer concise. Classic trick: ball $0.05. Need maybe just \\\"$0.05\\\".\"}],\"summary\":[],\"encrypted_content\":\"b9b02112-b730-47bd-b8da-f5c25d595dea-0\"},{\"type\":\"message\",\"id\":\"5ad5e5d1-0a23-4577-8f39-a2727b7090df\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"$0.05\",\"usage\":{\"input_tokens\":67,\"output_tokens\":27,\"total_tokens\":94,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":22}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"high\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 656.092,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_high_stream",
+        "seq_no": 1061,
+        "group_key": "s2_thinking--s2_05d_effort_high",
+        "group_title": "推理强度梯度：高（high）",
+        "name": "高强度推理（high）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "high",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:28Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S2-02_effort_xhigh_stream",
+      "description": "Responses reasoning.effort=xhigh gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:xhigh",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "reasoning": {
+            "effort": "xhigh"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"37377ef1-f291-4bd2-9f4c-aa3c7af8b1b2\",\"object\":\"response\",\"created_at\":1798004609,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"xhigh\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"37377ef1-f291-4bd2-9f4c-aa3c7af8b1b2\",\"object\":\"response\",\"created_at\":1798004609,\"completed_at\":null,\"model\":\"deepseek/deepseek-flash\",\"status\":\"in_progress\",\"output\":[],\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"xhigh\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"status\":\"in_progress\",\"summary\":[],\"encrypted_content\":\"b9b04c43-06e7-4bd8-b13b-d709a5c7ca39-0\"}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\"We\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" need\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" answer\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" classic\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\":\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" ball\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" $\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\" Conc\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\"ise\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":18,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"text\":\"We need answer classic: ball $0.05. Concise.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":19,\"output_index\":0,\"item_id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"content_index\":0,\"part\":{\"text\":\"We need answer classic: ball $0.05. Concise.\",\"type\":\"reasoning_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":20,\"output_index\":0,\"item\":{\"type\":\"reasoning\",\"id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic: ball $0.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"b9b04c43-06e7-4bd8-b13b-d709a5c7ca39-0\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":21,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"status\":\"in_progress\",\"role\":\"assistant\",\"phase\":\"final_answer\",\"content\":[]}}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":22,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":23,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"delta\":\"$\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":24,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"delta\":\"0\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":25,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":26,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"delta\":\"05\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":27,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"text\":\"$0.05\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":28,\"output_index\":1,\"item_id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"content_index\":0,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"$0.05\",\"type\":\"output_text\"}}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":29,\"output_index\":1,\"item\":{\"type\":\"message\",\"id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":30,\"response\":{\"id\":\"37377ef1-f291-4bd2-9f4c-aa3c7af8b1b2\",\"object\":\"response\",\"created_at\":1798004609,\"completed_at\":1798004609,\"model\":\"deepseek/deepseek-flash\",\"status\":\"completed\",\"output\":[{\"type\":\"reasoning\",\"id\":\"4d1b8abe-1658-4c06-80c1-d490b025f608\",\"status\":\"completed\",\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer classic: ball $0.05. Concise.\"}],\"summary\":[],\"encrypted_content\":\"b9b04c43-06e7-4bd8-b13b-d709a5c7ca39-0\"},{\"type\":\"message\",\"id\":\"85419adc-7424-4e8c-af0c-fa67c62977db\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"$0.05\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"output_text\":\"$0.05\",\"usage\":{\"input_tokens\":67,\"output_tokens\":19,\"total_tokens\":86,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens_details\":{\"reasoning_tokens\":14}},\"error\":null,\"metadata\":{},\"temperature\":1,\"top_p\":1,\"max_output_tokens\":512,\"tools\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"xhigh\"},\"tool_choice\":\"auto\",\"text\":{\"format\":{\"type\":\"text\"}},\"top_logprobs\":0,\"truncation\":\"disabled\",\"background\":false,\"store\":false,\"service_tier\":\"default\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 643.725,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-02_effort_xhigh_stream",
+        "seq_no": 1063,
+        "group_key": "s2_thinking--s2_05e_effort_xhigh",
+        "group_title": "推理强度梯度：超高（xhigh）",
+        "name": "超高强度推理（xhigh）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "xhigh",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:29Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S2-04a_history_with_real_signature",
+      "description": "Responses multi-turn history carrying prior reasoning output item",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "text": "We need answer simple. 17*23 = 391. Need just result.",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": "e5d73321-ad10-47ae-9648-e491de7293cb-0",
+              "id": "dd7b7a8b-b93f-48cd-9969-dbe31fa0113a",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": "391",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "background": false,
+          "completed_at": 1798004610,
+          "created_at": 1798004610,
+          "error": null,
+          "id": "6c421ce7-32b4-4b52-bc66-1dc2ebf5eb6b",
+          "max_output_tokens": 512,
+          "metadata": {},
+          "model": "deepseek/deepseek-flash",
+          "object": "response",
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "b65f7b66-a15e-4c59-b997-c92f0a98512e",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer. Need compute 391+9=400. Simple. Must maybe concise."
+                }
+              ],
+              "summary": [],
+              "encrypted_content": "40dada5a-1321-4cb2-a53b-26487e2d82f5-0"
+            },
+            {
+              "type": "message",
+              "id": "aca5104f-4cf1-4535-903d-4f62e09e4f67",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "400",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "final_answer"
+            }
+          ],
+          "output_text": "400",
+          "parallel_tool_calls": true,
+          "reasoning": {},
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 54,
+            "output_tokens": 21,
+            "total_tokens": 75,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 19
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 946.351,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-04a_history_with_real_signature",
+        "seq_no": 1067,
+        "group_key": "s2_thinking--s2_06a_history_with_reasoning",
+        "group_title": "多轮历史回传思考与推理内容",
+        "name": "多轮历史携带思考块与真实签名",
+        "thinking_spec": {
+          "intent": "history",
+          "mechanism": "history_turn",
+          "level": "with_sig",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:30Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S2-04b_history_without_reasoning_content",
+      "description": "Responses multi-turn history omitting prior reasoning item",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": "391",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 512,
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "background": false,
+          "completed_at": 1798004611,
+          "created_at": 1798004611,
+          "error": null,
+          "id": "3a1e3eed-9826-4052-8397-60677f442ba4",
+          "max_output_tokens": 512,
+          "metadata": {},
+          "model": "deepseek/deepseek-flash",
+          "object": "response",
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "017c695c-917c-47dc-9af8-3696c64cd881",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer. 17*23=391, +9=400. Need concise."
+                }
+              ],
+              "summary": [],
+              "encrypted_content": "4ed30b99-971b-4848-a86c-4ea0df159b59-0"
+            },
+            {
+              "type": "message",
+              "id": "2df2cc63-58c1-4af6-bade-81a1f0a0263f",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "400",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "final_answer"
+            }
+          ],
+          "output_text": "400",
+          "parallel_tool_calls": true,
+          "reasoning": {},
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "tool_choice": "auto",
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 54,
+            "output_tokens": 21,
+            "total_tokens": 75,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 19
+            }
+          }
+        }
+      },
+      "recorded_duration_ms": 850.594,
+      "studio": {
+        "id": "tencent-tokenhub--responses--s2_thinking--S2-04b_history_without_reasoning_content",
+        "seq_no": 1070,
+        "group_key": "s2_thinking--s2_06c_history_without_reasoning",
+        "group_title": "多轮历史省略思考与推理内容",
+        "name": "多轮历史省略助手推理内容字段",
+        "thinking_spec": {
+          "intent": "history",
+          "mechanism": "history_turn",
+          "level": "omitted",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:31Z",
+        "updated_at": "2026-12-23T05:45:38Z"
+      }
+    }
+  ]
+}

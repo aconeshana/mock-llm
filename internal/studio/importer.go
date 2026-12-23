@@ -372,6 +372,7 @@ func ScenarioFromCassetteInteraction(cassetteID, upstreamProfile, recordedAt str
 			ContentType: it.Response.ContentType,
 			Headers:     cloneStringMap(it.Response.Headers),
 			JSONBody:    cloneRawMessage(it.Response.JSONBody),
+			RawBody:     it.Response.RawBody,
 			SSEFrames:   append([]sse.Frame(nil), it.Response.SSEFrames...),
 			FrameCount:  len(it.Response.SSEFrames),
 			DurationMs:  it.RecordedDurationMs,

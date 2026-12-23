@@ -1,0 +1,4066 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "tencent-tokenhub/anthropic_messages/s4_limits_structured",
+  "description": "tencent-tokenhub cassette",
+  "recorded_at": "2026-12-23T05:43:50Z",
+  "upstream_profile": "tencent-tokenhub",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S4-01a_thinking_truncation_sync",
+      "description": "Anthropic max_tokens=20 truncation during thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Explain quantum entanglement step by step.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "signature": "ec0a46aa-a3f1-4a3c-8340-49f44b848300",
+              "thinking": "We need answer explain quantum entanglement step by step. Need likely accessible but accurate. Need maybe start with",
+              "type": "thinking"
+            }
+          ],
+          "id": "080d759b-6801-4078-aa49-a92cd9eaccde",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 20,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens_details": {
+              "thinking_tokens": 20
+            },
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 685.44,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-01a_thinking_truncation_sync",
+        "seq_no": 1121,
+        "group_key": "s4_limits_structured--思考阶段达到最大 Token 同步截断",
+        "group_title": "思考阶段达到最大 Token 同步截断",
+        "name": "思考阶段达到最大 Token 同步截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "max_tokens",
+            "label": "停止原因为 max_tokens",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:50Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S4-01_max_tokens_truncation_stream",
+      "description": "Anthropic max_tokens=20 truncation (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Write a detailed essay on distributed consensus algorithms.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"54098471-371d-487d-a74a-b5395e98e818\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":39,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" detailed\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" essay\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" on\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" distributed\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" consensus\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" algorithms\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cover\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fundamentals\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" FL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"P\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" CAP\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"c0bb786f-4c7d-44cc-a8fd-6957a918306a\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":39,\"output_tokens\":20,\"output_tokens_details\":{\"thinking_tokens\":20},\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 611.185,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-01_max_tokens_truncation_stream",
+        "seq_no": 1124,
+        "group_key": "s4_limits_structured--s4_01b_thinking_truncation_stream",
+        "group_title": "思考阶段达到最大 Token 流式截断",
+        "name": "输出达到最大 Token 上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:50Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S4-02_content_truncation_stream",
+      "description": "Anthropic thinking disabled + max_tokens=16 content truncation",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 16,
+          "messages": [
+            {
+              "content": "Count from 1 to 100 separated by commas.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"b9ea9b6e-74ed-4421-a958-d2643123ce70\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":15,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"5\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"6\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":15,\"output_tokens\":16,\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 718.28,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-02_content_truncation_stream",
+        "seq_no": 1127,
+        "group_key": "s4_limits_structured--关闭思考后正文达到上限流式截断",
+        "group_title": "关闭思考后正文达到上限流式截断",
+        "name": "关闭思考后正文达到上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:51Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S4-03_stop_probe_stream",
+      "description": "Anthropic stop_sequences probe (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 128,
+          "messages": [
+            {
+              "content": "Output exactly: ALPHA BETA STOP_HERE GAMMA DELTA",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stop_sequences": [
+            "STOP_HERE"
+          ],
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"6ed71c32-c706-4736-b3cd-4d78d7f3f473\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":20,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"AL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"P\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"HA\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" B\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ETA\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"stop_sequence\",\"stop_sequence\":\"STOP_HERE\"},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":20,\"output_tokens\":9,\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 740.872,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-03_stop_probe_stream",
+        "seq_no": 1129,
+        "group_key": "s4_limits_structured--s4_03_stop_stream",
+        "group_title": "自定义停止词（stop）触发流式截断",
+        "name": "停止词（stop）参数兼容性流式探测",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:52Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S4-04a_json_schema_nothink_sync",
+      "description": "Anthropic output_config.format json_schema with thinking disabled (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "text": "{\n  \"evaluation\": \"true\",\n  \"reasoning\": \"2+2 equals 4 by standard arithmetic; the statement is correct.\"\n}",
+              "type": "text"
+            }
+          ],
+          "id": "5c37d5f2-8c41-476b-9d9f-a3786f4e3145",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 19,
+            "output_tokens": 31,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 1090.372,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-04a_json_schema_nothink_sync",
+        "seq_no": 1134,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 同步输出",
+        "group_title": "关闭思考下 JSON Schema 同步输出",
+        "name": "关闭思考下 JSON Schema 同步输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:53Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S4-04b_json_schema_nothink_stream",
+      "description": "Anthropic output_config.format json_schema with thinking disabled (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"f55d94c8-a280-48e9-8dcf-88c3a3e4e3d4\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":19,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"e\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"valuation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\",\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"reason\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"By\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" standard\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" arithmetic\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" equals\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" foundational\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" mathematical\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" fact\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" Pe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"ano\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" arithmetic\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" conventional\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" number\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" systems\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\".\\\"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":19,\"output_tokens\":43,\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1038.226,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-04b_json_schema_nothink_stream",
+        "seq_no": 1138,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 流式输出",
+        "group_title": "关闭思考下 JSON Schema 流式输出",
+        "name": "关闭思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:55Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S4-04c_json_schema_default_think_stream",
+      "description": "Anthropic output_config.format json_schema under default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "output_config": {
+            "format": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "type": "json_schema"
+            }
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"5821449e-926e-4b6d-a901-9094a3e4e36c\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":45,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" not\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provided\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" prompt\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"!\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" infer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" User\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" says\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" whether\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" produce\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" know\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" No\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" given\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" respond\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" says\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"m\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"atching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" impossible\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" without\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" decide\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fields\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ask\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" instruction\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asks\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Since\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" absent\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" perhaps\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expected\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" output\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" careful\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Since\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" we\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cannot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" match\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" benchmark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expects\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"e\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"valuation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" infer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" from\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" common\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tasks\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" They\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" may\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" have\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" hidden\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" prompt\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" says\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" but\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" included\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" due\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" they\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expect\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" us\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" generate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" based\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" on\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" context\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" from\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" an\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" eval\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" where\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" omitted\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" produce\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" mention\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" use\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fields\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\",\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"equals\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"m\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"atching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" unknown\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" perhaps\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" respond\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Cannot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" match\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" because\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provided\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" they\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asked\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"error\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" not\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provided\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" However\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" better\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provide\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" note\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Des\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ired\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" concise\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" think\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" likely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" adherence\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" test\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" where\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" they\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" forgot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" assistant\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" not\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" halluc\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"inate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" explicitly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asks\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ask\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" might\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expect\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" H\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"mm\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"notes\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"No\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" was\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provided\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\";\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" generic\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" doesn\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'t\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" match\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" unknown\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" as\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Use\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" boolean\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" craft\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" minimal\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"e\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"valuation\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" if\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expects\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" something\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" else\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fail\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" common\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" fields\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" H\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"mm\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Given\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" best\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" state\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" inability\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"error\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"No\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provided\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\";\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cannot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"-m\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"atching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" doesn\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'t\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" However\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" honest\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" decide\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" based\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" on\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" task\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" whether\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" return\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Lik\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ely\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" from\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" benchmark\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" where\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" may\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" assumed\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" They\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" might\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" if\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" includes\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Since\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" they\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" want\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" something\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" like\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'ll\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" produce\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" object\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"m\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"atching\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" impossible\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" mention\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" evaluates\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Could\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" include\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" keys\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cannot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" They\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" But\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" schema\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" unknown\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'ll\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" final\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" only\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" {\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"}.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" That\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" reasonable\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Ensure\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" valid\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" JSON\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"57f81ad3-606b-499e-bb95-47396f259def\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"true\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"expression\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\":\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"4\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":45,\"output_tokens\":651,\"output_tokens_details\":{\"thinking_tokens\":637},\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3683.132,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-04c_json_schema_default_think_stream",
+        "seq_no": 1147,
+        "group_key": "s4_limits_structured--默认思考下 JSON Schema 流式输出",
+        "group_title": "默认思考下 JSON Schema 流式输出",
+        "name": "默认思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:43:59Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S4-05_sampling_top_k_metadata",
+      "description": "Anthropic top_k and metadata sampling parameters",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "content": "Reply with one word: hello",
+              "role": "user"
+            }
+          ],
+          "metadata": {
+            "user_id": "mock-llm-test"
+          },
+          "model": "deepseek/deepseek-flash",
+          "stream": false,
+          "temperature": 0.3,
+          "thinking": {
+            "type": "disabled"
+          },
+          "top_k": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "text": "Hello",
+              "type": "text"
+            }
+          ],
+          "id": "859d85fd-4753-48fe-bd25-13327f21858a",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 1,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 783.052,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s4_limits_structured--S4-05_sampling_top_k_metadata",
+        "seq_no": 1150,
+        "group_key": "s4_limits_structured--采样参数 top_k 与元数据组合请求",
+        "group_title": "采样参数 top_k 与元数据组合请求",
+        "name": "采样参数 top_k 与元数据组合请求",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:43:59Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    }
+  ]
+}

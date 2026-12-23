@@ -1,0 +1,2545 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "tencent-tokenhub/anthropic_messages/s7_errors_edge",
+  "description": "tencent-tokenhub cassette",
+  "recorded_at": "2026-12-23T05:44:32Z",
+  "upstream_profile": "tencent-tokenhub",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S7-01a_context_overflow_sync",
+      "description": "Anthropic max_tokens=300000 overflow (sync)",
+      "note": "腾讯云 TokenHub message 对该负例静默容忍/回退并返回 HTTP 200（S7-01a_context_overflow_sync）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 300000,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "signature": "90fe4499-0be2-43f8-a6a8-ab55d75abd25",
+              "thinking": "The user just said \"Hi\". I should respond warmly and briefly, offering help.",
+              "type": "thinking"
+            },
+            {
+              "text": "Hi there! How cane I help you today?",
+              "type": "text"
+            }
+          ],
+          "id": "f3807169-4f42-4abf-aa8c-e3a295cf4811",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 29,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens_details": {
+              "thinking_tokens": 17
+            },
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 604.696,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-01a_context_overflow_sync",
+        "seq_no": 1223,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（同步）",
+        "group_title": "输出上限超出上下文窗口报错（同步）",
+        "name": "输出上限超出上下文窗口报错（同步）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_tokens",
+          "value": "300000",
+          "violation": "超上限"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:32Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S7-01b_context_overflow_stream",
+      "description": "Anthropic max_tokens=300000 overflow (stream)",
+      "note": "腾讯云 TokenHub message 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-01b_context_overflow_stream）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 300000,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"5f13fadf-4302-49e2-bde6-67ace9ff57f9\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":31,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" hi\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Simple\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" greeting\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" maybe\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" offer\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Des\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ired\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" over\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"verb\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"osity\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"5\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" but\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" trivial\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Hi\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"!\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" How\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" you\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" today\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Also\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" mention\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" assist\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" coding\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Linux\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" etc\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Keep\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" concise\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"9ac04873-9375-4651-9023-51726750abc1\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hi\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"!\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" How\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" you\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" today\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":31,\"output_tokens\":58,\"output_tokens_details\":{\"thinking_tokens\":48},\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 742.229,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-01b_context_overflow_stream",
+        "seq_no": 1229,
+        "group_key": "s7_errors_edge--输出上限超出上下文窗口报错（流式）",
+        "group_title": "输出上限超出上下文窗口报错（流式）",
+        "name": "输出上限超出上下文窗口报错（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "max_tokens",
+          "value": "300000",
+          "violation": "超上限"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:44:32Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S7-01_nonexistent_model",
+      "description": "Anthropic nonexistent model (sync)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400004，The model or service ID nonexistent-diag-model-xyz does not exist. Please check whether the service ID is correct. Servi）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "nonexistent-diag-model-xyz",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "nonexistent-diag-model-xyz",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400004",
+            "message": "The model or service ID nonexistent-diag-model-xyz does not exist. Please check whether the service ID is correct. Service IDs are available in the Online Inference Service list in the console. See: https://cloud.tencent.com/document/product/1823/130079",
+            "message_zh": "请求中的模型或服务 ID nonexistent-diag-model-xyz 不存在，请检查服务 ID 是否正确。服务 ID 可在控制台的在线推理服务列表中查看，查看链接：https://cloud.tencent.com/document/product/1823/130079",
+            "reqid": "4483508b-23d6-4de3-bf26-410c901ae71e"
+          }
+        }
+      },
+      "recorded_duration_ms": 114.401,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-01_nonexistent_model",
+        "seq_no": 1231,
+        "group_key": "s7_errors_edge--s7_02a_nonexistent_model_sync",
+        "group_title": "请求不存在模型名探测（同步）",
+        "name": "请求不存在模型名错误处理",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"nonexistent-diag-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400004",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:33Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S7-02b_nonexistent_model_stream",
+      "description": "Anthropic nonexistent model (stream)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400004，The model or service ID nonexistent-diag-model-xyz does not exist. Please check whether the service ID is correct. Servi）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "nonexistent-diag-model-xyz",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "nonexistent-diag-model-xyz",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400004",
+            "message": "The model or service ID nonexistent-diag-model-xyz does not exist. Please check whether the service ID is correct. Service IDs are available in the Online Inference Service list in the console. See: https://cloud.tencent.com/document/product/1823/130079",
+            "message_zh": "请求中的模型或服务 ID nonexistent-diag-model-xyz 不存在，请检查服务 ID 是否正确。服务 ID 可在控制台的在线推理服务列表中查看，查看链接：https://cloud.tencent.com/document/product/1823/130079",
+            "reqid": "45323d1a-6b44-4ccd-bce2-35438bfd7c32"
+          }
+        }
+      },
+      "recorded_duration_ms": 186.414,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-02b_nonexistent_model_stream",
+        "seq_no": 1233,
+        "group_key": "s7_errors_edge--请求不存在模型名探测（流式）",
+        "group_title": "请求不存在模型名探测（流式）",
+        "name": "请求不存在模型名探测（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "model",
+          "value": "\"nonexistent-diag-model-xyz\"",
+          "violation": "不存在模型名"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400004",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:33Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S7-02_invalid_temperature",
+      "description": "Anthropic temperature=99.0 validation (sync)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400002，The request parameter temperature is invalid or missing. Please check the value of this parameter.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false,
+          "temperature": 99
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400002",
+            "message": "The request parameter temperature is invalid or missing. Please check the value of this parameter.",
+            "message_zh": "请求参数 temperature 无效或缺失，请检查该参数取值是否正确。",
+            "reqid": "bae7c65a-8157-4bf3-ab29-50af0e14de6f"
+          }
+        }
+      },
+      "recorded_duration_ms": 30.669,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-02_invalid_temperature",
+        "seq_no": 1235,
+        "group_key": "s7_errors_edge--s7_03a_invalid_temperature_sync",
+        "group_title": "非法越界温度参数校验（同步）",
+        "name": "非法越界温度参数校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (\u003e2)"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:33Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S7-03b_invalid_temperature_stream",
+      "description": "Anthropic temperature=99.0 validation (stream)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400002，The request parameter temperature is invalid or missing. Please check the value of this parameter.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": true,
+          "temperature": 99
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400002",
+            "message": "The request parameter temperature is invalid or missing. Please check the value of this parameter.",
+            "message_zh": "请求参数 temperature 无效或缺失，请检查该参数取值是否正确。",
+            "reqid": "5f6b4d8a-b65d-4a8b-900c-1846abcf8b9f"
+          }
+        }
+      },
+      "recorded_duration_ms": 32.875,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-03b_invalid_temperature_stream",
+        "seq_no": 1237,
+        "group_key": "s7_errors_edge--非法越界温度参数校验（流式）",
+        "group_title": "非法越界温度参数校验（流式）",
+        "name": "非法越界温度参数校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "temperature",
+          "value": "99",
+          "violation": "越界超上限 (\u003e2)"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:33Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S7-02_missing_max_tokens",
+      "description": "Anthropic omitting required max_tokens field",
+      "note": "腾讯云 TokenHub message 对该负例静默容忍/回退并返回 HTTP 200（S7-02_missing_max_tokens）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "signature": "4d0c4b0f-8ae0-4116-9bf3-be8bc34d09dd",
+              "thinking": "Simple greeting. Respond warmly and offer help.",
+              "type": "thinking"
+            },
+            {
+              "text": "Hi! How can\ncan I help you today?",
+              "type": "text"
+            }
+          ],
+          "id": "6330e0d3-ece6-4a0a-8c74-789bd23b67c6",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 21,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens_details": {
+              "thinking_tokens": 9
+            },
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 1124.865,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-02_missing_max_tokens",
+        "seq_no": 1240,
+        "group_key": "s7_errors_edge--s7_03b_missing_max_tokens",
+        "group_title": "Anthropic 缺失 max_tokens 参数校验",
+        "name": "省略 max_tokens 参数兼容性校验",
+        "negative_spec": {
+          "action": "missing",
+          "field": "max_tokens",
+          "violation": "必填字段缺失"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:35Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S7-03c_invalid_reasoning_effort_stream",
+      "description": "Anthropic invalid thinking.type enum (stream)",
+      "note": "腾讯云 TokenHub message 流式对该负例静默容忍/回退并返回 HTTP 200 SSE（S7-03c_invalid_reasoning_effort_stream）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "invalid_type",
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Hi",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": true,
+          "thinking": {
+            "type": "invalid_type"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"message\":{\"content\":[],\"id\":\"37a6fdd5-260f-43a4-8a49-987e5a22f916\",\"model\":\"deepseek/deepseek-flash\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":31,\"output_tokens\":0,\"service_tier\":\"standard\"}},\"type\":\"message_start\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"3265f204-b920-4c85-aef3-c81c7ffedac4\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hi\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"!\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" How\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"R\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"osa\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" parks\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"R\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"osa\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Parks\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" was\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" an\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" American\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" civil\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" rights\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" activist\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" In\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"195\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"5\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" she\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" refused\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" give\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" up\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" her\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" seat\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":31,\"output_tokens\":32,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 994.547,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-03c_invalid_reasoning_effort_stream",
+        "seq_no": 1244,
+        "group_key": "s7_errors_edge--s7_03c_invalid_thinking_enum",
+        "group_title": "非法推理强度与思考类型枚举值校验",
+        "name": "非法推理强度枚举值报错校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "reasoning_effort",
+          "violation": "非法枚举"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T05:44:36Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S7-03_empty_input",
+      "description": "Anthropic empty messages array (sync)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400002，The request parameter messages is invalid or missing. Please check the value of this parameter.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400002",
+            "message": "The request parameter messages is invalid or missing. Please check the value of this parameter.",
+            "message_zh": "请求参数 messages 无效或缺失，请检查该参数取值是否正确。",
+            "reqid": "ccf021ea-af4d-4238-be3f-954c38cc6f2e"
+          }
+        }
+      },
+      "recorded_duration_ms": 29.115,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-03_empty_input",
+        "seq_no": 1246,
+        "group_key": "s7_errors_edge--s7_04a_empty_messages_sync",
+        "group_title": "空消息或输入数组参数校验（同步）",
+        "name": "空输入数组参数错误校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:36Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S7-04b_empty_input_stream",
+      "description": "Anthropic empty messages array (stream)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400002，The request parameter messages is invalid or missing. Please check the value of this parameter.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [],
+          "model": "deepseek/deepseek-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400002",
+            "message": "The request parameter messages is invalid or missing. Please check the value of this parameter.",
+            "message_zh": "请求参数 messages 无效或缺失，请检查该参数取值是否正确。",
+            "reqid": "f24f9c74-248f-47b7-8803-729a11abe321"
+          }
+        }
+      },
+      "recorded_duration_ms": 46.818,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-04b_empty_input_stream",
+        "seq_no": 1247,
+        "group_key": "s7_errors_edge--s7_04b_empty_messages_stream",
+        "group_title": "空消息或输入数组参数校验（流式）",
+        "name": "空输入数组参数错误校验（流式）",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input",
+          "value": "[]",
+          "violation": "空数组"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:36Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S7-04c_orphan_function_call_output",
+      "description": "Anthropic orphan tool_result without preceding tool_use",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400001，The request is invalid: the request was rejected by an internal MaaS component. Please check the request body, required ）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": [
+                {
+                  "content": "{\"ok\":true}",
+                  "tool_use_id": "toolu_orphan_999",
+                  "type": "tool_result"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400001",
+            "message": "The request is invalid: the request was rejected by an internal MaaS component. Please check the request body, required fields, and request format.",
+            "message_zh": "请求不合法：the request was rejected by an internal MaaS component，请检查请求体、必填字段及请求格式是否正确。",
+            "reqid": "0cbd0fe4-0387-4fe8-8cfe-1fd305342a5e"
+          }
+        }
+      },
+      "recorded_duration_ms": 205.128,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-04c_orphan_function_call_output",
+        "seq_no": 1248,
+        "group_key": "s7_errors_edge--s7_04c_orphan_tool_output",
+        "group_title": "孤立工具返回结果缺少前置调用校验",
+        "name": "孤立工具输出缺少前置调用报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "input[0].type",
+          "value": "\"function_call_output\"",
+          "violation": "孤立工具输出（无前置 function_call）"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400001",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:37Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S7-04a_malformed_json",
+      "description": "Anthropic truncated malformed JSON body",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400001，The request is invalid: invalid anthropic json. Please check the request body, required fields, and request format.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "raw_body": "{\"model\":\"deepseek/deepseek-flash\",\"max_tokens\":32,\"messages\":[{\"role\":\"user\""
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400001",
+            "message": "The request is invalid: invalid anthropic json. Please check the request body, required fields, and request format.",
+            "message_zh": "请求不合法：invalid anthropic json，请检查请求体、必填字段及请求格式是否正确。",
+            "reqid": "d712095c-7522-4317-936d-41620265c6b9"
+          }
+        }
+      },
+      "recorded_duration_ms": 30.529,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-04a_malformed_json",
+        "seq_no": 1249,
+        "group_key": "s7_errors_edge--残缺畸形请求 JSON 解析报错",
+        "group_title": "残缺畸形请求 JSON 解析报错",
+        "name": "残缺畸形请求 JSON 解析报错",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Request Body",
+          "value": "{\"model\":\"deepseek/deepseek-flash\",\"max_tokens\":...",
+          "violation": "截断畸形 JSON"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400001",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:37Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S7-05b_missing_required_input",
+      "description": "Anthropic missing required messages field",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400002，The request parameter messages is invalid or missing. Please check the value of this parameter.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400002",
+            "message": "The request parameter messages is invalid or missing. Please check the value of this parameter.",
+            "message_zh": "请求参数 messages 无效或缺失，请检查该参数取值是否正确。",
+            "reqid": "480f7bb1-7ce3-4bfb-950f-02d8b3b222db"
+          }
+        }
+      },
+      "recorded_duration_ms": 30.811,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-05b_missing_required_input",
+        "seq_no": 1250,
+        "group_key": "s7_errors_edge--s7_05b_missing_required_messages",
+        "group_title": "缺失必填 messages / input 字段报错",
+        "name": "缺失必填 input 字段参数报错",
+        "negative_spec": {
+          "action": "missing",
+          "field": "input",
+          "violation": "必填字段缺失"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:37Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S7-04c_wrong_content_type",
+      "description": "Anthropic wrong Content-Type: text/plain",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 400（JSON，code=400001，The request is invalid: malformed JSON request body. Please check the request body, required fields, and request format.）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "text/plain",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "raw_body": "plain text body instead of json"
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "code": "400001",
+            "message": "The request is invalid: malformed JSON request body. Please check the request body, required fields, and request format.",
+            "message_zh": "请求不合法：malformed JSON request body，请检查请求体、必填字段及请求格式是否正确。"
+          }
+        }
+      },
+      "recorded_duration_ms": 29.025,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-04c_wrong_content_type",
+        "seq_no": 1251,
+        "group_key": "s7_errors_edge--s7_05d_wrong_content_type",
+        "group_title": "text/plain 非 JSON 内容类型容错探测",
+        "name": "错误 Content-Type 请求头容错校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: Content-Type",
+          "value": "\"text/plain\"",
+          "violation": "错误媒体类型（非 application/json）"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "400001",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:37Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 15,
+      "case_id": "S7-05_unknown_top_field",
+      "description": "Anthropic unknown top-level extension field probe",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Reply OK",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "unknown_diag_extension_field": "probe_value_123"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "text": "OK",
+              "type": "text"
+            }
+          ],
+          "id": "90e0073f-0cd2-4ab5-90b5-d061e87aef93",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 1,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 759.934,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-05_unknown_top_field",
+        "seq_no": 1252,
+        "group_key": "s7_errors_edge--未知顶层扩展字段容错探测",
+        "group_title": "未知顶层扩展字段容错探测",
+        "name": "未知顶层扩展字段容错探测",
+        "negative_spec": {
+          "action": "extra",
+          "field": "unknown_diag_extension_field",
+          "value": "\"probe_value_123\"",
+          "violation": "未知顶层扩展字段"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:38Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 16,
+      "case_id": "S7-06b_missing_anthropic_version",
+      "description": "Anthropic omitting anthropic-version header",
+      "note": "腾讯云 TokenHub message 对该负例静默容忍/回退并返回 HTTP 200（S7-06b_missing_anthropic_version）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Reply OK",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "content": [
+            {
+              "text": "OK",
+              "type": "text"
+            }
+          ],
+          "id": "10fe8d8d-83a0-4c50-b99f-6fc03f85c77a",
+          "model": "deepseek/deepseek-flash",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 1,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 710.976,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-06b_missing_anthropic_version",
+        "seq_no": 1253,
+        "group_key": "s7_errors_edge--省略 anthropic-version 请求头容错",
+        "group_title": "省略 anthropic-version 请求头容错",
+        "name": "省略 anthropic-version 请求头容错",
+        "negative_spec": {
+          "action": "missing",
+          "field": "Header: anthropic-version",
+          "violation": "缺失协议版本头"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:39Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 17,
+      "case_id": "S7-06a_no_auth_header",
+      "description": "Anthropic missing auth header (401)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 401（JSON，code=401002，The API Key does not exist or signature verification failed. Please check whether the API Key is correct. See: https://c）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Reply OK",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 401,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "authentication_error",
+            "code": "401002",
+            "message": "The API Key does not exist or signature verification failed. Please check whether the API Key is correct. See: https://console.cloud.tencent.com/tokenhub/apikey",
+            "message_zh": "API Key 不存在或签名校验失败，请检查 API Key 是否正确，查看链接：https://console.cloud.tencent.com/tokenhub/apikey",
+            "reqid": "36e2469f-8d4e-4de6-9cc0-464b201ccdca"
+          }
+        }
+      },
+      "recorded_duration_ms": 30.075,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-06a_no_auth_header",
+        "seq_no": 1254,
+        "group_key": "s7_errors_edge--缺失鉴权请求头返回 401 校验",
+        "group_title": "缺失鉴权请求头返回 401 校验",
+        "name": "缺失鉴权请求头返回 401 校验",
+        "negative_spec": {
+          "action": "missing",
+          "field": "Header: x-api-key / Authorization",
+          "violation": "缺失鉴权请求头"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "401",
+            "label": "HTTP 状态码为 401",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "401002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "authentication_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:39Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    },
+    {
+      "seq": 18,
+      "case_id": "S7-06b_invalid_auth_header",
+      "description": "Anthropic invalid API key probe (401)",
+      "note": "腾讯云 TokenHub message 真实上游返回 HTTP 401（JSON，code=401002，The API Key does not exist or signature verification failed. Please check whether the API Key is correct. See: https://c）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "deepseek/deepseek-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 32,
+          "messages": [
+            {
+              "content": "Reply OK",
+              "role": "user"
+            }
+          ],
+          "model": "deepseek/deepseek-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 401,
+        "content_type": "application/json",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "authentication_error",
+            "code": "401002",
+            "message": "The API Key does not exist or signature verification failed. Please check whether the API Key is correct. See: https://console.cloud.tencent.com/tokenhub/apikey",
+            "message_zh": "API Key 不存在或签名校验失败，请检查 API Key 是否正确，查看链接：https://console.cloud.tencent.com/tokenhub/apikey",
+            "reqid": "8e42af5c-6a73-4bcb-a3b5-8dc45851919e"
+          }
+        }
+      },
+      "recorded_duration_ms": 28.768,
+      "studio": {
+        "id": "tencent-tokenhub--anthropic_messages--s7_errors_edge--S7-06b_invalid_auth_header",
+        "seq_no": 1255,
+        "group_key": "s7_errors_edge--s7_06b_invalid_auth",
+        "group_title": "无效鉴权令牌返回 401 校验",
+        "name": "无效 Bearer 令牌返回 401 校验",
+        "negative_spec": {
+          "action": "invalid",
+          "field": "Header: Authorization",
+          "value": "\"Bearer sk-invalid-probe-token\"",
+          "violation": "伪造/无效鉴权令牌"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "401",
+            "label": "HTTP 状态码为 401",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "401002",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "authentication_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "tencent-tokenhub",
+        "category": "s7_errors_edge",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T05:44:39Z",
+        "updated_at": "2026-12-23T05:45:39Z"
+      }
+    }
+  ]
+}

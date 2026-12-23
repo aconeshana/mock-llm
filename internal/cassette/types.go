@@ -176,6 +176,7 @@ type RecordedResponse struct {
 	Headers     map[string]string `json:"headers,omitempty"`
 	SSEFrames   []sse.Frame       `json:"sse_frames,omitempty"`
 	JSONBody    json.RawMessage   `json:"json_body,omitempty"`
+	RawBody     string            `json:"raw_body,omitempty"`
 }
 
 // Validate guarantees that a Cassette is well-formed and permanently replayable by the Replay suite.
@@ -211,7 +212,7 @@ func Validate(c *Cassette) error {
 				return fmt.Errorf("cassette %q interaction[%d] wire_format=SSE but sse_frames is empty", c.ID, i)
 			}
 		case FormatJSON:
-			if len(bytes.TrimSpace(it.Response.JSONBody)) == 0 {
+			if len(bytes.TrimSpace(it.Response.JSONBody)) == 0 && strings.TrimSpace(it.Response.RawBody) == "" {
 				return fmt.Errorf("cassette %q interaction[%d] wire_format=JSON but json_body is empty", c.ID, i)
 			}
 		case FormatEmpty:

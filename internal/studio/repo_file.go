@@ -1086,6 +1086,7 @@ func (r *FileRepository) flushCassetteFileLocked(cassetteID string) error {
 				ContentType: sc.Response.ContentType,
 				Headers:     cloneStringMap(sc.Response.Headers),
 				JSONBody:    cloneRawMessage(sc.Response.JSONBody),
+				RawBody:     sc.Response.RawBody,
 				SSEFrames:   append([]sse.Frame(nil), sc.Response.SSEFrames...),
 			},
 			RecordedDurationMs: sc.Response.DurationMs,
