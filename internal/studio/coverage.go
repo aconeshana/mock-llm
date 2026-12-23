@@ -505,7 +505,7 @@ func canonicalLayerValue(dim, raw string) (string, bool) {
 			return "", false
 		}
 		switch v {
-		case "minimal", "low", "medium", "high", "xhigh":
+		case "minimal", "low", "medium", "high", "xhigh", "max":
 			return "on", true
 		default:
 			return v, true

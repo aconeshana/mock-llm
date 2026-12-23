@@ -1,0 +1,728 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/anthropic_messages/s1_basic",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:17:53Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Anthropic single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_SYNC",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a90930be38f3ace7ce4b8dbe18c",
+          "type": "message",
+          "role": "assistant",
+          "model": "MiniMax-M3.1-Flash",
+          "content": [
+            {
+              "thinking": "We need answer exactly string. Need comply.",
+              "signature": "042a89f8f30290f2d85b1504eea595fa766f3338666e64f07e7c9c8a8df9cf3c",
+              "type": "thinking"
+            },
+            {
+              "text": "PONG_ANTH_SYNC",
+              "type": "text"
+            }
+          ],
+          "usage": {
+            "input_tokens": 83,
+            "output_tokens": 17,
+            "cache_read_input_tokens": 128,
+            "output_tokens_details": {
+              "thinking_tokens": 9
+            }
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1248.873,
+      "studio": {
+        "id": "minimax-official--anthropic_messages--s1_basic--S1-01_basic_sync",
+        "seq_no": 1741,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:17:53Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Anthropic single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_STREAM",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"077a9a9237ec59b52a2665acd472e410\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"MiniMax-M3.1-Flash\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We need answer exactly string. Need ensure no extra.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"fc3873f0b1f7cda20f6b82ad071b340c925f5b6a2d56901de6075afafcc292f2\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"PONG_ANTH_STREAM\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":83,\"output_tokens\":19,\"cache_read_input_tokens\":128,\"output_tokens_details\":{\"thinking_tokens\":12}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3124.768,
+      "studio": {
+        "id": "minimax-official--anthropic_messages--s1_basic--S1-02_basic_stream",
+        "seq_no": 1747,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:57Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Anthropic UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"077a9a9548edd7ce6e0be6e1d7cfddd4\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"MiniMax-M3.1-Flash\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"We need answer Chinese concise, include one rocket emoji and a 3-line Python hello code block. Need interpret\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"3行Python hello代码块\\\" likely exactly 3 lines in Python code block that says hello. Could be:\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"```python\\nprint(\\\"Hello, 世界！\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello, Python!\\\")\\n```\\nAnd include 🚀. Brief. Need ensure only one\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 🚀 emoji. Chinese intro perhaps \\\"你好！🚀\\\" then block. They asked contains one emoji and a paragraph\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"? \\\"包含一个🚀表情和一段3行Python hello代码块。\\\" Yes. Answer concise.\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"90da6263c0b35a09b386481753c6e998fe47ab11fb729ad4abdefef6b7d819b5\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello, Python!\\\")\\n```\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":27,\"output_tokens\":152,\"cache_read_input_tokens\":192,\"output_tokens_details\":{\"thinking_tokens\":123}}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2246.706,
+      "studio": {
+        "id": "minimax-official--anthropic_messages--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 1750,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:59Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Anthropic system prompt + multi-turn stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "system": "You are a concise assistant. Always end replies with [END]."
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"077a9a972675f44162ec18dc4c214eb3\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"MiniMax-M3.1-Flash\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"cache_read_input_tokens\":0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\":\"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"Your favorite color is teal. [END]\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":246,\"output_tokens\":12,\"cache_read_input_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2763.565,
+      "studio": {
+        "id": "minimax-official--anthropic_messages--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 1753,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:02Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05_system_blocks_sync",
+      "description": "Anthropic structured system blocks (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is 2+2?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false,
+          "system": [
+            {
+              "text": "You are concise. Reply in 1 word.",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a9a900e56b3fe1ed85981957ce5",
+          "type": "message",
+          "role": "assistant",
+          "model": "MiniMax-M3.1-Flash",
+          "content": [
+            {
+              "text": "Four",
+              "type": "text"
+            }
+          ],
+          "usage": {
+            "input_tokens": 85,
+            "output_tokens": 3,
+            "cache_read_input_tokens": 128
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1814.073,
+      "studio": {
+        "id": "minimax-official--anthropic_messages--s1_basic--S1-05_system_blocks_sync",
+        "seq_no": 1754,
+        "group_key": "s1_basic--s1_05b_system_blocks_sync",
+        "group_title": "结构化系统提示词块同步对话",
+        "name": "数组系统提示词与多轮同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:04Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

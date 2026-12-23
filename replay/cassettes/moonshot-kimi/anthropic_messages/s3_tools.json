@@ -1,0 +1,4546 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "moonshot-kimi/anthropic_messages/s3_tools",
+  "description": "moonshot-kimi cassette",
+  "recorded_at": "2026-12-23T06:05:25Z",
+  "upstream_profile": "moonshot-kimi",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S3-01a_single_tool_sync",
+      "description": "Anthropic single tool call (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Check weather in Shanghai using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": false,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "chatcmpl-6b2b64a46b8b8a40d5b8f8f8",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "The user wants to check the weather in Shanghai using the get_weather function. This is a straightforward function call with the city parameter set to \"Shanghai\"."
+            },
+            {
+              "type": "tool_use",
+              "id": "get_weather_0_dba7cfc3",
+              "name": "get_weather",
+              "input": {
+                "city": "Shanghai"
+              }
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 62,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 33
+            },
+            "service_tier": "standard",
+            "inference_geo": "not_available",
+            "prompt_tokens": 62,
+            "cached_tokens": 62,
+            "completion_tokens": 52,
+            "total_tokens": 114
+          }
+        }
+      },
+      "recorded_duration_ms": 1759.869,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-01a_single_tool_sync",
+        "seq_no": 1447,
+        "group_key": "s3_tools--单工具调用同步返回",
+        "group_title": "单工具调用同步返回",
+        "name": "单工具调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:25Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S3-01b_single_tool_stream",
+      "description": "Anthropic single tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Check weather in Beijing using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64a68d0d04b0b5d5204f\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":62,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":62,\"cached_tokens\":62}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" wants\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Beijing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" using\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_we\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" parameter\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" set\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ijing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"get_weather_0_8e104ebf\",\"name\":\"get_weather\",\"input\":{}}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"Be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ijing\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":62,\"output_tokens\":53,\"output_tokens_details\":{\"thinking_tokens\":34},\"prompt_tokens\":62,\"completion_tokens\":53,\"total_tokens\":115,\"cached_tokens\":62}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1769.786,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-01b_single_tool_stream",
+        "seq_no": 1448,
+        "group_key": "s3_tools--单工具调用参数流式增量返回",
+        "group_title": "单工具调用参数流式增量返回",
+        "name": "单工具调用参数流式增量返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:27Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S3-02_empty_args_tool_stream",
+      "description": "Anthropic zero-argument tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_server_time"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Call get_server_time to check current UTC time.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current UTC server timestamp (takes no parameters)",
+              "input_schema": {
+                "properties": {},
+                "type": "object"
+              },
+              "name": "get_server_time"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64a8be9222e9bad038d3\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":56,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":56,\"cached_tokens\":56}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" wants\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_server\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_time\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" current\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" UTC\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" time\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" request\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" parameters\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" needed\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"get_server_time_0_564fc15f\",\"name\":\"get_server_time\",\"input\":{}}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":56,\"output_tokens\":42,\"output_tokens_details\":{\"thinking_tokens\":29},\"prompt_tokens\":56,\"completion_tokens\":42,\"total_tokens\":98,\"cached_tokens\":56}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1401.46,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-02_empty_args_tool_stream",
+        "seq_no": 1452,
+        "group_key": "s3_tools--无参工具调用流式返回",
+        "group_title": "无参工具调用流式返回",
+        "name": "无参工具调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:29Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S3-03_text_and_tool_mixed_stream",
+      "description": "Anthropic mixed text + tool_use (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "First briefly explain that you will check Hangzhou weather, then call get_weather for Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64a9ab903842a97e6d4b\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":73,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":73,\"cached_tokens\":73}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" wants\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Brief\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" explain\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" will\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_we\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" first\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" say\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" something\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" brief\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" like\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I'll\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" current\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" then\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" make\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Since\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" these\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" are\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" independent\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" (\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" text\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" doesn't\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" depend\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" on\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" result\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"),\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provide\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" text\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" same\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" structure\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" properly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"I'll\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" current\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":2,\"content_block\":{\"type\":\"tool_use\",\"id\":\"get_weather_0_eec77e1e\",\"name\":\"get_weather\",\"input\":{}}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":2}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":73,\"output_tokens\":117,\"output_tokens_details\":{\"thinking_tokens\":90},\"prompt_tokens\":73,\"completion_tokens\":117,\"total_tokens\":190,\"cached_tokens\":73}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3253.174,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-03_text_and_tool_mixed_stream",
+        "seq_no": 1456,
+        "group_key": "s3_tools--正文与工具调用同轮混合流式输出",
+        "group_title": "正文与工具调用同轮混合流式输出",
+        "name": "正文与工具调用同轮混合流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:32Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S3-03_parallel_tools_sync",
+      "description": "Anthropic parallel multiple tool calls (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Tokyo and get_stock_price for AAPL.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "chatcmpl-6b2b64ad3fadd2c9a9c145e8",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "The user wants me to call two functions in one step: get_weather for Tokyo and get_stock_price for AAPL. Since these two function calls are independent of each other, I can make them in the same function_calls block."
+            },
+            {
+              "type": "tool_use",
+              "id": "get_weather_0_7b1c9839",
+              "name": "get_weather",
+              "input": {
+                "city": "Tokyo"
+              }
+            },
+            {
+              "type": "tool_use",
+              "id": "get_stock_price_1_aa36b409",
+              "name": "get_stock_price",
+              "input": {
+                "symbol": "AAPL"
+              }
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 104,
+            "output_tokens": 83,
+            "output_tokens_details": {
+              "thinking_tokens": 48
+            },
+            "service_tier": "standard",
+            "inference_geo": "not_available",
+            "prompt_tokens": 104,
+            "cached_tokens": 104,
+            "completion_tokens": 83,
+            "total_tokens": 187
+          }
+        }
+      },
+      "recorded_duration_ms": 2085.073,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-03_parallel_tools_sync",
+        "seq_no": 1463,
+        "group_key": "s3_tools--多工具并行调用同步返回",
+        "group_title": "多工具并行调用同步返回",
+        "name": "多工具并行调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:35Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S3-04_parallel_tools_stream",
+      "description": "Anthropic parallel multiple tool calls (stream)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Shenzhen and get_stock_price for AAPL.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64af028340098bc126b8\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":104,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":104,\"cached_tokens\":104}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" wants\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" two\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" functions\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" step\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_we\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Shenzhen\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_stock\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_price\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" A\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"APL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Since\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" these\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" two\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" calls\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" are\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" independent\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" of\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" each\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" other\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" make\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" them\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" same\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_calls\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" block\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"get_weather_0_9ce019f6\",\"name\":\"get_weather\",\"input\":{}}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"S\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"hen\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"zhen\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":2,\"content_block\":{\"type\":\"tool_use\",\"id\":\"get_stock_price_1_538e157e\",\"name\":\"get_stock_price\",\"input\":{}}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"symbol\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"A\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"APL\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":2}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":104,\"output_tokens\":84,\"output_tokens_details\":{\"thinking_tokens\":48},\"prompt_tokens\":104,\"completion_tokens\":84,\"total_tokens\":188,\"cached_tokens\":104}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2047.447,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-04_parallel_tools_stream",
+        "seq_no": 1472,
+        "group_key": "s3_tools--多工具并行调用流式返回",
+        "group_title": "多工具并行调用流式返回",
+        "name": "多工具并行调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content_block.type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:37Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S3-05_r1_tool_call",
+      "description": "Anthropic multi-turn tool loop R1: tool_use",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "chatcmpl-6b2b64b120e45b6296c02fec",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "The user is asking for the weather in Hangzhou. I have a function called `get_weather` that takes a city name as a parameter. I should call this function with \"Hangzhou\" as the argument."
+            },
+            {
+              "type": "tool_use",
+              "id": "get_weather_0_800e1620",
+              "name": "get_weather",
+              "input": {
+                "city": "Hangzhou"
+              }
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 61,
+            "output_tokens": 64,
+            "output_tokens_details": {
+              "thinking_tokens": 45
+            },
+            "service_tier": "standard",
+            "inference_geo": "not_available",
+            "prompt_tokens": 61,
+            "cached_tokens": 61,
+            "completion_tokens": 64,
+            "total_tokens": 125
+          }
+        }
+      },
+      "recorded_duration_ms": 1616.601,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-05_r1_tool_call",
+        "seq_no": 1478,
+        "group_key": "s3_tools--多轮工具闭环首轮触发调用",
+        "group_title": "多轮工具闭环首轮触发调用",
+        "name": "多轮工具闭环首轮触发调用",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:39Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S3-05_r2_tool_output_stream",
+      "description": "Anthropic multi-turn tool loop R2: tool_result stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "id": "get_weather_0_800e1620",
+                  "input": {
+                    "city": "Hangzhou"
+                  },
+                  "name": "get_weather",
+                  "type": "tool_use"
+                }
+              ],
+              "role": "assistant"
+            },
+            {
+              "content": [
+                {
+                  "content": "{\"city\":\"Hangzhou\",\"temp_c\":22,\"condition\":\"sunny\"}",
+                  "tool_use_id": "get_weather_0_800e1620",
+                  "type": "tool_result"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64b303f87b9e4927a863\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":114,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":114,\"cached_tokens\":0}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asked\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" returned\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it's\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"22\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"°C\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sunny\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" present\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" information\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" clearly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" currently\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" **\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"22\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"°C\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" **\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"unny\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**.\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":114,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":53,\"output_tokens_details\":{\"thinking_tokens\":35},\"prompt_tokens\":114,\"completion_tokens\":53,\"total_tokens\":167,\"cached_tokens\":0}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1366.722,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-05_r2_tool_output_stream",
+        "seq_no": 1484,
+        "group_key": "s3_tools--多轮工具闭环次轮回传结果流",
+        "group_title": "多轮工具闭环次轮回传结果流",
+        "name": "多轮工具闭环次轮回传结果流",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:40Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S3-06a_tool_choice_none",
+      "description": "Anthropic tool_choice=none",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "none"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64b520e45b6296c02fed\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":61,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":61,\"cached_tokens\":61}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asking\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" have\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" called\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" `\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"_we\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"`\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" takes\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" name\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" as\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" parameter\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" call\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" this\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" function\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" as\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" city\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"I'll\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" you\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" get\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" that\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" information\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" (\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Note\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" information\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" may\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" not\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" real\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-time\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".)\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ไ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ม่\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ส\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"าม\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"าร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ถ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ถ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"อ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ด\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ห\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ั\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ส\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"เ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"นื\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"้อ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ห\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"าที่\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"เข\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"้\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"าร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ห\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ั\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ส\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ได้\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"เ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"นื\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"่\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"อง\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"จาก\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ไ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ม่\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"มี\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ก\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ุ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ญ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"แ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"จ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ถ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"อ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ด\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ห\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ั\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ส\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ที่\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"จ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ำ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"เป็น\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" (\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ต\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ั\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ว\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ถ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"อ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ด\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ห\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ั\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ส\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"อง\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ับ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ร\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ู\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ป\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"แ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"บ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"บ\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" '\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"json\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"')\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" apologize\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" but\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" encountered\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" an\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" error\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" while\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" trying\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" retrieve\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" information\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" cannot\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" access\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" real\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-time\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" data\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" at\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" moment\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"For\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" accurate\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" up\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-date\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" information\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" for\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Hang\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"zhou\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" recommend\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" checking\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" A\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" reliable\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" website\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" like\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".com\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Acc\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"u\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" or\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Wind\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"y\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Your\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" phone\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"'s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" built\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" app\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Local\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Chinese\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" services\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" there\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" anything\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" else\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" you\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":61,\"output_tokens\":242,\"output_tokens_details\":{\"thinking_tokens\":45},\"prompt_tokens\":61,\"completion_tokens\":242,\"total_tokens\":303,\"cached_tokens\":61}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 5278.29,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-06a_tool_choice_none",
+        "seq_no": 1495,
+        "group_key": "s3_tools--工具选择策略：禁止调用（none）",
+        "group_title": "工具选择策略：禁止调用（none）",
+        "name": "工具选择策略：禁止调用（none）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:46Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S3-06b_tool_choice_auto",
+      "description": "Anthropic tool_choice=auto",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Say hello briefly without checking weather.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "auto"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-6b2b64ba19f2b51bd117e1fe\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"kimi-k2.6\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":60,\"output_tokens\":0,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":60,\"cached_tokens\":60}}}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" wants\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" say\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" briefly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" explicitly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" told\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" NOT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" check\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" weather\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" So\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" just\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" provide\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" brief\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" greeting\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" without\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" calling\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" any\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" functions\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"!\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" How\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" can\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" help\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" you\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" today\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"?\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\":\"content_block_stop\",\"index\":1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":60,\"output_tokens\":43,\"output_tokens_details\":{\"thinking_tokens\":32},\"prompt_tokens\":60,\"completion_tokens\":43,\"total_tokens\":103,\"cached_tokens\":60}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\":\"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1744.333,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-06b_tool_choice_auto",
+        "seq_no": 1500,
+        "group_key": "s3_tools--工具选择策略：自动决策（auto）",
+        "group_title": "工具选择策略：自动决策（auto）",
+        "name": "工具选择策略：自动决策（auto）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:48Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S3-06c_tool_choice_required",
+      "description": "Anthropic tool_choice=any forces a tool call",
+      "note": "月之暗面 Kimi (kimi-k2.6) message 真实上游返回 HTTP 400（JSON，tool_choice 'required' is incompatible with thinking enabled）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Hello! Tell me about Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "tool_choice 'required' is incompatible with thinking enabled"
+          },
+          "request_id": "e635c416-fe96-11f1-a9c1-00163e67ad1b",
+          "type": "error"
+        }
+      },
+      "recorded_duration_ms": 165.548,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-06c_tool_choice_required",
+        "seq_no": 1503,
+        "group_key": "s3_tools--s3_06c_tool_choice_required",
+        "group_title": "工具选择策略：必调工具（required / any）",
+        "name": "工具选择策略：必调工具（required）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:48Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S3-06d_tool_choice_named",
+      "description": "Anthropic tool_choice=tool forces get_weather",
+      "note": "月之暗面 Kimi (kimi-k2.6) message 真实上游返回 HTTP 400（JSON，tool_choice 'specified' is incompatible with thinking enabled）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "Mention Chengdu.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "tool_choice": {
+            "name": "get_weather",
+            "type": "tool"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "input_schema": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "name": "get_stock_price"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "tool_choice 'specified' is incompatible with thinking enabled"
+          },
+          "request_id": "e66bf02d-fe96-11f1-936d-00163e6f24ef",
+          "type": "error"
+        }
+      },
+      "recorded_duration_ms": 130.287,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-06d_tool_choice_named",
+        "seq_no": 1505,
+        "group_key": "s3_tools--工具选择策略：强制指定函数名",
+        "group_title": "工具选择策略：强制指定函数名",
+        "name": "工具选择策略：强制指定函数名",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:48Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S3-08a_thinking_disabled_tool_required_sync",
+      "description": "Anthropic thinking.type=disabled + tool_choice=any (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "chatcmpl-6b2b64bd0c70f7e79cd864e8",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "get_weather_0_73f01866",
+              "name": "get_weather",
+              "input": {
+                "city": "Hangzhou"
+              }
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 63,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 20,
+            "output_tokens_details": {
+              "thinking_tokens": 1
+            },
+            "service_tier": "standard",
+            "inference_geo": "not_available",
+            "prompt_tokens": 63,
+            "cached_tokens": 0,
+            "completion_tokens": 20,
+            "total_tokens": 83
+          }
+        }
+      },
+      "recorded_duration_ms": 807.478,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-08a_thinking_disabled_tool_required_sync",
+        "seq_no": 1507,
+        "group_key": "s3_tools--工具调用同步对话",
+        "group_title": "工具调用同步对话",
+        "name": "工具调用同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "tool_use",
+            "label": "停止原因为 tool_use",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "tool_use",
+            "label": "包含 tool_use 工具调用块",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:49Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S3-08b_thinking_enabled_tool_required_stream",
+      "description": "Anthropic thinking.type=enabled (budget 1024) + tool_choice=any (stream)",
+      "note": "月之暗面 Kimi (kimi-k2.6) message 真实上游返回 HTTP 400（JSON，tool_choice 'required' is incompatible with thinking enabled）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "enabled",
+        "body_json": {
+          "max_tokens": 2048,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6",
+          "stream": true,
+          "thinking": {
+            "budget_tokens": 1024,
+            "type": "enabled"
+          },
+          "tool_choice": {
+            "type": "any"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "input_schema": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "name": "get_weather"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "tool_choice 'required' is incompatible with thinking enabled"
+          },
+          "request_id": "e757d4de-fe96-11f1-aecf-00163e2ac7c4",
+          "type": "error"
+        }
+      },
+      "recorded_duration_ms": 325.615,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s3_tools--S3-08b_thinking_enabled_tool_required_stream",
+        "seq_no": 1511,
+        "group_key": "s3_tools--工具调用流式对话",
+        "group_title": "工具调用流式对话",
+        "name": "工具调用流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:50Z",
+        "updated_at": "2026-12-23T06:09:28Z"
+      }
+    }
+  ]
+}

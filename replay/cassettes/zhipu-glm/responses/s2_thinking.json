@@ -1,0 +1,2231 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "zhipu-glm/responses/s2_thinking",
+  "description": "zhipu-glm cassette",
+  "recorded_at": "2026-12-23T06:04:38Z",
+  "upstream_profile": "zhipu-glm",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S2-01a_default_thinking_sync",
+      "description": "Responses default thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Compute 17 * 23 and give the result.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005878,
+          "error": null,
+          "id": "resp_2026122314043670a7f69667db4422",
+          "incomplete_details": null,
+          "instructions": "",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "17 × 23 = ?\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_2026122314043670a7f69667db4422",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "**391**\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_2026122314043670a7f69667db4422",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 23,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 64,
+            "output_tokens_details": {
+              "reasoning_tokens": 33
+            },
+            "total_tokens": 87
+          }
+        }
+      },
+      "recorded_duration_ms": 1741.331,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-01a_default_thinking_sync",
+        "seq_no": 1288,
+        "group_key": "s2_thinking--s2_01a_default_sync",
+        "group_title": "默认思考状态（同步）",
+        "name": "默认思考状态同步对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:38Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S2-01b_default_thinking_stream",
+      "description": "Responses default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Compute 19 * 29 and give the result.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005878,\"id\":\"resp_202612231404386a34dfcaf6254852\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005878,\"id\":\"resp_202612231404386a34dfcaf6254852\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" *\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"29\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" *\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"30\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" -\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"5\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"70\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" -\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"55\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"sequence_number\":28,\"text\":\"19 * 29 = 19 * 30 - 19 = 570 - 19 = 551\",\"type\":\"response.reasoning_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"output_index\":0,\"part\":{\"text\":\"19 * 29 = 19 * 30 - 19 = 570 - 19 = 551\",\"type\":\"reasoning_text\"},\"sequence_number\":29,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"text\":\"19 * 29 = 19 * 30 - 19 = 570 - 19 = 551\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":30,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":31,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":32,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":33,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ×\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":34,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":35,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"29\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":36,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":37,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" **\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":38,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"55\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":39,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":40,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"**\\n\\n\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":41,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"You\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":42,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" can\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":43,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" verify\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":44,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" this\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":45,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" by\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":46,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" computing\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":47,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":48,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":49,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ×\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":50,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":51,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"30\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":52,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":53,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":54,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"5\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":55,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"70\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":56,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":57,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" then\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":58,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" subtract\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":59,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"ing\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":60,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":61,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"19\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":62,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" to\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":63,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" get\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":64,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":65,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"55\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":66,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":67,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":68,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"output_index\":1,\"sequence_number\":69,\"text\":\"19 × 29 = **551**\\n\\nYou can verify this by computing 19 × 30 = 570, then subtracting 19 to get 551.\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"19 × 29 = **551**\\n\\nYou can verify this by computing 19 × 30 = 570, then subtracting 19 to get 551.\",\"type\":\"output_text\"},\"sequence_number\":70,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"19 × 29 = **551**\\n\\nYou can verify this by computing 19 × 30 = 570, then subtracting 19 to get 551.\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":71,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005878,\"error\":null,\"id\":\"resp_202612231404386a34dfcaf6254852\",\"incomplete_details\":null,\"instructions\":\"\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"19 * 29 = 19 * 30 - 19 = 570 - 19 = 551\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404386a34dfcaf6254852\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"text\":\"19 × 29 = **551**\\n\\nYou can verify this by computing 19 × 30 = 570, then subtracting 19 to get 551.\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404386a34dfcaf6254852\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":23,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":62,\"output_tokens_details\":{\"reasoning_tokens\":25},\"total_tokens\":85}},\"sequence_number\":72,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1992.182,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-01b_default_thinking_stream",
+        "seq_no": 1298,
+        "group_key": "s2_thinking--s2_01b_default_stream",
+        "group_title": "默认思考状态（流式）",
+        "name": "默认思考状态流式对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:40Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S2-02a_effort_none_sync",
+      "description": "Responses reasoning.effort=none (sync)",
+      "note": "智谱 GLM (glm-5.3-flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_request，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning",
+        "body_json": {
+          "input": "What is 7 * 8? Reply with number only.",
+          "max_output_tokens": 256,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "none"
+          },
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "code": "invalid_request",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。",
+            "param": null,
+            "type": "invalid_request"
+          }
+        }
+      },
+      "recorded_duration_ms": 80.294,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02a_effort_none_sync",
+        "seq_no": 1301,
+        "group_key": "s2_thinking--s2_02a_disable_effort_none_sync",
+        "group_title": "关闭思考（effort=none，同步）",
+        "name": "关闭推理强度（none）同步输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_request",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:40Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S2-02_effort_none_stream",
+      "description": "Responses reasoning.effort=none (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_request，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning",
+        "body_json": {
+          "input": "What is 7 * 8? Reply with number only.",
+          "max_output_tokens": 256,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "none"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "code": "invalid_request",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。",
+            "param": null,
+            "type": "invalid_request"
+          }
+        }
+      },
+      "recorded_duration_ms": 72.008,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_none_stream",
+        "seq_no": 1302,
+        "group_key": "s2_thinking--s2_02b_disable_effort_none_stream",
+        "group_title": "关闭思考（effort=none，流式）",
+        "name": "关闭推理强度（none）流式输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_request",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:40Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S2-02_effort_minimal_stream",
+      "description": "Responses reasoning.effort=minimal gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_request，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:minimal",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "code": "invalid_request",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。",
+            "param": null,
+            "type": "invalid_request"
+          }
+        }
+      },
+      "recorded_duration_ms": 78.517,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_minimal_stream",
+        "seq_no": 1303,
+        "group_key": "s2_thinking--s2_05a_effort_minimal",
+        "group_title": "推理强度梯度：极简（minimal）",
+        "name": "极简推理强度（minimal）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "minimal",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_request",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:41Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S2-02_effort_low_stream",
+      "description": "Responses reasoning.effort=low gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:low",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "low"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005881,\"id\":\"resp_20261223140441201604ebb09a4b1f\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005881,\"id\":\"resp_20261223140441201604ebb09a4b1f\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"output_index\":0,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":4,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ball\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":5,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" costs\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":6,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":7,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"0\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":8,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":9,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"05\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":10,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":11,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" (\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":12,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":13,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" bat\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":14,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":15,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":16,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":17,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":18,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"05\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":19,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":20,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" so\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":21,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" together\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":22,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":23,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":24,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":25,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":26,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"10\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":27,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":28,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":29,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":30,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" bat\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":31,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" costs\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":32,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" exactly\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":33,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":34,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":35,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":36,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"00\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":37,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" more\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":38,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".)\",\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"logprobs\":[],\"output_index\":0,\"sequence_number\":39,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"output_index\":0,\"sequence_number\":40,\"text\":\"The ball costs $0.05. (The bat is $1.05, so together: $1.10, and the bat costs exactly $1.00 more.)\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"output_index\":0,\"part\":{\"annotations\":[],\"text\":\"The ball costs $0.05. (The bat is $1.05, so together: $1.10, and the bat costs exactly $1.00 more.)\",\"type\":\"output_text\"},\"sequence_number\":41,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"The ball costs $0.05. (The bat is $1.05, so together: $1.10, and the bat costs exactly $1.00 more.)\",\"type\":\"output_text\"}],\"id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":0,\"sequence_number\":42,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005881,\"error\":null,\"id\":\"resp_20261223140441201604ebb09a4b1f\",\"incomplete_details\":null,\"instructions\":\"\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"annotations\":[],\"text\":\"The ball costs $0.05. (The bat is $1.05, so together: $1.10, and the bat costs exactly $1.00 more.)\",\"type\":\"output_text\"}],\"id\":\"msg_resp_20261223140441201604ebb09a4b1f\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":49,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":38,\"output_tokens_details\":{\"reasoning_tokens\":1},\"total_tokens\":87}},\"sequence_number\":43,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1196.833,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_low_stream",
+        "seq_no": 1307,
+        "group_key": "s2_thinking--s2_05b_effort_low",
+        "group_title": "推理强度梯度：低（low）",
+        "name": "低强度推理（low）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "low",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:42Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S2-02_effort_medium_stream",
+      "description": "Responses reasoning.effort=medium gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_request，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:medium",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "code": "invalid_request",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。",
+            "param": null,
+            "type": "invalid_request"
+          }
+        }
+      },
+      "recorded_duration_ms": 88.628,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_medium_stream",
+        "seq_no": 1308,
+        "group_key": "s2_thinking--s2_05c_effort_medium",
+        "group_title": "推理强度梯度：中（medium）",
+        "name": "中等强度推理（medium）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "medium",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_request",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:42Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S2-02_effort_high_stream",
+      "description": "Responses reasoning.effort=high gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:high",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "high"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005883,\"id\":\"resp_2026122314044316f34a8b7e794beb\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005883,\"id\":\"resp_2026122314044316f34a8b7e794beb\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Classic\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ball\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"0\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"05\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"sequence_number\":13,\"text\":\"Classic: ball = $0.05.\",\"type\":\"response.reasoning_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"output_index\":0,\"part\":{\"text\":\"Classic: ball = $0.05.\",\"type\":\"reasoning_text\"},\"sequence_number\":14,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"text\":\"Classic: ball = $0.05.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":15,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":16,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":17,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"**\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":18,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"$\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":19,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"0\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":20,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":21,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"05\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":22,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"**\\n\\n\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":23,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"If\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":24,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":25,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ball\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":26,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" costs\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":27,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":28,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"5\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":29,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"¢\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":30,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":31,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":32,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" bat\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":33,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" costs\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":34,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":35,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":36,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":37,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"05\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":38,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":39,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" totaling\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":40,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":41,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":42,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":43,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"10\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":44,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" —\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":45,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":46,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":47,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" bat\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":48,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":49,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" exactly\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":50,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":51,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":52,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":53,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"00\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":54,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" more\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":55,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" than\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":56,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":57,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ball\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":58,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":59,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" (\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":60,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":61,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" intuitive\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":62,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" answer\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":63,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" of\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":64,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":65,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"10\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":66,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"¢\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":67,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":68,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" wrong\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":69,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":70,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" since\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":71,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" then\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":72,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":73,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" bat\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":74,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" would\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":75,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" cost\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":76,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":77,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":78,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":79,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"10\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":80,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":81,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":82,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" total\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":83,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" would\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":84,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" be\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":85,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" $\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":86,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":87,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":88,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"20.)\",\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":89,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"output_index\":1,\"sequence_number\":90,\"text\":\"**$0.05**\\n\\nIf the ball costs 5¢, the bat costs $1.05, totaling $1.10 — and the bat is exactly $1.00 more than the ball. (The intuitive answer of 10¢ is wrong, since then the bat would cost $1.10 and the total would be $1.20.)\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"**$0.05**\\n\\nIf the ball costs 5¢, the bat costs $1.05, totaling $1.10 — and the bat is exactly $1.00 more than the ball. (The intuitive answer of 10¢ is wrong, since then the bat would cost $1.10 and the total would be $1.20.)\",\"type\":\"output_text\"},\"sequence_number\":91,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"**$0.05**\\n\\nIf the ball costs 5¢, the bat costs $1.05, totaling $1.10 — and the bat is exactly $1.00 more than the ball. (The intuitive answer of 10¢ is wrong, since then the bat would cost $1.10 and the total would be $1.20.)\",\"type\":\"output_text\"}],\"id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":92,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005883,\"error\":null,\"id\":\"resp_2026122314044316f34a8b7e794beb\",\"incomplete_details\":null,\"instructions\":\"\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"Classic: ball = $0.05.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_2026122314044316f34a8b7e794beb\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"text\":\"**$0.05**\\n\\nIf the ball costs 5¢, the bat costs $1.05, totaling $1.10 — and the bat is exactly $1.00 more than the ball. (The intuitive answer of 10¢ is wrong, since then the bat would cost $1.10 and the total would be $1.20.)\",\"type\":\"output_text\"}],\"id\":\"msg_resp_2026122314044316f34a8b7e794beb\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":49,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":84,\"output_tokens_details\":{\"reasoning_tokens\":10},\"total_tokens\":133}},\"sequence_number\":93,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1821.29,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_high_stream",
+        "seq_no": 1313,
+        "group_key": "s2_thinking--s2_05d_effort_high",
+        "group_title": "推理强度梯度：高（high）",
+        "name": "高强度推理（high）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "high",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:44Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S2-02_effort_xhigh_stream",
+      "description": "Responses reasoning.effort=xhigh gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_request，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning:xhigh",
+        "body_json": {
+          "input": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "reasoning": {
+            "effort": "xhigh"
+          },
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "json_body": {
+          "error": {
+            "code": "invalid_request",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。",
+            "param": null,
+            "type": "invalid_request"
+          }
+        }
+      },
+      "recorded_duration_ms": 70.236,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-02_effort_xhigh_stream",
+        "seq_no": 1314,
+        "group_key": "s2_thinking--s2_05e_effort_xhigh",
+        "group_title": "推理强度梯度：超高（xhigh）",
+        "name": "超高强度推理（xhigh）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "xhigh",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_request",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "invalid_request",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:45Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S2-04a_history_with_real_signature",
+      "description": "Responses multi-turn history carrying prior reasoning output item",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": [
+                {
+                  "text": "17 × 23 = ?\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_2026122314043670a7f69667db4422",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": "**391**\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005886,
+          "error": null,
+          "id": "resp_20261223140445d5f0886a82194e21",
+          "incomplete_details": null,
+          "instructions": "",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "391 + 9 = 400",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_20261223140445d5f0886a82194e21",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "**400**\n\n391 + 9 = 400",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_20261223140445d5f0886a82194e21",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 97,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 21,
+            "output_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "total_tokens": 118
+          }
+        }
+      },
+      "recorded_duration_ms": 812.741,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-04a_history_with_real_signature",
+        "seq_no": 1317,
+        "group_key": "s2_thinking--s2_06a_history_with_reasoning",
+        "group_title": "多轮历史回传思考与推理内容",
+        "name": "多轮历史携带思考块与真实签名",
+        "thinking_spec": {
+          "intent": "history",
+          "mechanism": "history_turn",
+          "level": "with_sig",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:46Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S2-04b_history_without_reasoning_content",
+      "description": "Responses multi-turn history omitting prior reasoning item",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": "**391**\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005887,
+          "error": null,
+          "id": "resp_20261223140446103eed9562c24df5",
+          "incomplete_details": null,
+          "instructions": "",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "The previous result was 391. Adding 9: 391 + 9 = 400.",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_20261223140446103eed9562c24df5",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "**400**\n\n391 + 9 = 400",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_20261223140446103eed9562c24df5",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 65,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 35,
+            "output_tokens_details": {
+              "reasoning_tokens": 23
+            },
+            "total_tokens": 100
+          }
+        }
+      },
+      "recorded_duration_ms": 1205.709,
+      "studio": {
+        "id": "zhipu-glm--responses--s2_thinking--S2-04b_history_without_reasoning_content",
+        "seq_no": 1324,
+        "group_key": "s2_thinking--s2_06c_history_without_reasoning",
+        "group_title": "多轮历史省略思考与推理内容",
+        "name": "多轮历史省略助手推理内容字段",
+        "thinking_spec": {
+          "intent": "history",
+          "mechanism": "history_turn",
+          "level": "omitted",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:47Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    }
+  ]
+}

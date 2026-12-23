@@ -1,0 +1,952 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/responses/s1_basic",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:17:53Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Responses single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_SYNC",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a90f23fc806ab13d3ad42b84c52",
+          "object": "response",
+          "created_at": 1798006673,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9a90f23fc806ab13d3ad42b84c52_rs",
+              "type": "reasoning",
+              "status": "completed",
+              "summary": [],
+              "content": [
+                {
+                  "type": "reasoning_text",
+                  "text": "We need answer exactly string."
+                }
+              ],
+              "encrypted_content": "Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExDHAGQs6fTJRiOgTBSgkNHxVCd8R6gmZ6KUA9_-F38wdvAI4mHWkSkZlxDt0OBvz_5slqvfqnJp8CG24VtY9xV_DjEyCYLg"
+            },
+            {
+              "id": "077a9a90f23fc806ab13d3ad42b84c52_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "PONG_RESP_SYNC",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "output_text": "PONG_RESP_SYNC",
+          "usage": {
+            "input_tokens": 210,
+            "output_tokens": 13,
+            "total_tokens": 223,
+            "input_tokens_details": {
+              "cached_tokens": 128
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 6
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "tools": null,
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 1345.288,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-01_basic_sync",
+        "seq_no": 1742,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:17:53Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Responses single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_STREAM",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9a92f05a4e6f116d32adb9006443\",\"object\":\"response\",\"created_at\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9a92f05a4e6f116d32adb9006443\",\"object\":\"response\",\"created_at\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"content\":[],\"id\":\"077a9a92f05a4e6f116d32adb9006443_rs\",\"type\":\"reasoning\",\"status\":\"in_progress\",\"summary\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_rs\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_rs\",\"delta\":\"We need answer exactly PONG_RESP_STREAM. Need ensure no extra.\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_rs\",\"text\":\"We need answer exactly PONG_RESP_STREAM. Need ensure no extra.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"type\":\"reasoning_text\",\"text\":\"We need answer exactly PONG_RESP_STREAM. Need ensure no extra.\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_rs\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer exactly PONG_RESP_STREAM. Need ensure no extra.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExyQjkc1H9PfJnCmrbff1NpUFEG_HsIRYriJRu88A4nIDQGi4ve7kg1e-mmIZbKdfn1xP2dCZjolF7jyRZHEFy5xPyX3e5FibabUrQwXqnrKS5tcduPQFZ1d-eaZfPCPlBG2ModvIQ\",\"id\":\"077a9a92f05a4e6f116d32adb9006443_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":8,\"item\":{\"content\":[],\"id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":9,\"part\":{\"annotations\":[],\"type\":\"output_text\",\"text\":\"\"},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":10,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\",\"delta\":\"PONG_RESP_STREAM\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":11,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\",\"text\":\"PONG_RESP_STREAM\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":12,\"part\":{\"type\":\"output_text\",\"text\":\"PONG_RESP_STREAM\",\"annotations\":[]},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":13,\"item\":{\"content\":[{\"annotations\":[],\"type\":\"output_text\",\"text\":\"PONG_RESP_STREAM\"}],\"id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":14,\"response\":{\"id\":\"077a9a92f05a4e6f116d32adb9006443\",\"object\":\"response\",\"created_at\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9a92f05a4e6f116d32adb9006443_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer exactly PONG_RESP_STREAM. Need ensure no extra.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExyQjkc1H9PfJnCmrbff1NpUFEG_HsIRYriJRu88A4nIDQGi4ve7kg1e-mmIZbKdfn1xP2dCZjolF7jyRZHEFy5xPyX3e5FibabUrQwXqnrKS5tcduPQFZ1d-eaZfPCPlBG2ModvIQ\"},{\"id\":\"077a9a92f05a4e6f116d32adb9006443_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"PONG_RESP_STREAM\",\"annotations\":[]}]}],\"output_text\":\"PONG_RESP_STREAM\",\"usage\":{\"input_tokens\":210,\"output_tokens\":21,\"total_tokens\":231,\"input_tokens_details\":{\"cached_tokens\":128},\"output_tokens_details\":{\"reasoning_tokens\":14}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1637.463,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-02_basic_stream",
+        "seq_no": 1745,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:55Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Responses UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9a9431ba7036986cb7ef98d63117\",\"object\":\"response\",\"created_at\":1798006676,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9a9431ba7036986cb7ef98d63117\",\"object\":\"response\",\"created_at\":1798006676,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"type\":\"reasoning\",\"status\":\"in_progress\",\"summary\":[],\"content\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"delta\":\"We need answer Chinese brief, include one rocket emoji and a 3-line Python hello code block. Need ensure exactly\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"delta\":\" 3 lines in code block. Could say \\\"🚀 你好！\\\" then code:\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"delta\":\"That's 3 lines. They ask \\\"一段3行Python hello代码块\\\" likely okay. Need perhaps no extra code lines. Brief\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"delta\":\" Chinese.\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":8,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"text\":\"We need answer Chinese brief, include one rocket emoji and a 3-line Python hello code block. Need ensure exactly 3 lines in code block. Could say \\\"🚀 你好！\\\" then code:\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\nThat's 3 lines. They ask \\\"一段3行Python hello代码块\\\" likely okay. Need perhaps no extra code lines. Brief Chinese.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":9,\"part\":{\"type\":\"reasoning_text\",\"text\":\"We need answer Chinese brief, include one rocket emoji and a 3-line Python hello code block. Need ensure exactly 3 lines in code block. Could say \\\"🚀 你好！\\\" then code:\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\nThat's 3 lines. They ask \\\"一段3行Python hello代码块\\\" likely okay. Need perhaps no extra code lines. Brief Chinese.\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_rs\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":10,\"item\":{\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer Chinese brief, include one rocket emoji and a 3-line Python hello code block. Need ensure exactly 3 lines in code block. Could say \\\"🚀 你好！\\\" then code:\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\nThat's 3 lines. They ask \\\"一段3行Python hello代码块\\\" likely okay. Need perhaps no extra code lines. Brief Chinese.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDEx83ThW_hbW57W0CSvz4EgPEkLe_225692qxt4f1omiXK25zpibpUV_E0ojFzoSlSA4I79Er-PTzgkGLW_u9ebn4BUdtfArze_HIKrk9ghghMpdBxif_MPDjPY1s4biPA_T2YnDd7s9yTQVapRPgX_kvh6i7kkKWWfkwmuIKfs9A9JMBNxDsa2w8uIY0Tgq2GabAMWZr2Mt5a7U4bAphaXB_jHrIiwgDNhhaOdJ3sagpWeZnXCUewLtNGfaqZCTiuUk5xrf23vvE_dyWM2bwSjoED7-X1TsU0s9KD6tnphj62NKPxTaJCQotCiBeyIgfS2A7F3S7WJDACtAwgC-lutWgh4zfT5keQ755e5X7kB8a-CM1Y5JsrkAbabQIKiwKp7D4NCErNqn-GMswQ3OH-GZgbd8gy2SfcM2zr_gPnvS59msU-RroBUJp-NK8yjgtcVn0_QH99RrXGXgsJAf4NhY5ZxIS6EJzJMFnOpa_W9Bjk295NhDY7Ldwd69EVde9Mnc3GlSfO5gEUtlb4pKyJpEsM\",\"id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"type\":\"reasoning\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":11,\"item\":{\"content\":[],\"id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":12,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":13,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\",\"delta\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":14,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\",\"text\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":15,\"part\":{\"annotations\":[],\"type\":\"output_text\",\"text\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\"},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":16,\"item\":{\"id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\",\"annotations\":[]}]},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":17,\"response\":{\"id\":\"077a9a9431ba7036986cb7ef98d63117\",\"object\":\"response\",\"created_at\":1798006676,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9a9431ba7036986cb7ef98d63117_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"We need answer Chinese brief, include one rocket emoji and a 3-line Python hello code block. Need ensure exactly 3 lines in code block. Could say \\\"🚀 你好！\\\" then code:\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\nThat's 3 lines. They ask \\\"一段3行Python hello代码块\\\" likely okay. Need perhaps no extra code lines. Brief Chinese.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDEx83ThW_hbW57W0CSvz4EgPEkLe_225692qxt4f1omiXK25zpibpUV_E0ojFzoSlSA4I79Er-PTzgkGLW_u9ebn4BUdtfArze_HIKrk9ghghMpdBxif_MPDjPY1s4biPA_T2YnDd7s9yTQVapRPgX_kvh6i7kkKWWfkwmuIKfs9A9JMBNxDsa2w8uIY0Tgq2GabAMWZr2Mt5a7U4bAphaXB_jHrIiwgDNhhaOdJ3sagpWeZnXCUewLtNGfaqZCTiuUk5xrf23vvE_dyWM2bwSjoED7-X1TsU0s9KD6tnphj62NKPxTaJCQotCiBeyIgfS2A7F3S7WJDACtAwgC-lutWgh4zfT5keQ755e5X7kB8a-CM1Y5JsrkAbabQIKiwKp7D4NCErNqn-GMswQ3OH-GZgbd8gy2SfcM2zr_gPnvS59msU-RroBUJp-NK8yjgtcVn0_QH99RrXGXgsJAf4NhY5ZxIS6EJzJMFnOpa_W9Bjk295NhDY7Ldwd69EVde9Mnc3GlSfO5gEUtlb4pKyJpEsM\"},{\"id\":\"077a9a9431ba7036986cb7ef98d63117_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\",\"annotations\":[]}]}],\"output_text\":\"🚀 你好！\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\",\"usage\":{\"input_tokens\":219,\"output_tokens\":112,\"total_tokens\":331,\"input_tokens_details\":{\"cached_tokens\":128},\"output_tokens_details\":{\"reasoning_tokens\":86}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1840.834,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 1748,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:57Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Responses instructions + multi-turn conversation stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "input": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "instructions": "You are a concise assistant. Always end replies with [END].",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9a962745299f274d4fb6ea9c73d9\",\"object\":\"response\",\"created_at\":1798006678,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9a962745299f274d4fb6ea9c73d9\",\"object\":\"response\",\"created_at\":1798006678,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\",\"delta\":\"Your favorite color is teal. [END]\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\",\"text\":\"Your favorite color is teal. [END]\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"type\":\"output_text\",\"text\":\"Your favorite color is teal. [END]\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"content\":[{\"type\":\"output_text\",\"text\":\"Your favorite color is teal. [END]\",\"annotations\":[]}],\"id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":8,\"response\":{\"id\":\"077a9a962745299f274d4fb6ea9c73d9\",\"object\":\"response\",\"created_at\":1798006678,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9a962745299f274d4fb6ea9c73d9_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"Your favorite color is teal. [END]\",\"annotations\":[]}]}],\"output_text\":\"Your favorite color is teal. [END]\",\"usage\":{\"input_tokens\":246,\"output_tokens\":12,\"total_tokens\":258,\"input_tokens_details\":{\"cached_tokens\":0}},\"error\":null,\"incomplete_details\":null,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":{},\"tools\":null,\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2851.712,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 1751,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:00Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05b_developer_role_sync",
+      "description": "Responses developer role compatibility (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "input": [
+            {
+              "content": "Always answer in uppercase.",
+              "role": "developer"
+            },
+            {
+              "content": "Say hello.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a99ede520c1f8369699273687bc",
+          "object": "response",
+          "created_at": 1798006682,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9a99ede520c1f8369699273687bc_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "HELLO!",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "output_text": "HELLO!",
+          "usage": {
+            "input_tokens": 215,
+            "output_tokens": 5,
+            "total_tokens": 220,
+            "input_tokens_details": {
+              "cached_tokens": 197
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "tools": null,
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 17629.682,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-05b_developer_role_sync",
+        "seq_no": 1762,
+        "group_key": "s1_basic--s1_05b_developer_role_sync",
+        "group_title": "开发者角色（developer）同步兼容",
+        "name": "开发者角色（developer）同步兼容",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:18Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S1-05b_string_input_sync",
+      "description": "Responses plain string input with instructions (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "input": "What is the capital of Zhejiang?",
+          "instructions": "Reply in one short sentence.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9aabbb11a6330395df345bf63357",
+          "object": "response",
+          "created_at": 1798006699,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9aabbb11a6330395df345bf63357_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Hangzhou is the capital of Zhejiang Province, China.",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "output_text": "Hangzhou is the capital of Zhejiang Province, China.",
+          "usage": {
+            "input_tokens": 209,
+            "output_tokens": 13,
+            "total_tokens": 222,
+            "input_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": "Reply in one short sentence.",
+          "metadata": {},
+          "tools": null,
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 1095.551,
+      "studio": {
+        "id": "minimax-official--responses--s1_basic--S1-05b_string_input_sync",
+        "seq_no": 1763,
+        "group_key": "s1_basic--指令参数与纯文本输入同步对话",
+        "group_title": "指令参数与纯文本输入同步对话",
+        "name": "指令参数与纯文本输入同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:20Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

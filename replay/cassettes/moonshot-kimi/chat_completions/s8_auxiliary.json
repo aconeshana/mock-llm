@@ -1,0 +1,692 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "moonshot-kimi/chat_completions/s8_auxiliary",
+  "description": "moonshot-kimi cassette",
+  "recorded_at": "2026-12-23T06:07:15Z",
+  "upstream_profile": "moonshot-kimi",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S8-01a_list_models",
+      "description": "List available Moonshot Kimi models",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models",
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "object": "list",
+          "data": [
+            {
+              "created": 1797953480,
+              "id": "kimi-k2.7-code-highspeed",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "moonshot",
+                  "group": "moonshot",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "context_length": 262144,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "tools": {
+                "dynamic_load": false
+              },
+              "limit": {
+                "context": 262144
+              }
+            },
+            {
+              "created": 1797953480,
+              "id": "kimi-k3",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "moonshot",
+                  "group": "moonshot",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "supports_dynamic_tools": true,
+              "think_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "reasoning_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "supports_thinking_type": "only",
+              "context_length": 1048576,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": {
+                "type": "only",
+                "effort": {
+                  "valid": [
+                    "low",
+                    "high",
+                    "max"
+                  ],
+                  "default": "max"
+                }
+              },
+              "tools": {
+                "dynamic_load": true
+              },
+              "limit": {
+                "context": 1048576
+              }
+            },
+            {
+              "created": 1797953480,
+              "id": "kimi-k2.7-code",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "moonshot",
+                  "group": "moonshot",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "context_length": 262144,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "tools": {
+                "dynamic_load": false
+              },
+              "limit": {
+                "context": 262144
+              }
+            },
+            {
+              "created": 1797953480,
+              "id": "kimi-k3.1-pro",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "default",
+                  "group": "default",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "supports_dynamic_tools": true,
+              "think_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "reasoning_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "supports_thinking_type": "only",
+              "context_length": 1048576,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": {
+                "type": "only",
+                "effort": {
+                  "valid": [
+                    "low",
+                    "high",
+                    "max"
+                  ],
+                  "default": "max"
+                }
+              },
+              "tools": {
+                "dynamic_load": true
+              },
+              "limit": {
+                "context": 1048576
+              }
+            },
+            {
+              "created": 1797953480,
+              "id": "kimi-k3.1-pro-highspeed",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "moonshot",
+                  "group": "moonshot",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "supports_dynamic_tools": true,
+              "think_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "reasoning_efforts": {
+                "support": true,
+                "valid_efforts": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "default_effort": "max"
+              },
+              "supports_thinking_type": "only",
+              "context_length": 1048576,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": {
+                "type": "only",
+                "effort": {
+                  "valid": [
+                    "low",
+                    "high",
+                    "max"
+                  ],
+                  "default": "max"
+                }
+              },
+              "tools": {
+                "dynamic_load": true
+              },
+              "limit": {
+                "context": 1048576
+              }
+            },
+            {
+              "created": 1797953480,
+              "id": "kimi-k2.6",
+              "object": "model",
+              "owned_by": "moonshot",
+              "permission": [
+                {
+                  "created": 0,
+                  "id": "",
+                  "object": "",
+                  "organization": "moonshot",
+                  "group": "moonshot",
+                  "is_blocking": false
+                }
+              ],
+              "root": "",
+              "parent": "",
+              "supports_image_in": true,
+              "supports_video_in": true,
+              "supports_reasoning": true,
+              "context_length": 262144,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "tools": {
+                "dynamic_load": false
+              },
+              "limit": {
+                "context": 262144
+              }
+            }
+          ]
+        }
+      },
+      "recorded_duration_ms": 97.112,
+      "studio": {
+        "id": "moonshot-kimi--chat_completions--s8_auxiliary--S8-01a_list_models",
+        "seq_no": 1726,
+        "group_key": "s8_auxiliary--查询可用模型列表",
+        "group_title": "查询可用模型列表",
+        "name": "查询可用模型列表",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "list",
+            "label": "对象类型为 list",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "data",
+            "label": "模型列表 data 非空",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:07:15Z",
+        "updated_at": "2026-12-23T06:09:29Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S8-01b_get_model",
+      "description": "Retrieve single model metadata (GET /v1/models/{id})",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models/kimi-k2.6",
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "created": 1797953482,
+          "id": "kimi-k2.6",
+          "object": "model",
+          "owned_by": "moonshot",
+          "permission": [
+            {
+              "created": 0,
+              "id": "",
+              "object": "",
+              "organization": "moonshot",
+              "group": "moonshot",
+              "is_blocking": false
+            }
+          ],
+          "root": "",
+          "parent": "",
+          "supports_image_in": true,
+          "supports_video_in": true,
+          "supports_reasoning": true,
+          "context_length": 262144,
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "tools": {
+            "dynamic_load": false
+          },
+          "limit": {
+            "context": 262144
+          }
+        }
+      },
+      "recorded_duration_ms": 91.717,
+      "studio": {
+        "id": "moonshot-kimi--chat_completions--s8_auxiliary--S8-01b_get_model",
+        "seq_no": 1728,
+        "group_key": "s8_auxiliary--按模型 ID 查询单模型详情",
+        "group_title": "按模型 ID 查询单模型详情",
+        "name": "按模型 ID 查询单模型详情",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "id",
+            "label": "模型 id 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "model",
+            "label": "对象类型为 model",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:07:15Z",
+        "updated_at": "2026-12-23T06:09:29Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S8-02a_completions_sync",
+      "description": "Legacy /v1/completions endpoint probe (sync)",
+      "note": "月之暗面 Kimi (kimi-k2.6) chat 真实上游返回 HTTP 403（JSON，The API you are accessing is not open）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 16,
+          "model": "kimi-k2.6",
+          "prompt": "Say hello:",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 403,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "message": "The API you are accessing is not open",
+            "type": "permission_denied_error"
+          }
+        }
+      },
+      "recorded_duration_ms": 190.644,
+      "studio": {
+        "id": "moonshot-kimi--chat_completions--s8_auxiliary--S8-02a_completions_sync",
+        "seq_no": 1730,
+        "group_key": "s8_auxiliary--传统文本补全接口（同步）",
+        "group_title": "传统文本补全接口（同步）",
+        "name": "传统文本补全接口（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "403",
+            "label": "HTTP 状态码为 403",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "permission_denied_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:07:16Z",
+        "updated_at": "2026-12-23T06:09:29Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S8-02b_completions_stream",
+      "description": "Legacy /v1/completions endpoint probe (stream)",
+      "note": "月之暗面 Kimi (kimi-k2.6) chat 真实上游返回 HTTP 403（JSON，The API you are accessing is not open）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 16,
+          "model": "kimi-k2.6",
+          "prompt": "Say hello:",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 403,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "message": "The API you are accessing is not open",
+            "type": "permission_denied_error"
+          }
+        }
+      },
+      "recorded_duration_ms": 108.313,
+      "studio": {
+        "id": "moonshot-kimi--chat_completions--s8_auxiliary--S8-02b_completions_stream",
+        "seq_no": 1732,
+        "group_key": "s8_auxiliary--传统文本补全接口（流式）",
+        "group_title": "传统文本补全接口（流式）",
+        "name": "传统文本补全接口（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "403",
+            "label": "HTTP 状态码为 403",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "permission_denied_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:07:16Z",
+        "updated_at": "2026-12-23T06:09:29Z"
+      }
+    }
+  ]
+}

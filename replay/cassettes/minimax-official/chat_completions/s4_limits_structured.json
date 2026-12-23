@@ -1,0 +1,1593 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/chat_completions/s4_limits_structured",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:19:22Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S4-01a_thinking_truncation_sync",
+      "description": "max_tokens=20 truncates during default thinking (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Explain quantum entanglement step by step.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9ae81761e74c3a2843f0f6c52378",
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "reasoning_content": "We need answer explain quantum entanglement step by step. Need decide level. User broad. Need accessible"
+              }
+            }
+          ],
+          "created": 1798006760,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 229,
+            "total_characters": 0,
+            "prompt_tokens": 209,
+            "completion_tokens": 20,
+            "completion_tokens_details": {
+              "reasoning_tokens": 19
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 2300.292,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-01a_thinking_truncation_sync",
+        "seq_no": 1848,
+        "group_key": "s4_limits_structured--思考阶段达到最大 Token 同步截断",
+        "group_title": "思考阶段达到最大 Token 同步截断",
+        "name": "思考阶段达到最大 Token 同步截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:22Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S4-01_max_tokens_truncation_stream",
+      "description": "max_tokens=20 truncates stream (finish_reason=length)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 20,
+          "messages": [
+            {
+              "content": "Write a detailed essay on distributed consensus algorithms.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We\"}}],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" need answer detailed essay. Need cover foundations, models,\"}}],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" impossibility, algorithms: Paxos,\"}}],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aebee4f383cb147d12ba4a134d2\",\"choices\":[],\"created\":1798006763,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":231,\"total_characters\":0,\"prompt_tokens\":211,\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":19},\"prompt_tokens_details\":{\"cached_tokens\":210}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1268.66,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-01_max_tokens_truncation_stream",
+        "seq_no": 1850,
+        "group_key": "s4_limits_structured--s4_01b_thinking_truncation_stream",
+        "group_title": "思考阶段达到最大 Token 流式截断",
+        "name": "输出达到最大 Token 上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:24Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S4-02_content_truncation_stream",
+      "description": "Thinking disabled + max_tokens=16 truncates content stream",
+      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) ）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 16,
+          "messages": [
+            {
+              "content": "Count from 1 to 100 separated by commas.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "bad_request_error",
+            "message": "invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+            "http_code": "400"
+          },
+          "request_id": "077a9aec4d1d40a8bf1d9725b1fa6f5e"
+        }
+      },
+      "recorded_duration_ms": 96.028,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-02_content_truncation_stream",
+        "seq_no": 1853,
+        "group_key": "s4_limits_structured--关闭思考后正文达到上限流式截断",
+        "group_title": "关闭思考后正文达到上限流式截断",
+        "name": "关闭思考后正文达到上限流式截断",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "bad_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:24Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S4-03_stop_probe_stream",
+      "description": "Custom stop sequence halts output (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Output exactly: ALPHA BETA STOP_HERE GAMMA DELTA",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stop": [
+            "STOP_HERE"
+          ],
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9aecdd12c06a89f8918a75d68009\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"}}],\"created\":1798006765,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aecdd12c06a89f8918a75d68009\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer exactly string. Need ensure no extra.\"}}],\"created\":1798006766,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aecdd12c06a89f8918a75d68009\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"content\":\"ALPHA BETA STOP_HERE GAMMA DELTA\",\"role\":\"assistant\"}}],\"created\":1798006766,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aecdd12c06a89f8918a75d68009\",\"choices\":[],\"created\":1798006765,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":242,\"total_characters\":0,\"prompt_tokens\":217,\"completion_tokens\":25,\"completion_tokens_details\":{\"reasoning_tokens\":11},\"prompt_tokens_details\":{\"cached_tokens\":0}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2943.374,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-03_stop_probe_stream",
+        "seq_no": 1860,
+        "group_key": "s4_limits_structured--s4_03_stop_stream",
+        "group_title": "自定义停止词（stop）触发流式截断",
+        "name": "停止词（stop）参数兼容性流式探测",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:27Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S4-04a_json_object_sync",
+      "description": "response_format json_object (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Return a JSON object with keys status='ok' and value=42.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "type": "json_object"
+          },
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9af038fa3e77f2a63cb1729fb910",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\"status\":\"ok\",\"value\":42}",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798006768,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 228,
+            "total_characters": 0,
+            "prompt_tokens": 217,
+            "completion_tokens": 11,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 934.908,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04a_json_object_sync",
+        "seq_no": 1861,
+        "group_key": "s4_limits_structured--结构化 JSON 对象输出（同步）",
+        "group_title": "结构化 JSON 对象输出（同步）",
+        "name": "结构化 JSON 对象输出（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:28Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S4-04b_json_object_stream",
+      "description": "response_format json_object (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Return a JSON object with keys status='ok' and value=42.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "type": "json_object"
+          },
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer exactly\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" JSON object keys\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" status='ok' and\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" value=42. Need\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" ensure valid\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" JSON, likely\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" {\\\"status\\\":\\\"ok\\\",\\\"value\\\":42\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"}. No extra.\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"{\\\"status\\\":\\\"ok\\\",\\\"va\",\"role\":\"assistant\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"lue\\\":42}\",\"role\":\"assistant\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af12e19b33f64b67176dc74fc56\",\"choices\":[],\"created\":1798006769,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":263,\"total_characters\":0,\"prompt_tokens\":217,\"completion_tokens\":46,\"completion_tokens_details\":{\"reasoning_tokens\":36},\"prompt_tokens_details\":{\"cached_tokens\":128}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2657.963,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04b_json_object_stream",
+        "seq_no": 1863,
+        "group_key": "s4_limits_structured--结构化 JSON 对象输出（流式）",
+        "group_title": "结构化 JSON 对象输出（流式）",
+        "name": "结构化 JSON 对象输出（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:31Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S4-04f_json_object_nothink_sync",
+      "description": "json_object with thinking explicitly disabled (sync)",
+      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) ）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Return a JSON object with keys status='ok' and value=42.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "type": "json_object"
+          },
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "bad_request_error",
+            "message": "invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+            "http_code": "400"
+          },
+          "request_id": "077a9af491b8a0c91b69aa42e29875e0"
+        }
+      },
+      "recorded_duration_ms": 84.071,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04f_json_object_nothink_sync",
+        "seq_no": 1864,
+        "group_key": "s4_limits_structured--深度思考同步对话",
+        "group_title": "深度思考同步对话",
+        "name": "深度思考同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "bad_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:32Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S4-04a_json_schema_nothink_sync",
+      "description": "Strict json_schema with thinking disabled (sync)",
+      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) ）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "json_schema": {
+              "name": "verdict_schema",
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "strict": true
+            },
+            "type": "json_schema"
+          },
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "bad_request_error",
+            "message": "invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+            "http_code": "400"
+          },
+          "request_id": "077a9af4719d5426dbb68ffcb4728b12"
+        }
+      },
+      "recorded_duration_ms": 312.946,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04a_json_schema_nothink_sync",
+        "seq_no": 1865,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 同步输出",
+        "group_title": "关闭思考下 JSON Schema 同步输出",
+        "name": "关闭思考下 JSON Schema 同步输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "bad_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:32Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S4-04b_json_schema_nothink_stream",
+      "description": "Strict json_schema with thinking disabled (stream)",
+      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) chat 真实上游返回 HTTP 400（JSON，invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) ）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "json_schema": {
+              "name": "verdict_schema",
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "strict": true
+            },
+            "type": "json_schema"
+          },
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "type": "error",
+          "error": {
+            "type": "bad_request_error",
+            "message": "invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+            "http_code": "400"
+          },
+          "request_id": "077a9af4f27192a5afa19086fa838476"
+        }
+      },
+      "recorded_duration_ms": 150.639,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04b_json_schema_nothink_stream",
+        "seq_no": 1866,
+        "group_key": "s4_limits_structured--关闭思考下 JSON Schema 流式输出",
+        "group_title": "关闭思考下 JSON Schema 流式输出",
+        "name": "关闭思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.type",
+            "expected": "bad_request_error",
+            "label": "错误类型 error.type 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:33Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S4-04c_json_schema_default_think_stream",
+      "description": "Strict json_schema under default thinking (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Evaluate whether 2+2=4 and return JSON matching the schema.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "response_format": {
+            "json_schema": {
+              "name": "verdict_schema",
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "confidence": {
+                    "type": "number"
+                  },
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ok",
+                  "reason",
+                  "confidence"
+                ],
+                "type": "object"
+              },
+              "strict": true
+            },
+            "type": "json_schema"
+          },
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" need answer JSON matching schema, but no schema explicitly provided? Need infer perhaps evaluate\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" whether 2+2=4 and return JSON. Need perhaps output\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" object with \\\"statement\\\", \\\"result\\\", \\\"correct\\\".\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Need consider likely hidden expected schema? User says\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"matching the schema\\\" but no schema included in prompt. Maybe need provide sensible JSON\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\". Could be task from benchmark where schema implied? Need inspect wording\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\": \\\"Evaluate whether 2+2=4 and return JSON matching the schema.\\\" We need\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" perhaps answer with fields like {\\\"expression\\\":\\\"2+2\\\",\\\"expected\\\":\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"4,\\\"actual\\\":4,\\\"is_correct\\\":true}. Need ensure\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" valid JSON only. Could include explanation. What schema\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"? Maybe system has no schema. We should not ask\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" clarification likely\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\". Need return JSON. We can choose clear\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" schema. Maybe common schema: {\\\"question\\\":\\\"2+2=4\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"\\\",\\\"answer\\\":true}. Let's think.\\n\\nCould be instruction testing\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" arithmetic and structured output, perhaps expected schema from a\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" task omitted? Maybe \\\"Evaluate whether 2+2=4 and return JSON matching the schema\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\\" They expect e.g.\\n{\\n  \\\"expression\\\": \\\"\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"2+2\\\",\\n  \\\"claimed_result\\\": 4,\\n  \\\"actual_result\\\": 4,\\n \"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"is_correct\\\": true\\n}\\nNeed avoid Markdown fences if\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" strict JSON. Let's formulate comprehensive but concise.\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Since no explicit schema, include obvious fields. Could perhaps\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" say schema matching? We can use:\\n{\\n\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"  \\\"expression\\\": \\\"2+2\\\",\\n  \\\"left_operand\\\": 2,\\n \"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"right_operand\\\": 2,\\n  \\\"expected_result\\\": 4,\\n  \\\"actual_result\\\": 4,\\n\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"  \\\"is_correct\\\": true,\\n  \\\"explanation\\\": \\\"2 + 2 equals 4.\\\"\\n}\\nBut\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"expected\\\" maybe claimed result. Better fields:\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"statement\\\", \\\"computed_result\\\", \\\"claimed_result\\\", \\\"\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"is_true\\\". Need likely evaluator accepts semantic.\\n\\nCould\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" return:\\n{\\\"statement\\\":\\\"2+2=4\\\",\\\"computed_result\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"\\\":4,\\\"claimed_result\\\":4,\\\"is_correct\\\":true}\\nValid JSON. Let's answer only JSON\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"{\\\"expression\\\":\\\"2+2\\\",\\\"computed_result\\\":4,\\\"claimed_result\\\":4,\\\"\",\"role\":\"assistant\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"is_correct\\\":true}\",\"role\":\"assistant\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006774,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9af5b285a0e3791e800598480157\",\"choices\":[],\"created\":1798006773,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":660,\"total_characters\":0,\"prompt_tokens\":217,\"completion_tokens\":443,\"completion_tokens_details\":{\"reasoning_tokens\":418},\"prompt_tokens_details\":{\"cached_tokens\":216}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 5311.353,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-04c_json_schema_default_think_stream",
+        "seq_no": 1869,
+        "group_key": "s4_limits_structured--默认思考下 JSON Schema 流式输出",
+        "group_title": "默认思考下 JSON Schema 流式输出",
+        "name": "默认思考下 JSON Schema 流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:38Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S4-05a_sampling_logprobs_max_completion_tokens",
+      "description": "Sampling parameters: temperature, top_p, seed, logprobs, max_completion_tokens",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "logprobs": true,
+          "max_completion_tokens": 512,
+          "messages": [
+            {
+              "content": "Reply with one word: hello",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "seed": 42,
+          "stream": false,
+          "temperature": 0.2,
+          "top_logprobs": 2,
+          "top_p": 0.9
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9afa7374567a88e3c3f794dc8318",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "hello",
+                "role": "assistant",
+                "reasoning_content": "We need answer one word hello. Need comply."
+              }
+            }
+          ],
+          "created": 1798006779,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 222,
+            "total_characters": 0,
+            "prompt_tokens": 208,
+            "completion_tokens": 14,
+            "completion_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1199.563,
+      "studio": {
+        "id": "minimax-official--chat_completions--s4_limits_structured--S4-05a_sampling_logprobs_max_completion_tokens",
+        "seq_no": 1871,
+        "group_key": "s4_limits_structured--采样参数、随机种子与对数概率校验",
+        "group_title": "采样参数、随机种子与对数概率校验",
+        "name": "采样参数、随机种子与对数概率校验",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s4_limits_structured",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:39Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

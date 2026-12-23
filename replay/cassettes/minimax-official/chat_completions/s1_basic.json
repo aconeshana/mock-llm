@@ -1,0 +1,815 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/chat_completions/s1_basic",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:17:54Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Single-turn sync JSON basic chat",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_SYNC",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a900480ce8d0721eb4e3399635b",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "PONG_SYNC",
+                "role": "assistant",
+                "reasoning_content": "We need comply exact."
+              }
+            }
+          ],
+          "created": 1798006673,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 220,
+            "total_characters": 0,
+            "prompt_tokens": 209,
+            "completion_tokens": 11,
+            "completion_tokens_details": {
+              "reasoning_tokens": 7
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1483.761,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-01_basic_sync",
+        "seq_no": 1743,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:17:54Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Single-turn SSE stream with include_usage=true",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_STREAM",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9a92d4238ad7aa7d1ab8e77f4c4f\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a92d4238ad7aa7d1ab8e77f4c4f\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer exactly PONG_STREAM. Need comply.\"}}],\"created\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a92d4238ad7aa7d1ab8e77f4c4f\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"PONG_STREAM\",\"role\":\"assistant\"}}],\"created\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a92d4238ad7aa7d1ab8e77f4c4f\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a92d4238ad7aa7d1ab8e77f4c4f\",\"choices\":[],\"created\":1798006674,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":226,\"total_characters\":0,\"prompt_tokens\":209,\"completion_tokens\":17,\"completion_tokens_details\":{\"reasoning_tokens\":11},\"prompt_tokens_details\":{\"cached_tokens\":128}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1127.643,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-02_basic_stream",
+        "seq_no": 1744,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:55Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-03_stream_without_stream_options",
+      "description": "SSE stream omitting stream_options",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_NO_OPTS",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9a93eded8ced7fec79ee5cfd2bf1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006675,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a93eded8ced7fec79ee5cfd2bf1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer exactly string. Need comply.\"}}],\"created\":1798006675,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a93eded8ced7fec79ee5cfd2bf1\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"PONG_NO_OPTS\",\"role\":\"assistant\"}}],\"created\":1798006675,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a93eded8ced7fec79ee5cfd2bf1\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006675,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1123.636,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-03_stream_without_stream_options",
+        "seq_no": 1746,
+        "group_key": "s1_basic--单轮流式对话（省略 stream_options 不带用量）",
+        "group_title": "单轮流式对话（省略 stream_options 不带用量）",
+        "name": "单轮流式对话（省略 stream_options 不带用量）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:56Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Chinese, emoji, and fenced code block stream",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer Chinese concise, include one rocket emoji and a 3-line Python hello code block. Need interpret\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \\\"3行Python hello代码块\\\" likely code block exactly three lines printing hello. Include exactly one\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" 🚀 perhaps intro. Need be careful one rocket emoji. Answer Chinese. Code:\\n```python\\nprint(\\\"Hello,\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\\nThat's 3 lines. Brief.\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"🚀 示例如下：\\n\\n```python\\nprint(\\\"Hello, world!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"Hello!\\\")\\n```\",\"role\":\"assistant\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a95cf1e060a41b80036c2267e35\",\"choices\":[],\"created\":1798006677,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":332,\"total_characters\":0,\"prompt_tokens\":219,\"completion_tokens\":113,\"completion_tokens_details\":{\"reasoning_tokens\":85},\"prompt_tokens_details\":{\"cached_tokens\":192}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1986.647,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 1749,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:17:58Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "System prompt + multi-turn conversation stream",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "You are a concise assistant. Always end replies with [END].",
+              "role": "system"
+            },
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9a974f547a6e377c46e86aaad839\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"}}],\"created\":1798006679,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a974f547a6e377c46e86aaad839\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"content\":\"Your favorite color is teal. [END]\",\"role\":\"assistant\"}}],\"created\":1798006680,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9a974f547a6e377c46e86aaad839\",\"choices\":[],\"created\":1798006679,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":258,\"total_characters\":0,\"prompt_tokens\":246,\"completion_tokens\":12,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":0}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2814.172,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 1752,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:01Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S1-05b_developer_role_sync",
+      "description": "OpenAI developer role compatibility probe (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Always answer in uppercase.",
+              "role": "developer"
+            },
+            {
+              "content": "Say hello.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9a9a96e9e6f3c25505d7d7c2f426",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "HELLO!",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798006683,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 220,
+            "total_characters": 0,
+            "prompt_tokens": 215,
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 197
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 16323.504,
+      "studio": {
+        "id": "minimax-official--chat_completions--s1_basic--S1-05b_developer_role_sync",
+        "seq_no": 1761,
+        "group_key": "s1_basic--s1_05b_developer_role_sync",
+        "group_title": "开发者角色（developer）同步兼容",
+        "name": "开发者角色（developer）同步兼容",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:18Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

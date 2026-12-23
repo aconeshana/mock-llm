@@ -1,0 +1,109 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "moonshot-kimi/anthropic_messages/s8_auxiliary",
+  "description": "moonshot-kimi cassette",
+  "recorded_at": "2026-12-23T06:07:20Z",
+  "upstream_profile": "moonshot-kimi",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S8-02_anthropic_count_tokens",
+      "description": "Anthropic /anthropic/v1/messages/count_tokens token estimation probe",
+      "note": "月之暗面 Kimi (kimi-k2.6) message 真实上游返回 HTTP 404（JSON，code=5，没找到对象）",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/anthropic/v1/messages/count_tokens",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "kimi-k2.6",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "messages": [
+            {
+              "content": "Hello, count the tokens in this short sentence.",
+              "role": "user"
+            }
+          ],
+          "model": "kimi-k2.6"
+        }
+      },
+      "response": {
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "code": 5,
+          "error": "url.not_found",
+          "message": "没找到对象",
+          "method": "POST",
+          "scode": "0x5",
+          "status": false,
+          "ua": "Go-http-client/2.0",
+          "url": "/anthropic/v1/messages/count_tokens"
+        }
+      },
+      "recorded_duration_ms": 115.269,
+      "studio": {
+        "id": "moonshot-kimi--anthropic_messages--s8_auxiliary--S8-02_anthropic_count_tokens",
+        "seq_no": 1740,
+        "group_key": "s8_auxiliary--消息输入 Token 数量预估计算",
+        "group_title": "消息输入 Token 数量预估计算",
+        "name": "消息输入 Token 数量预估计算",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "404",
+            "label": "HTTP 状态码为 404",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "error",
+            "label": "顶层 error 字段非空",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "message",
+            "label": "顶层错误消息 message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "code",
+            "expected": "5",
+            "label": "顶层错误码 code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "moonshot-kimi",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:07:20Z",
+        "updated_at": "2026-12-23T06:09:29Z"
+      }
+    }
+  ]
+}

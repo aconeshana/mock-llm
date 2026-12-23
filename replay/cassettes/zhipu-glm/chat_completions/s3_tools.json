@@ -1,0 +1,3460 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "zhipu-glm/chat_completions/s3_tools",
+  "description": "zhipu-glm cassette",
+  "recorded_at": "2026-12-23T06:04:54Z",
+  "upstream_profile": "zhipu-glm",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S3-01a_single_tool_sync",
+      "description": "Single tool call (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Check weather in Shanghai using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": false,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Shanghai\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_-6961334876561729270",
+                    "index": 0,
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798005894,
+          "id": "2026122314045431a709bddf7a4c01",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "2026122314045431a709bddf7a4c01",
+          "usage": {
+            "completion_tokens": 13,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 182
+          }
+        }
+      },
+      "recorded_duration_ms": 938.824,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-01a_single_tool_sync",
+        "seq_no": 1356,
+        "group_key": "s3_tools--单工具调用同步返回",
+        "group_title": "单工具调用同步返回",
+        "name": "单工具调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.tool_calls",
+            "label": "包含 tool_calls 工具调用",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:54Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S3-01b_single_tool_stream",
+      "description": "Single tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Check weather in Beijing using get_weather.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"2026122314045578ee9d22b08c46c1\",\"created\":1798005895,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_68a95b61495845329cb3d343\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Beijing\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314045578ee9d22b08c46c1\",\"created\":1798005895,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":169,\"completion_tokens\":13,\"total_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 810.187,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-01b_single_tool_stream",
+        "seq_no": 1357,
+        "group_key": "s3_tools--单工具调用参数流式增量返回",
+        "group_title": "单工具调用参数流式增量返回",
+        "name": "单工具调用参数流式增量返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:55Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S3-02_empty_args_tool_stream",
+      "description": "Zero-argument tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_server_time"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Call get_server_time to check current UTC time.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current UTC server timestamp (takes no parameters)",
+                "name": "get_server_time",
+                "parameters": {
+                  "properties": {},
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"202612231404569c8ac1526f164ac1\",\"created\":1798005896,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_c3f7ee16a9024f078639c5c2\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_server_time\",\"arguments\":\"{}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404569c8ac1526f164ac1\",\"created\":1798005896,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":153,\"completion_tokens\":7,\"total_tokens\":160,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 810.198,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-02_empty_args_tool_stream",
+        "seq_no": 1361,
+        "group_key": "s3_tools--无参工具调用流式返回",
+        "group_title": "无参工具调用流式返回",
+        "name": "无参工具调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:56Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S3-03_text_and_tool_mixed_stream",
+      "description": "Mixed text explanation + tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "First briefly explain that you will check Hangzhou weather, then call get_weather for Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"I\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'ll\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" check\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" current\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" weather\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" you\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_5b39de297a6f447e8182b6aa\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140457cbb5dd63870946ff\",\"created\":1798005897,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":180,\"completion_tokens\":25,\"total_tokens\":205,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1315.333,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-03_text_and_tool_mixed_stream",
+        "seq_no": 1365,
+        "group_key": "s3_tools--正文与工具调用同轮混合流式输出",
+        "group_title": "正文与工具调用同轮混合流式输出",
+        "name": "正文与工具调用同轮混合流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:58Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S3-03_parallel_tools_sync",
+      "description": "Parallel multiple tool calls (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Tokyo and get_stock_price for AAPL.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "parallel_tool_calls": true,
+          "reasoning_effort": "low",
+          "stream": false,
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            },
+            {
+              "function": {
+                "description": "Get latest stock price for a ticker symbol",
+                "name": "get_stock_price",
+                "parameters": {
+                  "properties": {
+                    "symbol": {
+                      "description": "Ticker symbol",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Tokyo\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_-6961326011749229475",
+                    "index": 0,
+                    "type": "function"
+                  },
+                  {
+                    "function": {
+                      "arguments": "{\"symbol\":\"AAPL\"}",
+                      "name": "get_stock_price"
+                    },
+                    "id": "call_-6961326011749229474",
+                    "index": 1,
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798005900,
+          "id": "20261223140458710b02c8486949f5",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "20261223140458710b02c8486949f5",
+          "usage": {
+            "completion_tokens": 25,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 259
+          }
+        }
+      },
+      "recorded_duration_ms": 1305.371,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-03_parallel_tools_sync",
+        "seq_no": 1369,
+        "group_key": "s3_tools--多工具并行调用同步返回",
+        "group_title": "多工具并行调用同步返回",
+        "name": "多工具并行调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.tool_calls",
+            "label": "包含 tool_calls 工具调用",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:00Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S3-04_parallel_tools_stream",
+      "description": "Parallel multiple tool calls (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "In one step, call get_weather for Shenzhen and get_stock_price for AAPL.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "parallel_tool_calls": true,
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            },
+            {
+              "function": {
+                "description": "Get latest stock price for a ticker symbol",
+                "name": "get_stock_price",
+                "parameters": {
+                  "properties": {
+                    "symbol": {
+                      "description": "Ticker symbol",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140500c673aaa657ed48c4\",\"created\":1798005900,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_282a091460094a5ba787a1c9\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Shenzhen\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140500c673aaa657ed48c4\",\"created\":1798005900,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_5c5fe82e63f043aca71889ae\",\"index\":1,\"type\":\"function\",\"function\":{\"name\":\"get_stock_price\",\"arguments\":\"{\\\"symbol\\\":\\\"AAPL\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140500c673aaa657ed48c4\",\"created\":1798005900,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":235,\"completion_tokens\":25,\"total_tokens\":260,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 889.733,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-04_parallel_tools_stream",
+        "seq_no": 1372,
+        "group_key": "s3_tools--多工具并行调用流式返回",
+        "group_title": "多工具并行调用流式返回",
+        "name": "多工具并行调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:01Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S3-05_r1_tool_call",
+      "description": "Multi-turn tool loop R1: model emits tool_call",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": false,
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Hangzhou\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_-6961336903786291733",
+                    "index": 0,
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798005902,
+          "id": "2026122314050161c1636269ab40c6",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "2026122314050161c1636269ab40c6",
+          "usage": {
+            "completion_tokens": 13,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 182
+          }
+        }
+      },
+      "recorded_duration_ms": 1133.744,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-05_r1_tool_call",
+        "seq_no": 1374,
+        "group_key": "s3_tools--多轮工具闭环首轮触发调用",
+        "group_title": "多轮工具闭环首轮触发调用",
+        "name": "多轮工具闭环首轮触发调用",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.tool_calls",
+            "label": "包含 tool_calls 工具调用",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:02Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S3-05_r2_tool_output_stream",
+      "description": "Multi-turn tool loop R2: return tool result and stream final answer",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            },
+            {
+              "content": "",
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "function": {
+                    "arguments": "{\"city\":\"Hangzhou\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_-6961336903786291733",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "content": "{\"city\":\"Hangzhou\",\"temp_c\":22,\"condition\":\"sunny\"}",
+              "role": "tool",
+              "tool_call_id": "call_-6961336903786291733"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" weather\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" sunny\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" with\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" temperature\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"22\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"°C\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140502ccd0d55bc1c64007\",\"created\":1798005902,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":202,\"completion_tokens\":17,\"total_tokens\":219,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1065.53,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-05_r2_tool_output_stream",
+        "seq_no": 1379,
+        "group_key": "s3_tools--多轮工具闭环次轮回传结果流",
+        "group_title": "多轮工具闭环次轮回传结果流",
+        "name": "多轮工具闭环次轮回传结果流",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:03Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S3-06a_tool_choice_none",
+      "description": "tool_choice=none suppresses tool invocation",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "none",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"2026122314050436eaecc59e1f42f7\",\"created\":1798005904,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_66c162ead88c4d9e8a8f4600\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314050436eaecc59e1f42f7\",\"created\":1798005904,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":169,\"completion_tokens\":13,\"total_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 811.83,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-06a_tool_choice_none",
+        "seq_no": 1382,
+        "group_key": "s3_tools--工具选择策略：禁止调用（none）",
+        "group_title": "工具选择策略：禁止调用（none）",
+        "name": "工具选择策略：禁止调用（none）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:04Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S3-06b_tool_choice_auto",
+      "description": "tool_choice=auto lets model decide",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Say hello briefly without checking weather.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Hello\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"!\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"👋\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Let\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" me\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" know\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" if\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" you\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'d\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" like\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" anything\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" including\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" weather check.\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140505b218f766820e48ab\",\"created\":1798005905,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":168,\"completion_tokens\":20,\"total_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1096.987,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-06b_tool_choice_auto",
+        "seq_no": 1384,
+        "group_key": "s3_tools--工具选择策略：自动决策（auto）",
+        "group_title": "工具选择策略：自动决策（auto）",
+        "name": "工具选择策略：自动决策（auto）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:06Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S3-06c_tool_choice_required",
+      "description": "tool_choice=required forces a tool call",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Hello! Tell me about Hangzhou.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": "required",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"杭州\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\")\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" major\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" city\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" eastern\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" China\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" capital\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Z\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"he\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"jiang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Province\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Here\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" an\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" overview\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Key\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Facts\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Population\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" over\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"12\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" million\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" metro\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" area\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" One\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" China\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" most\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" prosperous\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" cities\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" known\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" technology\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" e\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-commerce\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" it\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" home\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Alibaba\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Host\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"202\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"2\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"held\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"202\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"3\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\")\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Asian\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Games\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"History\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \u0026\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Culture\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Capital\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Southern\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Song\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Dynasty\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"112\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"7\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"–\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"127\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"9\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"),\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" then\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" known\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" as\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \\\"\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Lin\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'an\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Marco\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Polo\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" famously\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" called\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" it\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \\\"\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" most\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" beautiful\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" magnificent\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" city\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" world\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" A\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" classic\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" setting\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Chinese\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" poetry\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" art\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" especially\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" its\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" lake\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" scenery\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"F\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"amous\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Attr\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"actions\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" **\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"West\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Lake\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"西湖\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\")**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" UNESCO\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" World\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Heritage\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Site\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\";\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" iconic\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" its\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" pag\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"od\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"as\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ar\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"ched\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bridges\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" will\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"ows\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" mist\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"y\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" views\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" **\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"L\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"ing\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"yin\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Temple\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" one\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" China\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" largest\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" most\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" famous\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Buddhist\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" temples\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" **\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Long\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"jing\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Dragon\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Well\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\")\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Tea\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" China\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" most\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" famous\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" green\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" tea\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" grown\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" terr\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"aced\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" hills\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" nearby\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" **\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Grand\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Canal\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" southern\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" termin\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"us\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ancient\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Beijing\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"–\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" canal\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Food\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Known\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" delicate\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Z\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"he\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"jiang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" cuisine\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" West\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Lake\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" vinegar\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" fish\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Dong\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"po\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" pork\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Long\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"jing\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" shrimp\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" beg\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"gar\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" chicken\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Climate\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"-\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Hum\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"id\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" subt\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"ropical\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" hot\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" humid\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" summers\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" cool\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" damp\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" winters\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\";\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" spring\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"March\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"–\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"May\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\")\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" best\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" time\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" visit\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" especially\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" West\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Lake\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bloss\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"oms\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Would\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" you\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" like\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" me\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" check\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" current\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" weather\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" you?\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140506788fac632b71466a\",\"created\":1798005906,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":169,\"completion_tokens\":328,\"total_tokens\":497,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 6866.372,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-06c_tool_choice_required",
+        "seq_no": 1398,
+        "group_key": "s3_tools--s3_06c_tool_choice_required",
+        "group_title": "工具选择策略：必调工具（required / any）",
+        "name": "工具选择策略：必调工具（required）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:13Z",
+        "updated_at": "2026-12-23T06:07:14Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S3-06d_tool_choice_named",
+      "description": "tool_choice named function forces get_weather",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Mention Chengdu.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "tool_choice": {
+            "function": {
+              "name": "get_weather"
+            },
+            "type": "function"
+          },
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            },
+            {
+              "function": {
+                "description": "Get latest stock price for a ticker symbol",
+                "name": "get_stock_price",
+                "parameters": {
+                  "properties": {
+                    "symbol": {
+                      "description": "Ticker symbol",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Ch\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"eng\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"du\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" capital\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" S\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"ich\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"uan\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Province\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" southwestern\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" China\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" famous\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" its\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" giant\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" pandas\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" spicy\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" cuisine\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" relaxed\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" lifestyle\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Would\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" you\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" like\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" me\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" check\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" current\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" weather\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" there\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"?\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_295a47331f4d4dea9dcbffa5\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Chengdu\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"2026122314051377209549b2624a61\",\"created\":1798005913,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":222,\"completion_tokens\":53,\"total_tokens\":275,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1616.508,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-06d_tool_choice_named",
+        "seq_no": 1403,
+        "group_key": "s3_tools--工具选择策略：强制指定函数名",
+        "group_title": "工具选择策略：强制指定函数名",
+        "name": "工具选择策略：强制指定函数名",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:14Z",
+        "updated_at": "2026-12-23T06:07:14Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S3-08a_thinking_disabled_tool_required_sync",
+      "description": "Thinking disabled coupled with tool_choice=required (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tool_choice": "required",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "",
+                "reasoning_content": "The user wants to know the weather in Hangzhou. I have a get_weather tool available. Let me call it with the city \"Hangzhou\".",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Hangzhou\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_-6961325530712894930",
+                    "index": 0,
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1798005916,
+          "id": "2026122314051504ec0798f0154dc3",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "2026122314051504ec0798f0154dc3",
+          "usage": {
+            "completion_tokens": 43,
+            "completion_tokens_details": {
+              "reasoning_tokens": 31
+            },
+            "prompt_tokens": 171,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 214
+          }
+        }
+      },
+      "recorded_duration_ms": 1671.585,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-08a_thinking_disabled_tool_required_sync",
+        "seq_no": 1409,
+        "group_key": "s3_tools--工具调用同步对话",
+        "group_title": "工具调用同步对话",
+        "name": "工具调用同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.tool_calls",
+            "label": "包含 tool_calls 工具调用",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:05:16Z",
+        "updated_at": "2026-12-23T06:07:14Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S3-08b_thinking_enabled_tool_required_stream",
+      "description": "Thinking enabled coupled with tool_choice=required (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "enabled",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is the weather in Hangzhou right now?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "thinking": {
+            "type": "enabled"
+          },
+          "tool_choice": "required",
+          "tools": [
+            {
+              "function": {
+                "description": "Get current weather for a city",
+                "name": "get_weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "description": "City name",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" user\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" wants\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" know\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" weather\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" in\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Hang\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"zhou\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" I\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" have\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" tool\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" that\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Let\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" me\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" call\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" it\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"id\":\"call_088b62a2d83e47bda4c7290f\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}}]}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231405179aca788aace8401d\",\"created\":1798005917,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":171,\"completion_tokens\":36,\"total_tokens\":207,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":24}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1193.265,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s3_tools--S3-08b_thinking_enabled_tool_required_stream",
+        "seq_no": 1413,
+        "group_key": "s3_tools--工具调用流式对话",
+        "group_title": "工具调用流式对话",
+        "name": "工具调用流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.tool_calls",
+            "label": "包含流式 tool_calls 增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:05:18Z",
+        "updated_at": "2026-12-23T06:07:14Z"
+      }
+    }
+  ]
+}

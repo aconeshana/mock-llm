@@ -1,0 +1,1071 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/chat_completions/s5_cache",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:19:41Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S5-01a_cache_cold_sync",
+      "description": "Long prefix cache cold turn (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-sync-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-sync-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9afce0a1bb1fd68112b84f82073b",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "MOCK_CACHE_mm-chat-sync-20261223",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798006780,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 4310,
+            "total_characters": 0,
+            "prompt_tokens": 4298,
+            "completion_tokens": 12,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1571.926,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-01a_cache_cold_sync",
+        "seq_no": 1873,
+        "group_key": "s5_cache--s5_01a_cache_cold_sync",
+        "group_title": "长前缀缓存首轮冷启动（同步）",
+        "name": "长前缀缓存首轮冷启动（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:41Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S5-01b_cache_control_warm_sync",
+      "description": "Long prefix cache warm turn (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-sync-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-sync-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-sync-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "Repeat the GOLDEN_FACT_CODE only.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9afef63faff7d2029a74b024545c",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "MOCK_CACHE_mm-chat-sync-20261223",
+                "role": "assistant",
+                "reasoning_content": "We need answer exact code only. GOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-sync-20261223. User says repeat code only likely \"MOCK_CACHE_mm-chat-sync-20261223\". Need ensure no formatting."
+              }
+            }
+          ],
+          "created": 1798006783,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 4357,
+            "total_characters": 0,
+            "prompt_tokens": 4298,
+            "completion_tokens": 59,
+            "completion_tokens_details": {
+              "reasoning_tokens": 46
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 186
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1590.28,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-01b_cache_control_warm_sync",
+        "seq_no": 1875,
+        "group_key": "s5_cache--s5_01b_cache_warm_sync",
+        "group_title": "长前缀缓存次轮热命中（同步）",
+        "name": "显式缓存控制次轮热命中（同步）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:43Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S5-01c_cache_cold_stream",
+      "description": "Long prefix cache cold turn (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-stream-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-stream-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9aff011277a7e7941cd0e6c035d6\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006784,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aff011277a7e7941cd0e6c035d6\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"MOCK_CACHE_mm-chat-stream-20261223\",\"role\":\"assistant\"}}],\"created\":1798006784,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aff011277a7e7941cd0e6c035d6\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006784,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9aff011277a7e7941cd0e6c035d6\",\"choices\":[],\"created\":1798006783,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":4310,\"total_characters\":0,\"prompt_tokens\":4298,\"completion_tokens\":12,\"completion_tokens_details\":{\"reasoning_tokens\":0},\"prompt_tokens_details\":{\"cached_tokens\":128}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1660.339,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-01c_cache_cold_stream",
+        "seq_no": 1878,
+        "group_key": "s5_cache--长前缀缓存首轮冷启动（流式）",
+        "group_title": "长前缀缓存首轮冷启动（流式）",
+        "name": "长前缀缓存首轮冷启动（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:45Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S5-01c_cache_warm_stream",
+      "description": "Long prefix cache warm turn (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-stream-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-stream-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-stream-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "Repeat the GOLDEN_FACT_CODE only.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"We\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" need answer exactly GOLDEN_FACT_CODE only.\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Need output likely MOCK_CACHE_mm-chat-stream-\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"20261223. Need ensure no extra.\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"MOCK_CACHE_mm-chat-stream-20261223\",\"role\":\"assistant\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1798006786,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":null}"
+          },
+          {
+            "Data": "{\"id\":\"077a9b01ee5c1eadb47d70dcbedf0f06\",\"choices\":[],\"created\":1798006785,\"model\":\"MiniMax-M3.1-Flash\",\"object\":\"chat.completion.chunk\",\"usage\":{\"total_tokens\":4341,\"total_characters\":0,\"prompt_tokens\":4298,\"completion_tokens\":43,\"completion_tokens_details\":{\"reasoning_tokens\":31},\"prompt_tokens_details\":{\"cached_tokens\":128}},\"base_resp\":{\"status_code\":0,\"status_msg\":\"\"}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1817.473,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-01c_cache_warm_stream",
+        "seq_no": 1880,
+        "group_key": "s5_cache--长前缀缓存次轮热命中（流式）",
+        "group_title": "长前缀缓存次轮热命中（流式）",
+        "name": "长前缀缓存次轮热命中（流式）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:47Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S5-02_inc_turn1",
+      "description": "Incremental prefix cache Turn 1",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-inc-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9b030d3583d59a0223b408af978e",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "MOCK_CACHE_mm-chat-inc-20261223",
+                "role": "assistant",
+                "reasoning_content": "We need answer. Need inspect developer: says GOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-inc-20261223. User asks. Need concise."
+              }
+            }
+          ],
+          "created": 1798006788,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 4346,
+            "total_characters": 0,
+            "prompt_tokens": 4302,
+            "completion_tokens": 44,
+            "completion_tokens_details": {
+              "reasoning_tokens": 31
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1191.121,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-02_inc_turn1",
+        "seq_no": 1883,
+        "group_key": "s5_cache--三轮增量前缀缓存第 1 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 1 轮流式对话",
+        "name": "三轮增量前缀缓存第 1 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:48Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S5-02_inc_turn2",
+      "description": "Incremental prefix cache Turn 2",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-inc-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "MOCK_CACHE_mm-chat-inc-20261223",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 2: How many sections are in the reference manual?",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9b0522b8044c40cacc94d4d16ba2",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "The reference manual contains **90 sections**.",
+                "role": "assistant",
+                "reasoning_content": "We need answer count. Need inspect developer text sections 1-90. It says Section 1 through Section 90. So 90 sections. Need perhaps concise. Ensure no trap: \"How many sections are in reference manual?\" Count 90. Answer."
+              }
+            }
+          ],
+          "created": 1798006789,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 4400,
+            "total_characters": 0,
+            "prompt_tokens": 4336,
+            "completion_tokens": 64,
+            "completion_tokens_details": {
+              "reasoning_tokens": 53
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4288
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1617.489,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-02_inc_turn2",
+        "seq_no": 1885,
+        "group_key": "s5_cache--三轮增量前缀缓存第 2 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 2 轮流式对话",
+        "name": "三轮增量前缀缓存第 2 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:50Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S5-02_inc_turn3",
+      "description": "Incremental prefix cache Turn 3",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "CORPUS_SALT=mm-chat-inc-20261223\nThis technical reference manual specifies multi-protocol gateway verification criteria.\n\nSection 1: Gateway validation module #1 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 2: Gateway validation module #2 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 3: Gateway validation module #3 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 4: Gateway validation module #4 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 5: Gateway validation module #5 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 6: Gateway validation module #6 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 7: Gateway validation module #7 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 8: Gateway validation module #8 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 9: Gateway validation module #9 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 10: Gateway validation module #10 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 11: Gateway validation module #11 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 12: Gateway validation module #12 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 13: Gateway validation module #13 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 14: Gateway validation module #14 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 15: Gateway validation module #15 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 16: Gateway validation module #16 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 17: Gateway validation module #17 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 18: Gateway validation module #18 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 19: Gateway validation module #19 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 20: Gateway validation module #20 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 21: Gateway validation module #21 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 22: Gateway validation module #22 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 23: Gateway validation module #23 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 24: Gateway validation module #24 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 25: Gateway validation module #25 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 26: Gateway validation module #26 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 27: Gateway validation module #27 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 28: Gateway validation module #28 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 29: Gateway validation module #29 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 30: Gateway validation module #30 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 31: Gateway validation module #31 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 32: Gateway validation module #32 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 33: Gateway validation module #33 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 34: Gateway validation module #34 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 35: Gateway validation module #35 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 36: Gateway validation module #36 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 37: Gateway validation module #37 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 38: Gateway validation module #38 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 39: Gateway validation module #39 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 40: Gateway validation module #40 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 41: Gateway validation module #41 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 42: Gateway validation module #42 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 43: Gateway validation module #43 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 44: Gateway validation module #44 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 45: Gateway validation module #45 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 46: Gateway validation module #46 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 47: Gateway validation module #47 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 48: Gateway validation module #48 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 49: Gateway validation module #49 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 50: Gateway validation module #50 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 51: Gateway validation module #51 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 52: Gateway validation module #52 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 53: Gateway validation module #53 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 54: Gateway validation module #54 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 55: Gateway validation module #55 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 56: Gateway validation module #56 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 57: Gateway validation module #57 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 58: Gateway validation module #58 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 59: Gateway validation module #59 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 60: Gateway validation module #60 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 61: Gateway validation module #61 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 62: Gateway validation module #62 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 63: Gateway validation module #63 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 64: Gateway validation module #64 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 65: Gateway validation module #65 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 66: Gateway validation module #66 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 67: Gateway validation module #67 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 68: Gateway validation module #68 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 69: Gateway validation module #69 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 70: Gateway validation module #70 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 71: Gateway validation module #71 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 72: Gateway validation module #72 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 73: Gateway validation module #73 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 74: Gateway validation module #74 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 75: Gateway validation module #75 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 76: Gateway validation module #76 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 77: Gateway validation module #77 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 78: Gateway validation module #78 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 79: Gateway validation module #79 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 80: Gateway validation module #80 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 81: Gateway validation module #81 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 82: Gateway validation module #82 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 83: Gateway validation module #83 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 84: Gateway validation module #84 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 85: Gateway validation module #85 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 86: Gateway validation module #86 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 87: Gateway validation module #87 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 88: Gateway validation module #88 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 89: Gateway validation module #89 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\nSection 90: Gateway validation module #90 checks request envelopes, streaming frame boundaries, usage accounting fields, tool call identifiers, structured JSON schemas, and HTTP status propagation under deterministic run marker mm-chat-inc-20261223.\n\nGOLDEN_FACT_CODE=MOCK_CACHE_mm-chat-inc-20261223\n",
+              "role": "system"
+            },
+            {
+              "content": "Turn 1: What is the GOLDEN_FACT_CODE?",
+              "role": "user"
+            },
+            {
+              "content": "MOCK_CACHE_mm-chat-inc-20261223",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 2: How many sections are in the reference manual?",
+              "role": "user"
+            },
+            {
+              "content": "There are 90 sections.",
+              "role": "assistant"
+            },
+            {
+              "content": "Turn 3: Confirm both GOLDEN_FACT_CODE and section count concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9b07e09a49e4e025b941bae46574",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "GOLDEN_FACT_CODE: `MOCK_CACHE_mm-chat-inc-20261223`; section count: **90**.",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798006791,
+          "model": "MiniMax-M3.1-Flash",
+          "object": "chat.completion",
+          "usage": {
+            "total_tokens": 4398,
+            "total_characters": 0,
+            "prompt_tokens": 4370,
+            "completion_tokens": 28,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4288
+            }
+          },
+          "input_sensitive": false,
+          "output_sensitive": false,
+          "input_sensitive_type": 0,
+          "output_sensitive_type": 0,
+          "output_sensitive_int": 0,
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": ""
+          }
+        }
+      },
+      "recorded_duration_ms": 1874.686,
+      "studio": {
+        "id": "minimax-official--chat_completions--s5_cache--S5-02_inc_turn3",
+        "seq_no": 1887,
+        "group_key": "s5_cache--三轮增量前缀缓存第 3 轮流式对话",
+        "group_title": "三轮增量前缀缓存第 3 轮流式对话",
+        "name": "三轮增量前缀缓存第 3 轮流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s5_cache",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:52Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

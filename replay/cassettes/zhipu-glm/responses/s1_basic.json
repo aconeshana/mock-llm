@@ -1,0 +1,2207 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "zhipu-glm/responses/s1_basic",
+  "description": "zhipu-glm cassette",
+  "recorded_at": "2026-12-23T06:04:25Z",
+  "upstream_profile": "zhipu-glm",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Responses single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_SYNC",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005866,
+          "error": null,
+          "id": "resp_202612231404257b263fa588c4474a",
+          "incomplete_details": null,
+          "instructions": "",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "The user wants me to reply with exactly \"PONG_RESP_SYNC\" - nothing more, nothing less.",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_202612231404257b263fa588c4474a",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "PONG_RESP_SYNC",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_202612231404257b263fa588c4474a",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 20,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 27,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 47
+          }
+        }
+      },
+      "recorded_duration_ms": 1291.644,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-01_basic_sync",
+        "seq_no": 1257,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:25Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Responses single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Reply with exactly: PONG_RESP_STREAM",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005866,\"id\":\"resp_20261223140426c850de8d2eac4718\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005866,\"id\":\"resp_20261223140426c850de8d2eac4718\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" has\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" sent\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" message\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" that\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" appears\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" to\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" be\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" asking\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" for\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" specific\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" response\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"P\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"ONG\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_RESP\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_STREAM\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\".\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" This\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" looks\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" like\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":28,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" some\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":29,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" kind\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":30,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" of\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":31,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" automated\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":32,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" test\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":33,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" or\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":34,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" ping\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":35,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"-\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":36,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"pong\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":37,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" test\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":38,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" message\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":39,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":40,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" possibly\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":41,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" from\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":42,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":43,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" system\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":44,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" checking\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":45,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" if\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":46,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" streaming\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":47,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" responses\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":48,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" work\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":49,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\\n\\n\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":50,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":51,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" instruction\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":52,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":53,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" simple\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":54,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":55,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" clear\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":56,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":57,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" reply\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":58,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" with\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":59,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" exactly\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":60,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":61,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"P\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":62,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"ONG\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":63,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_RESP\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":64,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_STREAM\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":65,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\".\\n\\n\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":66,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"There\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":67,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"'s\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":68,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" nothing\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":69,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" harmful\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":70,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" about\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":71,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" this\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":72,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" request\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":73,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" -\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":74,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":75,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"'s\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":76,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" just\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":77,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":78,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" simple\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":79,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" test\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":80,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" message\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":81,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":82,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" The\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":83,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":84,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" wants\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":85,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" exactly\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":86,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" that\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":87,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" string\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":88,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" with\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":89,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" nothing\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":90,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" else\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":91,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\\n\\n\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":92,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"I\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":93,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" should\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":94,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" comply\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":95,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":96,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" reply\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":97,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" with\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":98,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" exactly\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":99,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":100,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" P\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":101,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"ONG\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":102,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_RESP\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":103,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"_STREAM\",\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":104,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"sequence_number\":105,\"text\":\"The user has sent a message that appears to be asking for a specific response: \\\"PONG_RESP_STREAM\\\". This looks like some kind of automated test or ping-pong test message, possibly from a system checking if streaming responses work.\\n\\nThe instruction is simple and clear: reply with exactly \\\"PONG_RESP_STREAM\\\".\\n\\nThere's nothing harmful about this request - it's just a simple test message. The user wants exactly that string with nothing else.\\n\\nI should comply and reply with exactly: PONG_RESP_STREAM\",\"type\":\"response.reasoning_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"output_index\":0,\"part\":{\"text\":\"The user has sent a message that appears to be asking for a specific response: \\\"PONG_RESP_STREAM\\\". This looks like some kind of automated test or ping-pong test message, possibly from a system checking if streaming responses work.\\n\\nThe instruction is simple and clear: reply with exactly \\\"PONG_RESP_STREAM\\\".\\n\\nThere's nothing harmful about this request - it's just a simple test message. The user wants exactly that string with nothing else.\\n\\nI should comply and reply with exactly: PONG_RESP_STREAM\",\"type\":\"reasoning_text\"},\"sequence_number\":106,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"text\":\"The user has sent a message that appears to be asking for a specific response: \\\"PONG_RESP_STREAM\\\". This looks like some kind of automated test or ping-pong test message, possibly from a system checking if streaming responses work.\\n\\nThe instruction is simple and clear: reply with exactly \\\"PONG_RESP_STREAM\\\".\\n\\nThere's nothing harmful about this request - it's just a simple test message. The user wants exactly that string with nothing else.\\n\\nI should comply and reply with exactly: PONG_RESP_STREAM\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":107,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":108,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":109,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"PONG_RESP_STREAM\",\"item_id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":110,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"output_index\":1,\"sequence_number\":111,\"text\":\"PONG_RESP_STREAM\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\"},\"sequence_number\":112,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\"}],\"id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":113,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005866,\"error\":null,\"id\":\"resp_20261223140426c850de8d2eac4718\",\"incomplete_details\":null,\"instructions\":\"\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user has sent a message that appears to be asking for a specific response: \\\"PONG_RESP_STREAM\\\". This looks like some kind of automated test or ping-pong test message, possibly from a system checking if streaming responses work.\\n\\nThe instruction is simple and clear: reply with exactly \\\"PONG_RESP_STREAM\\\".\\n\\nThere's nothing harmful about this request - it's just a simple test message. The user wants exactly that string with nothing else.\\n\\nI should comply and reply with exactly: PONG_RESP_STREAM\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_20261223140426c850de8d2eac4718\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"text\":\"PONG_RESP_STREAM\",\"type\":\"output_text\"}],\"id\":\"msg_resp_20261223140426c850de8d2eac4718\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":20,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":107,\"output_tokens_details\":{\"reasoning_tokens\":102},\"total_tokens\":127}},\"sequence_number\":114,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2233.619,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-02_basic_stream",
+        "seq_no": 1264,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:28Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Responses UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005868,\"id\":\"resp_202612231404285d6a1fad60844527\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005868,\"id\":\"resp_202612231404285d6a1fad60844527\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"rs_resp_202612231404285d6a1fad60844527\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" asking\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Reply\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" briefly\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" include\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" emoji\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"3\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"-line\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Python\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" hello\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":28,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" code\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":29,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" block\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":30,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\\\"\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":31,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"So\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":32,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" they\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":33,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" want\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":34,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":35,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":36,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":37,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Brief\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":38,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":39,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" response\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":40,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":41,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"2\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":42,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":43,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" A\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":44,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":45,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":46,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" emoji\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":47,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":48,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"3\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":49,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":50,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" A\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":51,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":52,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"3\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":53,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"-line\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":54,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Python\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":55,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":56,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"hello\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":57,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":58,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" code\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":59,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" block\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":60,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":61,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Let\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":62,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" me\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":63,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" write\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":64,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" this\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":65,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":66,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":67,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":68,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":69,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":70,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"```\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":71,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"python\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":72,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":73,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":74,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":75,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Hello\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":76,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":77,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" World\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":78,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"!\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":79,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"name\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":80,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" =\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":81,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" input\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":82,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":83,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你的\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":84,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"名字\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":85,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"？\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":86,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":87,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":88,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(f\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":89,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":90,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":91,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"，\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":92,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"{\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":93,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"name\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":94,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"}\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":95,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":96,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":97,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"``\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":98,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"`\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":99,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"That\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":100,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"'s\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":101,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":102,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"3\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":103,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" lines\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":104,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" of\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":105,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Python\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":106,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" code\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":107,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" that\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":108,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" gre\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":109,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"ets\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":110,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":111,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Or\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":112,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" simpler\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":113,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\":\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":114,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"```\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":115,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"python\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":116,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":117,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":118,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":119,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Hello\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":120,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":121,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" World\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":122,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"!\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":123,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":124,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":125,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":126,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"，\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":127,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"世界\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":128,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":129,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":130,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":131,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":132,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":133,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":134,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"准\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":135,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"备\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":136,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"起飞\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":137,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":138,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":139,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"``\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":140,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"`\\n\\n\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":141,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Keep\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":142,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":143,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" brief\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":144,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":145,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":146,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" with\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":147,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":148,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" rocket\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":149,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" emoji\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":150,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":151,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"sequence_number\":152,\"text\":\"The user is asking in Chinese: \\\"Reply briefly in Chinese, include a 🚀 emoji and a 3-line Python hello code block.\\\"\\n\\nSo they want:\\n1. Brief Chinese response\\n2. A 🚀 emoji\\n3. A 3-line Python \\\"hello\\\" code block\\n\\nLet me write this:\\n\\n你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nname = input(\\\"你的名字？\\\")\\nprint(f\\\"你好，{name}！\\\")\\n```\\n\\nThat's 3 lines of Python code that greets. Or simpler:\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\\n\\nKeep it brief in Chinese with the rocket emoji.\",\"type\":\"response.reasoning_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404285d6a1fad60844527\",\"output_index\":0,\"part\":{\"text\":\"The user is asking in Chinese: \\\"Reply briefly in Chinese, include a 🚀 emoji and a 3-line Python hello code block.\\\"\\n\\nSo they want:\\n1. Brief Chinese response\\n2. A 🚀 emoji\\n3. A 3-line Python \\\"hello\\\" code block\\n\\nLet me write this:\\n\\n你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nname = input(\\\"你的名字？\\\")\\nprint(f\\\"你好，{name}！\\\")\\n```\\n\\nThat's 3 lines of Python code that greets. Or simpler:\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\\n\\nKeep it brief in Chinese with the rocket emoji.\",\"type\":\"reasoning_text\"},\"sequence_number\":153,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"text\":\"The user is asking in Chinese: \\\"Reply briefly in Chinese, include a 🚀 emoji and a 3-line Python hello code block.\\\"\\n\\nSo they want:\\n1. Brief Chinese response\\n2. A 🚀 emoji\\n3. A 3-line Python \\\"hello\\\" code block\\n\\nLet me write this:\\n\\n你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nname = input(\\\"你的名字？\\\")\\nprint(f\\\"你好，{name}！\\\")\\n```\\n\\nThat's 3 lines of Python code that greets. Or simpler:\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\\n\\nKeep it brief in Chinese with the rocket emoji.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404285d6a1fad60844527\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":154,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_202612231404285d6a1fad60844527\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":155,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":156,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":157,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":158,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":159,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\\n\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":160,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"```\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":161,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"python\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":162,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":163,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":164,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":165,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Hello\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":166,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":167,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" World\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":168,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"!\\\")\\n\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":169,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":170,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":171,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"你好\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":172,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"，\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":173,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"世界\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":174,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":175,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":176,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"print\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":177,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"(\\\"\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":178,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"🚀\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":179,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" \",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":180,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"准\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":181,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"备\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":182,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"起飞\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":183,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"！\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":184,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"\\\")\\n\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":185,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"```\",\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":186,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"output_index\":1,\"sequence_number\":187,\"text\":\"你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404285d6a1fad60844527\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\",\"type\":\"output_text\"},\"sequence_number\":188,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404285d6a1fad60844527\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":189,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005868,\"error\":null,\"id\":\"resp_202612231404285d6a1fad60844527\",\"incomplete_details\":null,\"instructions\":\"\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user is asking in Chinese: \\\"Reply briefly in Chinese, include a 🚀 emoji and a 3-line Python hello code block.\\\"\\n\\nSo they want:\\n1. Brief Chinese response\\n2. A 🚀 emoji\\n3. A 3-line Python \\\"hello\\\" code block\\n\\nLet me write this:\\n\\n你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nname = input(\\\"你的名字？\\\")\\nprint(f\\\"你好，{name}！\\\")\\n```\\n\\nThat's 3 lines of Python code that greets. Or simpler:\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\\n\\nKeep it brief in Chinese with the rocket emoji.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404285d6a1fad60844527\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"text\":\"你好！🚀\\n\\n```python\\nprint(\\\"Hello, World!\\\")\\nprint(\\\"你好，世界！\\\")\\nprint(\\\"🚀 准备起飞！\\\")\\n```\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404285d6a1fad60844527\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":33,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":190,\"output_tokens_details\":{\"reasoning_tokens\":155},\"total_tokens\":223}},\"sequence_number\":190,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3275.523,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 1274,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:31Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Responses instructions + multi-turn conversation stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "instructions": "You are a concise assistant. Always end replies with [END].",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"response\":{\"created_at\":1798005872,\"id\":\"resp_202612231404324a34967a2ae94a2d\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":0,\"type\":\"response.created\"}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"response\":{\"created_at\":1798005872,\"id\":\"resp_202612231404324a34967a2ae94a2d\",\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[],\"status\":\"in_progress\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"sequence_number\":3,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" told\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" me\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" their\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" favorite\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" color\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" teal\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" previous\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" message\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" I\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" should\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" answer\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" that\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"'s\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" teal\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" end\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" with\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":28,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" [\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":29,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"END\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":30,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"]\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":31,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" per\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":32,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" the\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":33,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" system\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":34,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" prompt\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":35,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":36,\"type\":\"response.reasoning_text.delta\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"sequence_number\":37,\"text\":\"The user told me their favorite color is teal in the previous message. I should answer that it's teal, and end with [END] per the system prompt.\",\"type\":\"response.reasoning_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"output_index\":0,\"part\":{\"text\":\"The user told me their favorite color is teal in the previous message. I should answer that it's teal, and end with [END] per the system prompt.\",\"type\":\"reasoning_text\"},\"sequence_number\":38,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"text\":\"The user told me their favorite color is teal in the previous message. I should answer that it's teal, and end with [END] per the system prompt.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":39,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"item\":{\"content\":[],\"id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":40,\"type\":\"response.output_item.added\"}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":41,\"type\":\"response.content_part.added\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"Te\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":42,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"al\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":43,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\".\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":44,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\" [\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":45,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"END\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":46,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"content_index\":0,\"delta\":\"]\",\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":47,\"type\":\"response.output_text.delta\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"output_index\":1,\"sequence_number\":48,\"text\":\"Teal. [END]\",\"type\":\"response.output_text.done\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"content_index\":0,\"item_id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"output_index\":1,\"part\":{\"annotations\":[],\"text\":\"Teal. [END]\",\"type\":\"output_text\"},\"sequence_number\":49,\"type\":\"response.content_part.done\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"item\":{\"content\":[{\"annotations\":[],\"text\":\"Teal. [END]\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":50,\"type\":\"response.output_item.done\"}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"response\":{\"conversation_id\":\"\",\"created_at\":1798005872,\"error\":null,\"id\":\"resp_202612231404324a34967a2ae94a2d\",\"incomplete_details\":null,\"instructions\":\"You are a concise assistant. Always end replies with [END].\",\"metadata\":null,\"model\":\"glm-5.3-flash\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user told me their favorite color is teal in the previous message. I should answer that it's teal, and end with [END] per the system prompt.\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"id\":\"rs_resp_202612231404324a34967a2ae94a2d\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"text\":\"Teal. [END]\",\"type\":\"output_text\"}],\"id\":\"msg_resp_202612231404324a34967a2ae94a2d\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"previous_response_id\":\"\",\"status\":\"completed\",\"usage\":{\"input_tokens\":54,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":41,\"output_tokens_details\":{\"reasoning_tokens\":34},\"total_tokens\":95}},\"sequence_number\":51,\"type\":\"response.completed\"}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1385.109,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 1276,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:33Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05b_developer_role_sync",
+      "description": "Responses developer role compatibility (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": [
+            {
+              "content": "Always answer in uppercase.",
+              "role": "developer"
+            },
+            {
+              "content": "Say hello.",
+              "role": "user"
+            }
+          ],
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005874,
+          "error": null,
+          "id": "resp_20261223140433b85e6745f3ed44af",
+          "incomplete_details": null,
+          "instructions": "",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "The user says \"Say hello.\" and I must always answer in uppercase. So I should respond with \"HELLO!\" in uppercase.",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_20261223140433b85e6745f3ed44af",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "HELLO!",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_20261223140433b85e6745f3ed44af",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 21,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 32,
+            "output_tokens_details": {
+              "reasoning_tokens": 28
+            },
+            "total_tokens": 53
+          }
+        }
+      },
+      "recorded_duration_ms": 992.475,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-05b_developer_role_sync",
+        "seq_no": 1279,
+        "group_key": "s1_basic--s1_05b_developer_role_sync",
+        "group_title": "开发者角色（developer）同步兼容",
+        "name": "开发者角色（developer）同步兼容",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:34Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S1-05b_string_input_sync",
+      "description": "Responses plain string input with instructions (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "What is the capital of Zhejiang?",
+          "instructions": "Reply in one short sentence.",
+          "max_output_tokens": 1024,
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "conversation_id": "",
+          "created_at": 1798005876,
+          "error": null,
+          "id": "resp_20261223140435ec772c5d2c5741d4",
+          "incomplete_details": null,
+          "instructions": "Reply in one short sentence.",
+          "metadata": null,
+          "model": "glm-5.3-flash",
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "text": "The capital of Zhejiang province in China is Hangzhou. The instruction says to reply in one short sentence.",
+                  "type": "reasoning_text"
+                }
+              ],
+              "encrypted_content": null,
+              "id": "rs_20261223140435ec772c5d2c5741d4",
+              "status": "completed",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "text": "The capital of Zhejiang province is Hangzhou.",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_20261223140435ec772c5d2c5741d4",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "previous_response_id": "",
+          "status": "completed",
+          "usage": {
+            "input_tokens": 28,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 36,
+            "output_tokens_details": {
+              "reasoning_tokens": 24
+            },
+            "total_tokens": 64
+          }
+        }
+      },
+      "recorded_duration_ms": 1242.993,
+      "studio": {
+        "id": "zhipu-glm--responses--s1_basic--S1-05b_string_input_sync",
+        "seq_no": 1281,
+        "group_key": "s1_basic--指令参数与纯文本输入同步对话",
+        "group_title": "指令参数与纯文本输入同步对话",
+        "name": "指令参数与纯文本输入同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "reasoning",
+            "label": "包含 reasoning 思考项",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:36Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    }
+  ]
+}

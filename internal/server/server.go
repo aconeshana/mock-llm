@@ -228,7 +228,8 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if s.studioHandler != nil && (strings.HasPrefix(r.URL.Path, "/api/v1/") || r.URL.Path == "/studio/openapi.json") {
+	isLLMAPIPath := r.URL.Path == "/api/v1/responses" || r.URL.Path == "/api/v1/chat/completions" || r.URL.Path == "/api/v1/messages"
+	if s.studioHandler != nil && !isLLMAPIPath && r.Header.Get("X-Mock-Replay-Cassette") == "" && (strings.HasPrefix(r.URL.Path, "/api/v1/") || r.URL.Path == "/studio/openapi.json") {
 		s.studioHandler.ServeHTTP(w, r)
 		return
 	}

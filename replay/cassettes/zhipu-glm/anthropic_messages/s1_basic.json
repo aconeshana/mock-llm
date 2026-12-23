@@ -1,0 +1,1688 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "zhipu-glm/anthropic_messages/s1_basic",
+  "description": "zhipu-glm cassette",
+  "recorded_at": "2026-12-23T06:04:26Z",
+  "upstream_profile": "zhipu-glm",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S1-01_basic_sync",
+      "description": "Anthropic single-turn sync JSON",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_SYNC",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_2026122314042515a3b884dace4158",
+          "type": "message",
+          "role": "assistant",
+          "model": "glm-5.3-flash",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "The user wants me to reply with exactly \"PONG_ANTH_SYNC\". This is a simple request — likely testing connectivity or synchronization. I should just reply with exactly that string, nothing else.",
+              "signature": "r3sad90Apg0pIvaEySiPtfgIV7osI2fGWX5g/arEsY2pkbEDymYunmdCsSFRKQ"
+            },
+            {
+              "type": "text",
+              "text": "PONG_ANTH_SYNC"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 21,
+            "output_tokens": 46,
+            "cache_read_input_tokens": 0,
+            "server_tool_use": {
+              "web_search_requests": 0
+            },
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 1674.079,
+      "studio": {
+        "id": "zhipu-glm--anthropic_messages--s1_basic--S1-01_basic_sync",
+        "seq_no": 1259,
+        "group_key": "s1_basic--单轮同步基础对话",
+        "group_title": "单轮同步基础对话",
+        "name": "单轮同步基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:26Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S1-02_basic_stream",
+      "description": "Anthropic single-turn SSE stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Reply with exactly: PONG_ANTH_STREAM",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_202612231404260c91200b038c4c42\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"glm-5.3-flash\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\": \"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"We\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" have\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Reply\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" exactly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \":\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" P\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"ONG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"_ANT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"H\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"_STREAM\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\\".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Need\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" comply\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" exactly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" no\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" extra\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"signature_delta\", \"signature\": \"sX+13TLRQyoU/+UMj9DbuYN9HIPFV9wXGx7cA96AiOCNGSZ5l9rVb5CA0qSPHA\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"P\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"ONG\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"_ANT\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"H\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"_STREAM\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"input_tokens\": 21, \"output_tokens\": 28, \"cache_read_input_tokens\": 0, \"server_tool_use\": {\"web_search_requests\": 0}, \"service_tier\": \"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\": \"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1224.35,
+      "studio": {
+        "id": "zhipu-glm--anthropic_messages--s1_basic--S1-02_basic_stream",
+        "seq_no": 1261,
+        "group_key": "s1_basic--s1_02_basic_stream",
+        "group_title": "单轮流式基础对话",
+        "name": "单轮流式基础对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:27Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S1-04_utf8_emoji_code_stream",
+      "description": "Anthropic UTF-8 Chinese, emoji, and code block stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "用中文简短回复，包含一个🚀表情和一段3行Python hello代码块。",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_20261223140428c970569313fb4d0a\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"glm-5.3-flash\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\": \"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" asking\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" to\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" reply\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" briefly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Chinese\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" including\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"🚀\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" emoji\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" and\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"-line\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" code\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" block\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" simple\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" formatting\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" request\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" create\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"1\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Brief\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Chinese\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"2\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"🚀\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" emoji\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" A\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"-line\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" world\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" code\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" block\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Let\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" write\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"-line\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" code\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \":\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"```\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"print\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"(\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" World\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"!\\\")\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"name\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" =\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" input\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"(\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"你的\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"名字\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"：\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\\")\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"print\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"(f\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"你好\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"，\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"{\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"name\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"}\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"！\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\\")\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"``\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"`\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Or\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" simpler\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \":\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"```\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"def\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"():\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"   \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" print\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"(\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" 世界\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"!\\\")\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"()\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"``\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"`\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"That\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"'s\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" exactly\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"3\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" lines\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Response\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" should\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" be\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" brief\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Chinese\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" with\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"🚀\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" emoji\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"signature_delta\", \"signature\": \"GN9YZeIN0Aj3Pz6ifLYlln/1dTLShqjY3GA7JSEgnCz1K1lz1q6TztUFBFVk0w\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"🚀\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" 这是一个\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"简单的\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" Python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" Hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"程\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"序\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"：\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"```\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"python\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"def\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"():\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"   \"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" print\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"(\\\"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"Hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \",\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" 世界\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"!\\\")\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"hello\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"()\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"``\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"`\\n\\n\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"运行\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"即可\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"输出\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"问候\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"语\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"，\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"祝你\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"编程\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"愉快！\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"input_tokens\": 33, \"output_tokens\": 184, \"cache_read_input_tokens\": 0, \"server_tool_use\": {\"web_search_requests\": 0}, \"service_tier\": \"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\": \"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 3767.707,
+      "studio": {
+        "id": "zhipu-glm--anthropic_messages--s1_basic--S1-04_utf8_emoji_code_stream",
+        "seq_no": 1273,
+        "group_key": "s1_basic--中文、Emoji 与代码块流式输出",
+        "group_title": "中文、Emoji 与代码块流式输出",
+        "name": "中文、Emoji 与代码块流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:31Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S1-05_instructions_multiturn_stream",
+      "description": "Anthropic system prompt + multi-turn stream",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "My favorite color is teal.",
+              "role": "user"
+            },
+            {
+              "content": "Noted: your favorite color is teal. [END]",
+              "role": "assistant"
+            },
+            {
+              "content": "What is my favorite color?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true,
+          "system": "You are a concise assistant. Always end replies with [END]."
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "message_start",
+            "Data": "{\"type\": \"message_start\", \"message\": {\"id\": \"msg_202612231404323a8e22140b6c483a\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"glm-5.3-flash\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0}}}"
+          },
+          {
+            "Event": "ping",
+            "Data": "{\"type\": \"ping\"}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"The\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" user\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" told\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" their\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" favorite\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" color\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" teal\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" in\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" the\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" previous\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" message\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" Now\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" they\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"'re\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" asking\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" me\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" what\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" their\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" favorite\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" color\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" This\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" a\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" simple\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" memory\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" recall\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \" question\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"signature_delta\", \"signature\": \"Wr1jWhi3rxpqD0+6DJCAvZMMPFb2Dtufj/yqdkRcvR37HqMTl8P5ug0PiMj1cQ\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 0}"
+          },
+          {
+            "Event": "content_block_start",
+            "Data": "{\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"Your\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" favorite\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" color\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" is\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" teal\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \".\"}}"
+          },
+          {
+            "Event": "content_block_delta",
+            "Data": "{\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \" [END]\"}}"
+          },
+          {
+            "Event": "content_block_stop",
+            "Data": "{\"type\": \"content_block_stop\", \"index\": 1}"
+          },
+          {
+            "Event": "message_delta",
+            "Data": "{\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"input_tokens\": 54, \"output_tokens\": 44, \"cache_read_input_tokens\": 0, \"server_tool_use\": {\"web_search_requests\": 0}, \"service_tier\": \"standard\"}}",
+            "IsUsage": true
+          },
+          {
+            "Event": "message_stop",
+            "Data": "{\"type\": \"message_stop\"}",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1636.473,
+      "studio": {
+        "id": "zhipu-glm--anthropic_messages--s1_basic--S1-05_instructions_multiturn_stream",
+        "seq_no": 1277,
+        "group_key": "s1_basic--s1_05a_system_multiturn_stream",
+        "group_title": "系统提示词与多轮流式对话",
+        "name": "指令参数与多轮数组流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "message_start",
+            "label": "包含 message_start 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "message_stop",
+            "label": "包含 message_stop 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "delta.type",
+            "expected": "thinking_delta",
+            "label": "包含 thinking_delta 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:33Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S1-05_system_blocks_sync",
+      "description": "Anthropic structured system blocks (sync)",
+      "track": "main_turn",
+      "protocol": "P3_ANTHROPIC_MESSAGES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/anthropic/v1/messages",
+        "headers": {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is 2+2?",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false,
+          "system": [
+            {
+              "text": "You are concise. Reply in 1 word.",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "json_body": {
+          "id": "msg_2026122314043351a0fac409644784",
+          "type": "message",
+          "role": "assistant",
+          "model": "glm-5.3-flash",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "2+2=4. One word: \"4.\"",
+              "signature": "D7z1bwHuUC04LaG440sY0C3Tz9euUyOCwBHIYe/+DHPLAsSyJokDLZIHEUKpbQ"
+            },
+            {
+              "type": "text",
+              "text": "4"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 15,
+            "cache_read_input_tokens": 0,
+            "server_tool_use": {
+              "web_search_requests": 0
+            },
+            "service_tier": "standard"
+          }
+        }
+      },
+      "recorded_duration_ms": 1039.43,
+      "studio": {
+        "id": "zhipu-glm--anthropic_messages--s1_basic--S1-05_system_blocks_sync",
+        "seq_no": 1280,
+        "group_key": "s1_basic--s1_05b_system_blocks_sync",
+        "group_title": "结构化系统提示词块同步对话",
+        "name": "数组系统提示词与多轮同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "type",
+            "expected": "message",
+            "label": "消息类型为 message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "content",
+            "label": "content 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "stop_reason",
+            "expected": "end_turn",
+            "label": "停止原因为 end_turn",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "content[].type",
+            "expected": "thinking",
+            "label": "包含 thinking 思考块",
+            "severity": "warn"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s1_basic",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:34Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2779 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/responses/s3_tools",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:18:44Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S3-01a_single_tool_sync",
+      "description": "Responses single tool call (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "Check weather in Shanghai using get_weather.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9abf28160854732364daba185782",
+          "object": "response",
+          "created_at": 1798006720,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9abf28160854732364daba185782_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "I'll check the weather in Shanghai for you.",
+                  "annotations": []
+                }
+              ]
+            },
+            {
+              "id": "077a9abf28160854732364daba185782_fc_0",
+              "type": "function_call",
+              "status": "completed",
+              "call_id": "call_1kojPaIU7P3X2ABPU5BV4v1u",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Shanghai\"}"
+            }
+          ],
+          "output_text": "I'll check the weather in Shanghai for you.",
+          "usage": {
+            "input_tokens": 512,
+            "output_tokens": 38,
+            "total_tokens": 550,
+            "input_tokens_details": {
+              "cached_tokens": 191
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 4505.702,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-01a_single_tool_sync",
+        "seq_no": 1800,
+        "group_key": "s3_tools--单工具调用同步返回",
+        "group_title": "单工具调用同步返回",
+        "name": "单工具调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "function_call",
+            "label": "包含 function_call 工具调用项",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:44Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S3-01b_single_tool_stream",
+      "description": "Responses single tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "Check weather in Beijing using get_weather.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9ac41a997b7aed538ead5349f69a\",\"object\":\"response\",\"created_at\":1798006724,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9ac41a997b7aed538ead5349f69a\",\"object\":\"response\",\"created_at\":1798006724,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"role\":\"assistant\",\"content\":[],\"id\":\"077a9ac41a997b7aed538ead5349f69a_msg\",\"type\":\"message\",\"status\":\"in_progress\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_msg\",\"delta\":\"I'll check the weather in Beijing for you.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_msg\",\"text\":\"I'll check the weather in Beijing for you.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"text\":\"I'll check the weather in Beijing for you.\",\"annotations\":[],\"type\":\"output_text\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"id\":\"077a9ac41a997b7aed538ead5349f69a_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the weather in Beijing for you.\",\"annotations\":[]}]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":8,\"item\":{\"type\":\"function_call\",\"status\":\"in_progress\",\"call_id\":\"call_01a2a18d5aba7733bd8b895b\",\"name\":\"get_weather\",\"arguments\":\"\",\"id\":\"077a9ac41a997b7aed538ead5349f69a_fc_0\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":9,\"output_index\":1,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_fc_0\",\"delta\":\"{\\\"city\\\":\\\"Beijing\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":10,\"output_index\":1,\"item_id\":\"077a9ac41a997b7aed538ead5349f69a_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Beijing\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":11,\"item\":{\"arguments\":\"{\\\"city\\\":\\\"Beijing\\\"}\",\"id\":\"077a9ac41a997b7aed538ead5349f69a_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18d5aba7733bd8b895b\",\"name\":\"get_weather\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":12,\"response\":{\"id\":\"077a9ac41a997b7aed538ead5349f69a\",\"object\":\"response\",\"created_at\":1798006724,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9ac41a997b7aed538ead5349f69a_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the weather in Beijing for you.\",\"annotations\":[]}]},{\"id\":\"077a9ac41a997b7aed538ead5349f69a_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18d5aba7733bd8b895b\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Beijing\\\"}\"}],\"output_text\":\"I'll check the weather in Beijing for you.\",\"usage\":{\"input_tokens\":445,\"output_tokens\":38,\"total_tokens\":483,\"input_tokens_details\":{\"cached_tokens\":384}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1212.529,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-01b_single_tool_stream",
+        "seq_no": 1802,
+        "group_key": "s3_tools--单工具调用参数流式增量返回",
+        "group_title": "单工具调用参数流式增量返回",
+        "name": "单工具调用参数流式增量返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:45Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S3-02_empty_args_tool_stream",
+      "description": "Responses zero-argument tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_server_time"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "Call get_server_time to check current UTC time.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "description": "Get current UTC server timestamp (takes no parameters)",
+              "name": "get_server_time",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9ac682a5bec48114b240c0f96d13\",\"object\":\"response\",\"created_at\":1798006726,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_server_time\",\"description\":\"Get current UTC server timestamp (takes no parameters)\",\"parameters\":{\"properties\":{},\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9ac682a5bec48114b240c0f96d13\",\"object\":\"response\",\"created_at\":1798006726,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_server_time\",\"description\":\"Get current UTC server timestamp (takes no parameters)\",\"parameters\":{\"properties\":{},\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"content\":[],\"id\":\"077a9ac682a5bec48114b240c0f96d13_msg\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"annotations\":[],\"type\":\"output_text\",\"text\":\"\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_msg\",\"delta\":\"I'll check the current UTC time.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_msg\",\"text\":\"I'll check the current UTC time.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"type\":\"output_text\",\"text\":\"I'll check the current UTC time.\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the current UTC time.\",\"annotations\":[]}],\"id\":\"077a9ac682a5bec48114b240c0f96d13_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":8,\"item\":{\"status\":\"in_progress\",\"call_id\":\"call_01a2a18d618d722abb36fe96\",\"name\":\"get_server_time\",\"arguments\":\"\",\"id\":\"077a9ac682a5bec48114b240c0f96d13_fc_0\",\"type\":\"function_call\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":9,\"output_index\":1,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_fc_0\",\"delta\":\"{}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":10,\"output_index\":1,\"item_id\":\"077a9ac682a5bec48114b240c0f96d13_fc_0\",\"name\":\"get_server_time\",\"arguments\":\"{}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":11,\"item\":{\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18d618d722abb36fe96\",\"name\":\"get_server_time\",\"arguments\":\"{}\",\"id\":\"077a9ac682a5bec48114b240c0f96d13_fc_0\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":12,\"response\":{\"id\":\"077a9ac682a5bec48114b240c0f96d13\",\"object\":\"response\",\"created_at\":1798006726,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9ac682a5bec48114b240c0f96d13_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the current UTC time.\",\"annotations\":[]}]},{\"id\":\"077a9ac682a5bec48114b240c0f96d13_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18d618d722abb36fe96\",\"name\":\"get_server_time\",\"arguments\":\"{}\"}],\"output_text\":\"I'll check the current UTC time.\",\"usage\":{\"input_tokens\":427,\"output_tokens\":27,\"total_tokens\":454,\"input_tokens_details\":{\"cached_tokens\":128}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_server_time\",\"description\":\"Get current UTC server timestamp (takes no parameters)\",\"parameters\":{\"properties\":{},\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1329.261,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-02_empty_args_tool_stream",
+        "seq_no": 1806,
+        "group_key": "s3_tools--无参工具调用流式返回",
+        "group_title": "无参工具调用流式返回",
+        "name": "无参工具调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:47Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S3-03_text_and_tool_mixed_stream",
+      "description": "Responses mixed text + tool call (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "First briefly explain that you will check Hangzhou weather, then call get_weather for Hangzhou.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a\",\"object\":\"response\",\"created_at\":1798006728,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a\",\"object\":\"response\",\"created_at\":1798006728,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[],\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\",\"type\":\"message\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\",\"delta\":\"I'll check the current weather in Hangzhou for you.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\",\"text\":\"I'll check the current weather in Hangzhou for you.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"type\":\"output_text\",\"text\":\"I'll check the current weather in Hangzhou for you.\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the current weather in Hangzhou for you.\",\"annotations\":[]}]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":8,\"item\":{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_fc_0\",\"type\":\"function_call\",\"status\":\"in_progress\",\"call_id\":\"chatcmpl-tool-b314e64124c69e6a\",\"name\":\"get_weather\",\"arguments\":\"\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":9,\"output_index\":1,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_fc_0\",\"delta\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":10,\"output_index\":1,\"item_id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":11,\"item\":{\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"chatcmpl-tool-b314e64124c69e6a\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\",\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_fc_0\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":12,\"response\":{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a\",\"object\":\"response\",\"created_at\":1798006728,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check the current weather in Hangzhou for you.\",\"annotations\":[]}]},{\"id\":\"077a9ac7bb3dd7fb460bd784044e8f4a_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"chatcmpl-tool-b314e64124c69e6a\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}],\"output_text\":\"I'll check the current weather in Hangzhou for you.\",\"usage\":{\"input_tokens\":457,\"output_tokens\":41,\"total_tokens\":498,\"input_tokens_details\":{\"cached_tokens\":0}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2569.749,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-03_text_and_tool_mixed_stream",
+        "seq_no": 1809,
+        "group_key": "s3_tools--正文与工具调用同轮混合流式输出",
+        "group_title": "正文与工具调用同轮混合流式输出",
+        "name": "正文与工具调用同轮混合流式输出",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:50Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S3-03_parallel_tools_sync",
+      "description": "Responses parallel multiple tool calls (sync)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "In one step, call get_weather for Tokyo and get_stock_price for AAPL.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "parallel_tool_calls": true,
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "name": "get_stock_price",
+              "parameters": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9aca0c5ff641defc1c354a8062ad",
+          "object": "response",
+          "created_at": 1798006731,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9aca0c5ff641defc1c354a8062ad_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "I'll make both calls in parallel.",
+                  "annotations": []
+                }
+              ]
+            },
+            {
+              "id": "077a9aca0c5ff641defc1c354a8062ad_fc_0",
+              "type": "function_call",
+              "status": "completed",
+              "call_id": "call_yjcpNurDodCq6KVe09DedyVs",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Tokyo\"}"
+            },
+            {
+              "id": "077a9aca0c5ff641defc1c354a8062ad_fc_1",
+              "type": "function_call",
+              "status": "completed",
+              "call_id": "call_GYDVlmyg0QTt8XQic1x8w8bJ",
+              "name": "get_stock_price",
+              "arguments": "{\"symbol\": \"AAPL\"}"
+            }
+          ],
+          "output_text": "I'll make both calls in parallel.",
+          "usage": {
+            "input_tokens": 584,
+            "output_tokens": 58,
+            "total_tokens": 642,
+            "input_tokens_details": {
+              "cached_tokens": 189
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            },
+            {
+              "type": "function",
+              "name": "get_stock_price",
+              "description": "Get latest stock price for a ticker symbol",
+              "parameters": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 1256.164,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-03_parallel_tools_sync",
+        "seq_no": 1811,
+        "group_key": "s3_tools--多工具并行调用同步返回",
+        "group_title": "多工具并行调用同步返回",
+        "name": "多工具并行调用同步返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "function_call",
+            "label": "包含 function_call 工具调用项",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:51Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S3-04_parallel_tools_stream",
+      "description": "Responses parallel multiple tool calls (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "In one step, call get_weather for Shenzhen and get_stock_price for AAPL.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "parallel_tool_calls": true,
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "name": "get_stock_price",
+              "parameters": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9acb034d550389340673fb10adcd\",\"object\":\"response\",\"created_at\":1798006732,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9acb034d550389340673fb10adcd\",\"object\":\"response\",\"created_at\":1798006732,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"role\":\"assistant\",\"content\":[],\"id\":\"077a9acb034d550389340673fb10adcd_msg\",\"type\":\"message\",\"status\":\"in_progress\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acb034d550389340673fb10adcd_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acb034d550389340673fb10adcd_msg\",\"delta\":\"I'll\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acb034d550389340673fb10adcd_msg\",\"delta\":\" make both calls now.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acb034d550389340673fb10adcd_msg\",\"text\":\"I'll make both calls now.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":7,\"part\":{\"type\":\"output_text\",\"text\":\"I'll make both calls now.\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acb034d550389340673fb10adcd_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":8,\"item\":{\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll make both calls now.\",\"annotations\":[]}],\"id\":\"077a9acb034d550389340673fb10adcd_msg\",\"type\":\"message\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":9,\"item\":{\"id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"type\":\"function_call\",\"status\":\"in_progress\",\"call_id\":\"call_jX2cbaaQeJlZusEuuC8ggfXV\",\"name\":\"get_weather\",\"arguments\":\"\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":10,\"output_index\":1,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"delta\":\"{\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":11,\"output_index\":1,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"delta\":\"\\\"city\\\": \\\"Shenzhen\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":12,\"output_index\":1,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Shenzhen\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":13,\"item\":{\"id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_jX2cbaaQeJlZusEuuC8ggfXV\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Shenzhen\\\"}\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":14,\"item\":{\"id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"type\":\"function_call\",\"status\":\"in_progress\",\"call_id\":\"call_0B389bXcUnNOiuWmpmpy84BD\",\"name\":\"get_stock_price\",\"arguments\":\"\"},\"output_index\":2}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":15,\"output_index\":2,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"delta\":\"{\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":16,\"output_index\":2,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"delta\":\"\\\"symbol\\\": \\\"AAPL\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":17,\"output_index\":2,\"item_id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"name\":\"get_stock_price\",\"arguments\":\"{\\\"symbol\\\": \\\"AAPL\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":18,\"item\":{\"status\":\"completed\",\"call_id\":\"call_0B389bXcUnNOiuWmpmpy84BD\",\"name\":\"get_stock_price\",\"arguments\":\"{\\\"symbol\\\": \\\"AAPL\\\"}\",\"id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"type\":\"function_call\"},\"output_index\":2}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":19,\"response\":{\"id\":\"077a9acb034d550389340673fb10adcd\",\"object\":\"response\",\"created_at\":1798006732,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9acb034d550389340673fb10adcd_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll make both calls now.\",\"annotations\":[]}]},{\"id\":\"077a9acb034d550389340673fb10adcd_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_jX2cbaaQeJlZusEuuC8ggfXV\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Shenzhen\\\"}\"},{\"id\":\"077a9acb034d550389340673fb10adcd_fc_1\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_0B389bXcUnNOiuWmpmpy84BD\",\"name\":\"get_stock_price\",\"arguments\":\"{\\\"symbol\\\": \\\"AAPL\\\"}\"}],\"output_text\":\"I'll make both calls now.\",\"usage\":{\"input_tokens\":584,\"output_tokens\":58,\"total_tokens\":642,\"input_tokens_details\":{\"cached_tokens\":282}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1599.211,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-04_parallel_tools_stream",
+        "seq_no": 1815,
+        "group_key": "s3_tools--多工具并行调用流式返回",
+        "group_title": "多工具并行调用流式返回",
+        "name": "多工具并行调用流式返回",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:53Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S3-05_r1_tool_call",
+      "description": "Responses multi-turn tool loop R1: function_call",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "What is the weather in Hangzhou?",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": false,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "077a9acded4f7b624c383688e942b87f",
+          "object": "response",
+          "created_at": 1798006733,
+          "model": "MiniMax-M3.1-Flash",
+          "status": "completed",
+          "output": [
+            {
+              "id": "077a9acded4f7b624c383688e942b87f_msg",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "I'll check the weather in Hangzhou for you.",
+                  "annotations": []
+                }
+              ]
+            },
+            {
+              "id": "077a9acded4f7b624c383688e942b87f_fc_0",
+              "type": "function_call",
+              "status": "completed",
+              "call_id": "call_01a2a18d81b676f08c93f31d",
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Hangzhou\"}"
+            }
+          ],
+          "output_text": "I'll check the weather in Hangzhou for you.",
+          "usage": {
+            "input_tokens": 444,
+            "output_tokens": 40,
+            "total_tokens": 484,
+            "input_tokens_details": {
+              "cached_tokens": 384
+            }
+          },
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "temperature": 1,
+          "top_p": 0.95,
+          "text": {
+            "format": {
+              "type": "text"
+            }
+          },
+          "reasoning": {
+            "effort": null,
+            "summary": null
+          },
+          "max_output_tokens": 1024,
+          "max_tool_calls": null,
+          "parallel_tool_calls": true,
+          "previous_response_id": null,
+          "conversation": null,
+          "store": false,
+          "service_tier": null,
+          "safety_identifier": null,
+          "truncation": "disabled"
+        }
+      },
+      "recorded_duration_ms": 2009.108,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-05_r1_tool_call",
+        "seq_no": 1818,
+        "group_key": "s3_tools--多轮工具闭环首轮触发调用",
+        "group_title": "多轮工具闭环首轮触发调用",
+        "name": "多轮工具闭环首轮触发调用",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "response",
+            "label": "对象类型为 response",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "output",
+            "label": "output 数组非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "status",
+            "expected": "completed",
+            "label": "响应状态为 completed",
+            "severity": "warn"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_eq",
+            "target": "output[].type",
+            "expected": "function_call",
+            "label": "包含 function_call 工具调用项",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:18:55Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S3-05_r2_tool_output_stream",
+      "description": "Responses multi-turn tool loop R2: function_call_output stream",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": [
+            {
+              "content": "What is the weather in Hangzhou?",
+              "role": "user"
+            },
+            {
+              "arguments": "{\"city\":\"Hangzhou\"}",
+              "call_id": "call_01a2a18d81b676f08c93f31d",
+              "name": "get_weather",
+              "type": "function_call"
+            },
+            {
+              "call_id": "call_01a2a18d81b676f08c93f31d",
+              "output": "{\"city\":\"Hangzhou\",\"temp_c\":22,\"condition\":\"sunny\"}",
+              "type": "function_call_output"
+            }
+          ],
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9acf4b879039cb8536459f9d4ffb\",\"object\":\"response\",\"created_at\":1798006736,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9acf4b879039cb8536459f9d4ffb\",\"object\":\"response\",\"created_at\":1798006736,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"text\":\"\",\"annotations\":[],\"type\":\"output_text\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\",\"delta\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\",\"text\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"type\":\"output_text\",\"text\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\",\"annotations\":[]}],\"id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":8,\"response\":{\"id\":\"077a9acf4b879039cb8536459f9d4ffb\",\"object\":\"response\",\"created_at\":1798006736,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9acf4b879039cb8536459f9d4ffb_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\",\"annotations\":[]}]}],\"output_text\":\"The weather in Hangzhou is currently sunny with a temperature of 22°C (about 72°F).\",\"usage\":{\"input_tokens\":505,\"output_tokens\":23,\"total_tokens\":528,\"input_tokens_details\":{\"cached_tokens\":384}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1017.73,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-05_r2_tool_output_stream",
+        "seq_no": 1820,
+        "group_key": "s3_tools--多轮工具闭环次轮回传结果流",
+        "group_title": "多轮工具闭环次轮回传结果流",
+        "name": "多轮工具闭环次轮回传结果流",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:18:56Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S3-06a_tool_choice_none",
+      "description": "Responses tool_choice=none",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "What is the weather in Hangzhou?",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "none",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d\",\"object\":\"response\",\"created_at\":1798006737,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"none\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d\",\"object\":\"response\",\"created_at\":1798006737,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"none\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"summary\":[],\"content\":[],\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"type\":\"reasoning\",\"status\":\"in_progress\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\"The user is asking about the weather in Hangzhou. I don't have access to real-time weather data or any\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" tools in this conversation. I should be honest about that and offer what general climate information I can share, while being\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" clear that I can't provide current conditions.\\n\\nLet me give a helpful response: explain I can't fetch live weather,\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" offer general seasonal climate info for Hangzhou, and suggest where to check current weather.\\n\\nHangzhou (杭州),\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" capital of Zhejiang province in eastern China. Climate: subtropical monsoon (humid subtropical, Cfa). Summers\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" hot and humid, avg July temps around 28-29°C, high humidity. Winters mild and damp, January\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" averages around 4-8°C, occasional snow.\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" Spring: April-May, plum blossoms, variable, frequent rain (plum rain season 梅雨 in\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" June). Autumn: Sept-Oct, pleasant, \\\"autumn in Hangzhou is best\\\" - 秋老虎 early Sept then beautiful late Oct/Nov. Rainy\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" season June-July (plum rain/长夏). Typhoons can hit in Aug-Sept. Annual rainfall ~1400-1700mm.\\n\\nAlso mention\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" the current date isn't known to me precisely — I should avoid asserting a specific date. Actually I don't know today's\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" date. Let me not claim.\\n\\nI'll offer to help\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" further.\\n\\nAlso mention practical tips: 西湖 (West\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"delta\":\" Lake), plum blossom festival in March, etc.\\n\\nLet me write a concise, well-organized response.\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":18,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"text\":\"The user is asking about the weather in Hangzhou. I don't have access to real-time weather data or any tools in this conversation. I should be honest about that and offer what general climate information I can share, while being clear that I can't provide current conditions.\\n\\nLet me give a helpful response: explain I can't fetch live weather, offer general seasonal climate info for Hangzhou, and suggest where to check current weather.\\n\\nHangzhou (杭州), capital of Zhejiang province in eastern China. Climate: subtropical monsoon (humid subtropical, Cfa). Summers hot and humid, avg July temps around 28-29°C, high humidity. Winters mild and damp, January averages around 4-8°C, occasional snow. Spring: April-May, plum blossoms, variable, frequent rain (plum rain season 梅雨 in June). Autumn: Sept-Oct, pleasant, \\\"autumn in Hangzhou is best\\\" - 秋老虎 early Sept then beautiful late Oct/Nov. Rainy season June-July (plum rain/长夏). Typhoons can hit in Aug-Sept. Annual rainfall ~1400-1700mm.\\n\\nAlso mention the current date isn't known to me precisely — I should avoid asserting a specific date. Actually I don't know today's date. Let me not claim.\\n\\nI'll offer to help further.\\n\\nAlso mention practical tips: 西湖 (West Lake), plum blossom festival in March, etc.\\n\\nLet me write a concise, well-organized response.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":19,\"part\":{\"type\":\"reasoning_text\",\"text\":\"The user is asking about the weather in Hangzhou. I don't have access to real-time weather data or any tools in this conversation. I should be honest about that and offer what general climate information I can share, while being clear that I can't provide current conditions.\\n\\nLet me give a helpful response: explain I can't fetch live weather, offer general seasonal climate info for Hangzhou, and suggest where to check current weather.\\n\\nHangzhou (杭州), capital of Zhejiang province in eastern China. Climate: subtropical monsoon (humid subtropical, Cfa). Summers hot and humid, avg July temps around 28-29°C, high humidity. Winters mild and damp, January averages around 4-8°C, occasional snow. Spring: April-May, plum blossoms, variable, frequent rain (plum rain season 梅雨 in June). Autumn: Sept-Oct, pleasant, \\\"autumn in Hangzhou is best\\\" - 秋老虎 early Sept then beautiful late Oct/Nov. Rainy season June-July (plum rain/长夏). Typhoons can hit in Aug-Sept. Annual rainfall ~1400-1700mm.\\n\\nAlso mention the current date isn't known to me precisely — I should avoid asserting a specific date. Actually I don't know today's date. Let me not claim.\\n\\nI'll offer to help further.\\n\\nAlso mention practical tips: 西湖 (West Lake), plum blossom festival in March, etc.\\n\\nLet me write a concise, well-organized response.\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":20,\"item\":{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"The user is asking about the weather in Hangzhou. I don't have access to real-time weather data or any tools in this conversation. I should be honest about that and offer what general climate information I can share, while being clear that I can't provide current conditions.\\n\\nLet me give a helpful response: explain I can't fetch live weather, offer general seasonal climate info for Hangzhou, and suggest where to check current weather.\\n\\nHangzhou (杭州), capital of Zhejiang province in eastern China. Climate: subtropical monsoon (humid subtropical, Cfa). Summers hot and humid, avg July temps around 28-29°C, high humidity. Winters mild and damp, January averages around 4-8°C, occasional snow. Spring: April-May, plum blossoms, variable, frequent rain (plum rain season 梅雨 in June). Autumn: Sept-Oct, pleasant, \\\"autumn in Hangzhou is best\\\" - 秋老虎 early Sept then beautiful late Oct/Nov. Rainy season June-July (plum rain/长夏). Typhoons can hit in Aug-Sept. Annual rainfall ~1400-1700mm.\\n\\nAlso mention the current date isn't known to me precisely — I should avoid asserting a specific date. Actually I don't know today's date. Let me not claim.\\n\\nI'll offer to help further.\\n\\nAlso mention practical tips: 西湖 (West Lake), plum blossom festival in March, etc.\\n\\nLet me write a concise, well-organized response.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExNJWUXPFM5SydQlqUtJVbmO258Dkk7ATLcRS_cGazCtSe8LujKy6bY2wQbawRXQKpg33YH1xWFr2fLQrn-Quxn213iluEKbAI2jaowxBP-oPkBh48XXBqHLJDDlqtmP6MvtrrXkPDejhmUE7QGABChY-IME3FSM2LpdMw_kvSWZoMnricSVahL3KuNXnSol10-PxXD_s6XMYG5te3PXOcDagt-p-3WLYS1HlUtn_7BHv9hkcPft2fhHfoI0A_0hD8Uex9CjMlP1PBddHIC5JbTOer2oXteySJvdNhQF-gbteqwLI5nqGPrxRTAbQSrUchMQwhuH8sZfphq2Dna7Cotzx4dAFbHycwxjoiJ15yZ9gPG9cNM9UBF52U09kTiDpkYh8LCrXNpIzV4sDOSShi2Z9Li9uQT4vX_OxtmRI0dHZ3wdO94gknXKxB1T5o1ROiHfhHAyjrSjJWHqcMvhtSdn6WCLGnssYC5V6cRHRulkNkTwdnpzuNvWkVOuD3VHq6jBpMSGznaTc_XC3RdlPat6QcUJYVeevIEnsOopIEEFv_9GeLNIaEhb2lggJoWwYlERwkYa_78legE9q8fKp4yUucXHsD29nWX0gGfC7IhD4OVtc2Sabs9d7_uRcp_kdPXB7BaDSIqREw24-sheztHU7jpVJs5kfIKnjJFWinyRMryby5zgyHUd2YWGEdbhbGt5CY4LYtEt3f4DmyHuQU950FcQXTz5cmQ_ZYdLALsveYlyV5ATd9DTW2R7he4So1BwRk-xXyQ_hnzjuju_yEjklSfE9hxGiXsWCh9MzxFHlKxi3eLXgS87sUPs7NPCj2AX2nKO8TefO_NASqqcQZ3BA3VFdr-ozyLLrrd0RJqqoNnT0917caY72DwWN7jPn6KRiy0WBQyRg0u14pOHuRm81T_BPxKysbhXMzYOw7GWajLSHO6WAn11nHcjvcNAzTnjciI9uAJ9WpEI_QdxzOJUYQJyLuRVg4YXIv-QgA3by_vTPOR-CrLY-clpXh2cRdPNaAodUXuOpX-vFZbYz5uzIxFEC9YrlZlNFnaoJS0yk2A5aBF6HJEnFtIdQkrRfwNPhws3UeaoisVGmPalfhczJ3Afm5tilpjSyHEcwmx8dgQfObP5g0nwQ20JdmNyOOK2ReD3PgWkPtvp4QkSe8BrsSQVun35PVDHCk1mdEATKiTCHxC3psbS5l9ToaQWNdUwpYuIkDxmJ4y2OYAXsKtu_ynOHdhX_payo24CkU4kYxX4GsDC7TjBRAAEcihWTvAEXJNBPNcZLoZMQ4D6beTEKuIPJ5AR3VktlyxJqDQkaFK_wN7Gh5iKtAGQs76nh7ZPCowA2bvbmGSVIj_WZkr_pEpfHEjQ8WRuU3n2bpo_D2qtz_6TKBrZ-8qgCcAXkD7QG3wIJ_WbXvzskWpFkOA3afTDGzvvoQ_jGFjfr0gKxPqBzmCDr_pW29CqejaYCFFLqS1p0h6OFcc2ylycbkHvPuCWN-vHoYMzw62Ik7kyA-5LXD8UPRmKcEijED8C0mr5cxceB4YolpRBTtKONevvMB8qf8gLqaT0UiO3C7ReIst_Tyc1LR5tI3u5T9ONCFEgbgxuLkPqVBs_3gQeIBbSpyulOJ_bP3KAUrwkbZeDU1zxuIVMBAbSm9JToGkbp3idm9JCfY9oqeTZt7dZHDABdabM_CIrcflHDnUJZ9NPsBxxgsolRQTGAp14eRc7G20V7sKFxTbQmaHQdO35vNz172zc0GmnEZFX7c_dbIaxNPH-MHOFsujpC1NvNmkWd7cijtQPzLiCmc6I0_BedNQURAskntPZH67o8sFw\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":21,\"item\":{\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[],\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":22,\"part\":{\"annotations\":[],\"type\":\"output_text\",\"text\":\"\"},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":23,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\"I don't have access to live weather data or the internet in this conversation, so I can't give\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":24,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":25,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":26,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **W\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":27,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\"indy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (hum\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":28,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\"id subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":29,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\", damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":30,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\") | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":31,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" (Sep–Nov) | Generally the best time\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":32,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":33,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":34,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":35,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous os\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":36,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\"manthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":37,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"delta\":\" itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":38,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"text\":\"I don't have access to live weather data or the internet in this conversation, so I can't give you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **Windy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (humid subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild, damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug) | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn (Sep–Nov) | Generally the best time to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous osmanthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":39,\"part\":{\"type\":\"output_text\",\"text\":\"I don't have access to live weather data or the internet in this conversation, so I can't give you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **Windy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (humid subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild, damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug) | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn (Sep–Nov) | Generally the best time to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous osmanthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\",\"annotations\":[]},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":40,\"item\":{\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I don't have access to live weather data or the internet in this conversation, so I can't give you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **Windy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (humid subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild, damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug) | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn (Sep–Nov) | Generally the best time to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous osmanthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\",\"annotations\":[]}],\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"type\":\"message\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":41,\"response\":{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d\",\"object\":\"response\",\"created_at\":1798006737,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"The user is asking about the weather in Hangzhou. I don't have access to real-time weather data or any tools in this conversation. I should be honest about that and offer what general climate information I can share, while being clear that I can't provide current conditions.\\n\\nLet me give a helpful response: explain I can't fetch live weather, offer general seasonal climate info for Hangzhou, and suggest where to check current weather.\\n\\nHangzhou (杭州), capital of Zhejiang province in eastern China. Climate: subtropical monsoon (humid subtropical, Cfa). Summers hot and humid, avg July temps around 28-29°C, high humidity. Winters mild and damp, January averages around 4-8°C, occasional snow. Spring: April-May, plum blossoms, variable, frequent rain (plum rain season 梅雨 in June). Autumn: Sept-Oct, pleasant, \\\"autumn in Hangzhou is best\\\" - 秋老虎 early Sept then beautiful late Oct/Nov. Rainy season June-July (plum rain/长夏). Typhoons can hit in Aug-Sept. Annual rainfall ~1400-1700mm.\\n\\nAlso mention the current date isn't known to me precisely — I should avoid asserting a specific date. Actually I don't know today's date. Let me not claim.\\n\\nI'll offer to help further.\\n\\nAlso mention practical tips: 西湖 (West Lake), plum blossom festival in March, etc.\\n\\nLet me write a concise, well-organized response.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExNJWUXPFM5SydQlqUtJVbmO258Dkk7ATLcRS_cGazCtSe8LujKy6bY2wQbawRXQKpg33YH1xWFr2fLQrn-Quxn213iluEKbAI2jaowxBP-oPkBh48XXBqHLJDDlqtmP6MvtrrXkPDejhmUE7QGABChY-IME3FSM2LpdMw_kvSWZoMnricSVahL3KuNXnSol10-PxXD_s6XMYG5te3PXOcDagt-p-3WLYS1HlUtn_7BHv9hkcPft2fhHfoI0A_0hD8Uex9CjMlP1PBddHIC5JbTOer2oXteySJvdNhQF-gbteqwLI5nqGPrxRTAbQSrUchMQwhuH8sZfphq2Dna7Cotzx4dAFbHycwxjoiJ15yZ9gPG9cNM9UBF52U09kTiDpkYh8LCrXNpIzV4sDOSShi2Z9Li9uQT4vX_OxtmRI0dHZ3wdO94gknXKxB1T5o1ROiHfhHAyjrSjJWHqcMvhtSdn6WCLGnssYC5V6cRHRulkNkTwdnpzuNvWkVOuD3VHq6jBpMSGznaTc_XC3RdlPat6QcUJYVeevIEnsOopIEEFv_9GeLNIaEhb2lggJoWwYlERwkYa_78legE9q8fKp4yUucXHsD29nWX0gGfC7IhD4OVtc2Sabs9d7_uRcp_kdPXB7BaDSIqREw24-sheztHU7jpVJs5kfIKnjJFWinyRMryby5zgyHUd2YWGEdbhbGt5CY4LYtEt3f4DmyHuQU950FcQXTz5cmQ_ZYdLALsveYlyV5ATd9DTW2R7he4So1BwRk-xXyQ_hnzjuju_yEjklSfE9hxGiXsWCh9MzxFHlKxi3eLXgS87sUPs7NPCj2AX2nKO8TefO_NASqqcQZ3BA3VFdr-ozyLLrrd0RJqqoNnT0917caY72DwWN7jPn6KRiy0WBQyRg0u14pOHuRm81T_BPxKysbhXMzYOw7GWajLSHO6WAn11nHcjvcNAzTnjciI9uAJ9WpEI_QdxzOJUYQJyLuRVg4YXIv-QgA3by_vTPOR-CrLY-clpXh2cRdPNaAodUXuOpX-vFZbYz5uzIxFEC9YrlZlNFnaoJS0yk2A5aBF6HJEnFtIdQkrRfwNPhws3UeaoisVGmPalfhczJ3Afm5tilpjSyHEcwmx8dgQfObP5g0nwQ20JdmNyOOK2ReD3PgWkPtvp4QkSe8BrsSQVun35PVDHCk1mdEATKiTCHxC3psbS5l9ToaQWNdUwpYuIkDxmJ4y2OYAXsKtu_ynOHdhX_payo24CkU4kYxX4GsDC7TjBRAAEcihWTvAEXJNBPNcZLoZMQ4D6beTEKuIPJ5AR3VktlyxJqDQkaFK_wN7Gh5iKtAGQs76nh7ZPCowA2bvbmGSVIj_WZkr_pEpfHEjQ8WRuU3n2bpo_D2qtz_6TKBrZ-8qgCcAXkD7QG3wIJ_WbXvzskWpFkOA3afTDGzvvoQ_jGFjfr0gKxPqBzmCDr_pW29CqejaYCFFLqS1p0h6OFcc2ylycbkHvPuCWN-vHoYMzw62Ik7kyA-5LXD8UPRmKcEijED8C0mr5cxceB4YolpRBTtKONevvMB8qf8gLqaT0UiO3C7ReIst_Tyc1LR5tI3u5T9ONCFEgbgxuLkPqVBs_3gQeIBbSpyulOJ_bP3KAUrwkbZeDU1zxuIVMBAbSm9JToGkbp3idm9JCfY9oqeTZt7dZHDABdabM_CIrcflHDnUJZ9NPsBxxgsolRQTGAp14eRc7G20V7sKFxTbQmaHQdO35vNz172zc0GmnEZFX7c_dbIaxNPH-MHOFsujpC1NvNmkWd7cijtQPzLiCmc6I0_BedNQURAskntPZH67o8sFw\"},{\"id\":\"077a9ad1b2a7b58219d958eb0be1af2d_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I don't have access to live weather data or the internet in this conversation, so I can't give you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **Windy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (humid subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild, damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug) | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn (Sep–Nov) | Generally the best time to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous osmanthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\",\"annotations\":[]}]}],\"output_text\":\"I don't have access to live weather data or the internet in this conversation, so I can't give you Hangzhou's current conditions. Here's what I can offer:\\n\\n**Where to check right now**\\n- **China Weather Network** (weather.com.cn) — most reliable for Chinese cities, searchable in Chinese as \\\"杭州天气\\\"\\n- **Apple Weather / Google Search** — quick and includes hourly forecasts\\n- **Windy.com** — good for seeing rain and wind animated\\n\\n**Hangzhou's general climate** (humid subtropical / monsoon)\\n| Season | Typical conditions |\\n|---|---|\\n| Spring (Mar–May) | Mild, damp, frequent rain in April–May; plum blossom season in March |\\n| Summer (Jun–Aug) | Hot and very humid, ~28–35°C; the plum-rain season (梅雨) in June–July brings weeks of steady drizzle |\\n| Autumn (Sep–Nov) | Generally the best time to visit — dry, sunny, comfortable (~15–25°C); occasional typhoons in Aug–Sept |\\n| Winter (Dec–Feb) | Cold and damp, ~3–8°C, occasional snow and freezing rain |\\n\\nAnnual rainfall is around 1,400–1,700 mm, mostly concentrated in spring and early summer.\\n\\n**Seasonal travel tip:** If you can pick your dates, late October through November is usually ideal — comfortable temperatures, clear skies over West Lake (西湖), and the famous osmanthus blossom season.\\n\\nIf you'd like, tell me when you're traveling and I can help you plan clothing, an itinerary around West Lake and the tea plantations at Longjing (龙井), or what to pack.\",\"usage\":{\"input_tokens\":210,\"output_tokens\":635,\"total_tokens\":845,\"input_tokens_details\":{\"cached_tokens\":128},\"output_tokens_details\":{\"reasoning_tokens\":294}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"none\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 9798.951,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-06a_tool_choice_none",
+        "seq_no": 1825,
+        "group_key": "s3_tools--工具选择策略：禁止调用（none）",
+        "group_title": "工具选择策略：禁止调用（none）",
+        "name": "工具选择策略：禁止调用（none）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:06Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S3-06b_tool_choice_auto",
+      "description": "Responses tool_choice=auto",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "body_json": {
+          "input": "Say hello briefly without checking weather.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9adbb9065b22688f64a738048a74\",\"object\":\"response\",\"created_at\":1798006747,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9adbb9065b22688f64a738048a74\",\"object\":\"response\",\"created_at\":1798006747,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"role\":\"assistant\",\"content\":[],\"id\":\"077a9adbb9065b22688f64a738048a74_msg\",\"type\":\"message\",\"status\":\"in_progress\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adbb9065b22688f64a738048a74_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adbb9065b22688f64a738048a74_msg\",\"delta\":\"Hi there! 👋 How's it going?\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adbb9065b22688f64a738048a74_msg\",\"text\":\"Hi there! 👋 How's it going?\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":6,\"part\":{\"text\":\"Hi there! 👋 How's it going?\",\"annotations\":[],\"type\":\"output_text\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adbb9065b22688f64a738048a74_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":7,\"item\":{\"content\":[{\"text\":\"Hi there! 👋 How's it going?\",\"annotations\":[],\"type\":\"output_text\"}],\"id\":\"077a9adbb9065b22688f64a738048a74_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":8,\"response\":{\"id\":\"077a9adbb9065b22688f64a738048a74\",\"object\":\"response\",\"created_at\":1798006747,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9adbb9065b22688f64a738048a74_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"Hi there! 👋 How's it going?\",\"annotations\":[]}]}],\"output_text\":\"Hi there! 👋 How's it going?\",\"usage\":{\"input_tokens\":443,\"output_tokens\":12,\"total_tokens\":455,\"input_tokens_details\":{\"cached_tokens\":384}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"auto\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1593.374,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-06b_tool_choice_auto",
+        "seq_no": 1827,
+        "group_key": "s3_tools--工具选择策略：自动决策（auto）",
+        "group_title": "工具选择策略：自动决策（auto）",
+        "name": "工具选择策略：自动决策（auto）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:08Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S3-06c_tool_choice_required",
+      "description": "Responses tool_choice=required",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Hello! Tell me about Hangzhou.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a\",\"object\":\"response\",\"created_at\":1798006749,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a\",\"object\":\"response\",\"created_at\":1798006749,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\",\"type\":\"reasoning\",\"status\":\"in_progress\",\"summary\":[],\"content\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"text\":\"\",\"type\":\"reasoning_text\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\",\"delta\":\"The user asks about Hangzhou. I have a weather tool available. It would be natural to get the weather for Hangzhou to\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\",\"delta\":\" give current info. Let me call it.\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\",\"text\":\"The user asks about Hangzhou. I have a weather tool available. It would be natural to get the weather for Hangzhou to give current info. Let me call it.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":7,\"part\":{\"type\":\"reasoning_text\",\"text\":\"The user asks about Hangzhou. I have a weather tool available. It would be natural to get the weather for Hangzhou to give current info. Let me call it.\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":8,\"item\":{\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"The user asks about Hangzhou. I have a weather tool available. It would be natural to get the weather for Hangzhou to give current info. Let me call it.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExey8OxTazhbHtYz1vrJZhSrLTf-AAyFA34vxNeziPIvM1kAIG8uCvHkAhdFmwkamY9PLkyAIFS-7Zdu-oOR1pmSl-6gQ4I1vq5mkligayIoFd6pNsVk3vDsb_Br_cfD9B1Bs97ZRqE42heeeBmeiBKQwXlhFMkJfOf6Wgt2jCu8iIemX2T8o5BQixz7aj6DmBjsLNbcyMRjKGJmN6fwvzrP-XaVF5QLs7tXi_OJc6liI7Ga2b5Gg2EQVBl1dGGdCE\",\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":9,\"item\":{\"role\":\"assistant\",\"content\":[],\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"type\":\"message\",\"status\":\"in_progress\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":10,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":11,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"delta\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":12,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"delta\":\" travel planning.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":13,\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"text\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for travel planning.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":14,\"part\":{\"type\":\"output_text\",\"text\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for travel planning.\",\"annotations\":[]},\"output_index\":1,\"content_index\":0,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":15,\"item\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for travel planning.\",\"annotations\":[]}]},\"output_index\":1}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":16,\"item\":{\"call_id\":\"call_01a2a18dbc4a77d2a7fe5147\",\"name\":\"get_weather\",\"arguments\":\"\",\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_fc_0\",\"type\":\"function_call\",\"status\":\"in_progress\"},\"output_index\":2}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":17,\"output_index\":2,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_fc_0\",\"delta\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":18,\"output_index\":2,\"item_id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":19,\"item\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18dbc4a77d2a7fe5147\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"},\"output_index\":2}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":20,\"response\":{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a\",\"object\":\"response\",\"created_at\":1798006749,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"The user asks about Hangzhou. I have a weather tool available. It would be natural to get the weather for Hangzhou to give current info. Let me call it.\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExey8OxTazhbHtYz1vrJZhSrLTf-AAyFA34vxNeziPIvM1kAIG8uCvHkAhdFmwkamY9PLkyAIFS-7Zdu-oOR1pmSl-6gQ4I1vq5mkligayIoFd6pNsVk3vDsb_Br_cfD9B1Bs97ZRqE42heeeBmeiBKQwXlhFMkJfOf6Wgt2jCu8iIemX2T8o5BQixz7aj6DmBjsLNbcyMRjKGJmN6fwvzrP-XaVF5QLs7tXi_OJc6liI7Ga2b5Gg2EQVBl1dGGdCE\"},{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_msg_1\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for travel planning.\",\"annotations\":[]}]},{\"id\":\"077a9adca0cbacd0ed2c4523dbf5a90a_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_01a2a18dbc4a77d2a7fe5147\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\":\\\"Hangzhou\\\"}\"}],\"output_text\":\"I'd be happy to tell you about Hangzhou! Let me grab the current weather there first, since it's relevant for travel planning.\",\"usage\":{\"input_tokens\":444,\"output_tokens\":92,\"total_tokens\":536,\"input_tokens_details\":{\"cached_tokens\":384},\"output_tokens_details\":{\"reasoning_tokens\":35}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1701.624,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-06c_tool_choice_required",
+        "seq_no": 1830,
+        "group_key": "s3_tools--s3_06c_tool_choice_required",
+        "group_title": "工具选择策略：必调工具（required / any）",
+        "name": "工具选择策略：必调工具（required）",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:10Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S3-06d_tool_choice_named",
+      "description": "Responses tool_choice named function",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 2,
+        "tool_names": [
+          "get_weather",
+          "get_stock_price"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "input": "Mention Chengdu.",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "stream": true,
+          "tool_choice": {
+            "name": "get_weather",
+            "type": "function"
+          },
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            },
+            {
+              "description": "Get latest stock price for a ticker symbol",
+              "name": "get_stock_price",
+              "parameters": {
+                "properties": {
+                  "symbol": {
+                    "description": "Ticker symbol",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9adefaf89d5d5905d28d2679addf\",\"object\":\"response\",\"created_at\":1798006751,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":{\"name\":\"get_weather\",\"type\":\"function\"},\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9adefaf89d5d5905d28d2679addf\",\"object\":\"response\",\"created_at\":1798006751,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":{\"name\":\"get_weather\",\"type\":\"function\"},\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"type\":\"reasoning\",\"status\":\"in_progress\",\"summary\":[],\"content\":[]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"reasoning_text\",\"text\":\"\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\"The user says \\\"Mention Chengdu\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\".\\\" This is ambiguous. Chengdu\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" is a city in\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":7,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" China. I have a weather tool\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":8,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":9,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" Probably\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":10,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" the\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":11,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" intent is to\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":12,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" get\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":13,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" weather for\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":14,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" Chengdu. Let me check\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":15,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" the weather for\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":16,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" Chengdu and mention\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":17,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" it.\\n\\nLet me call get\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":18,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\"_weather with\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":19,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\" \\\"\"}"
+          },
+          {
+            "Event": "response.reasoning_text.delta",
+            "Data": "{\"type\":\"response.reasoning_text.delta\",\"sequence_number\":20,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"delta\":\"Chengdu\\\".\"}"
+          },
+          {
+            "Event": "response.reasoning_text.done",
+            "Data": "{\"type\":\"response.reasoning_text.done\",\"sequence_number\":21,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"text\":\"The user says \\\"Mention Chengdu.\\\" This is ambiguous. Chengdu is a city in China. I have a weather tool. Probably the intent is to get weather for Chengdu. Let me check the weather for Chengdu and mention it.\\n\\nLet me call get_weather with \\\"Chengdu\\\".\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":22,\"part\":{\"type\":\"reasoning_text\",\"text\":\"The user says \\\"Mention Chengdu.\\\" This is ambiguous. Chengdu is a city in China. I have a weather tool. Probably the intent is to get weather for Chengdu. Let me check the weather for Chengdu and mention it.\\n\\nLet me call get_weather with \\\"Chengdu\\\".\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_rs\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":23,\"item\":{\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExDw-VMVVxcciC5w3naYotzGDDsFMTJmn0h2b1M8bApfDK2bfa0v6ILAfhsOh9LeNcxxt9vLDMKvTZRt8tPtYhy7uZKYPsu1KqGP-etHMzc6EyOOEH_WTOSXve7lytuf4xhvxlU1iFuKY5zUmNYEZEAnG34gufAwtq6GIFE3y19OzdzEmr_t6dO_A2AQbYSkZO2ZQq_-6rlx7a0C4-MrFksv9cwzaFULkFpr6TDqk15G50xPUUwZdisZs7yStKEOLoeBM46f_KRyZVq3ANc_sar7GDDnSKlZSU6GlywMMIgBFViCWlf0GReqVuYkdv4smDQJ7QG6e7VMWV0ZC2nyJiNdOh713QzM6FZPM7JfCinqKM0aQZz2P_DFydSxO8FVs\",\"id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"text\":\"The user says \\\"Mention Chengdu.\\\" This is ambiguous. Chengdu is a city in China. I have a weather tool. Probably the intent is to get weather for Chengdu. Let me check the weather for Chengdu and mention it.\\n\\nLet me call get_weather with \\\"Chengdu\\\".\",\"type\":\"reasoning_text\"}]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":24,\"item\":{\"name\":\"get_weather\",\"arguments\":\"\",\"id\":\"077a9adefaf89d5d5905d28d2679addf_fc_0\",\"type\":\"function_call\",\"status\":\"in_progress\",\"call_id\":\"call_47a59f9235ca0b6f8812d2f5\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":25,\"output_index\":1,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_fc_0\",\"delta\":\"{\\\"city\\\": \\\"Chengdu\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":26,\"output_index\":1,\"item_id\":\"077a9adefaf89d5d5905d28d2679addf_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Chengdu\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":27,\"item\":{\"id\":\"077a9adefaf89d5d5905d28d2679addf_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_47a59f9235ca0b6f8812d2f5\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Chengdu\\\"}\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":28,\"response\":{\"id\":\"077a9adefaf89d5d5905d28d2679addf\",\"object\":\"response\",\"created_at\":1798006751,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9adefaf89d5d5905d28d2679addf_rs\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"content\":[{\"type\":\"reasoning_text\",\"text\":\"The user says \\\"Mention Chengdu.\\\" This is ambiguous. Chengdu is a city in China. I have a weather tool. Probably the intent is to get weather for Chengdu. Let me check the weather for Chengdu and mention it.\\n\\nLet me call get_weather with \\\"Chengdu\\\".\"}],\"encrypted_content\":\"Ahlub3JtYWwtcmVhc29uaW5nLTIwMjYxMDExDw-VMVVxcciC5w3naYotzGDDsFMTJmn0h2b1M8bApfDK2bfa0v6ILAfhsOh9LeNcxxt9vLDMKvTZRt8tPtYhy7uZKYPsu1KqGP-etHMzc6EyOOEH_WTOSXve7lytuf4xhvxlU1iFuKY5zUmNYEZEAnG34gufAwtq6GIFE3y19OzdzEmr_t6dO_A2AQbYSkZO2ZQq_-6rlx7a0C4-MrFksv9cwzaFULkFpr6TDqk15G50xPUUwZdisZs7yStKEOLoeBM46f_KRyZVq3ANc_sar7GDDnSKlZSU6GlywMMIgBFViCWlf0GReqVuYkdv4smDQJ7QG6e7VMWV0ZC2nyJiNdOh713QzM6FZPM7JfCinqKM0aQZz2P_DFydSxO8FVs\"},{\"id\":\"077a9adefaf89d5d5905d28d2679addf_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_47a59f9235ca0b6f8812d2f5\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Chengdu\\\"}\"}],\"output_text\":null,\"usage\":{\"input_tokens\":515,\"output_tokens\":89,\"total_tokens\":604,\"input_tokens_details\":{\"cached_tokens\":128},\"output_tokens_details\":{\"reasoning_tokens\":59}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}},{\"type\":\"function\",\"name\":\"get_stock_price\",\"description\":\"Get latest stock price for a ticker symbol\",\"parameters\":{\"properties\":{\"symbol\":{\"description\":\"Ticker symbol\",\"type\":\"string\"}},\"required\":[\"symbol\"],\"type\":\"object\"}}],\"tool_choice\":{\"name\":\"get_weather\",\"type\":\"function\"},\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":null,\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2825.428,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-06d_tool_choice_named",
+        "seq_no": 1834,
+        "group_key": "s3_tools--工具选择策略：强制指定函数名",
+        "group_title": "工具选择策略：强制指定函数名",
+        "name": "工具选择策略：强制指定函数名",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:13Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S3-08a_thinking_disabled_tool_required_sync",
+      "description": "Responses reasoning.effort=none + tool_choice=required (sync)",
+      "note": "MiniMax 官方 (MiniMax-M3.1-Flash) responses 真实上游返回 HTTP 400（JSON，code=invalid_prompt，invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) ）",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning",
+        "body_json": {
+          "input": "What is the weather in Hangzhou right now?",
+          "max_output_tokens": 256,
+          "model": "MiniMax-M3.1-Flash",
+          "reasoning": {
+            "effort": "none"
+          },
+          "stream": false,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "error": {
+            "message": "invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)",
+            "code": "invalid_prompt"
+          }
+        }
+      },
+      "recorded_duration_ms": 131.518,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-08a_thinking_disabled_tool_required_sync",
+        "seq_no": 1835,
+        "group_key": "s3_tools--工具调用同步对话",
+        "group_title": "工具调用同步对话",
+        "name": "工具调用同步对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "invalid_prompt",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:19:13Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S3-08b_thinking_enabled_tool_required_stream",
+      "description": "Responses reasoning.effort=high + tool_choice=required (stream)",
+      "track": "main_turn",
+      "protocol": "P2_OPENAI_RESPONSES",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "MiniMax-M3.1-Flash",
+        "stream": true,
+        "tools_count": 1,
+        "tool_names": [
+          "get_weather"
+        ],
+        "has_json_schema": false,
+        "thinking_type": "reasoning:high",
+        "body_json": {
+          "input": "What is the weather in Hangzhou right now?",
+          "max_output_tokens": 1024,
+          "model": "MiniMax-M3.1-Flash",
+          "reasoning": {
+            "effort": "high"
+          },
+          "stream": true,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "description": "Get current weather for a city",
+              "name": "get_weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "description": "City name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "type": "function"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "sse_frames": [
+          {
+            "Event": "response.created",
+            "Data": "{\"type\":\"response.created\",\"sequence_number\":0,\"response\":{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5\",\"object\":\"response\",\"created_at\":1798006755,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":\"high\",\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.in_progress",
+            "Data": "{\"type\":\"response.in_progress\",\"sequence_number\":1,\"response\":{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5\",\"object\":\"response\",\"created_at\":1798006755,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"in_progress\",\"output\":[],\"output_text\":null,\"usage\":null,\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":\"high\",\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":2,\"item\":{\"role\":\"assistant\",\"content\":[],\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"type\":\"message\",\"status\":\"in_progress\"},\"output_index\":0}"
+          },
+          {
+            "Event": "response.content_part.added",
+            "Data": "{\"type\":\"response.content_part.added\",\"sequence_number\":3,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[]},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":4,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"delta\":\"I'll\"}"
+          },
+          {
+            "Event": "response.output_text.delta",
+            "Data": "{\"type\":\"response.output_text.delta\",\"sequence_number\":5,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"delta\":\" check that for you.\"}"
+          },
+          {
+            "Event": "response.output_text.done",
+            "Data": "{\"type\":\"response.output_text.done\",\"sequence_number\":6,\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"text\":\"I'll check that for you.\"}"
+          },
+          {
+            "Event": "response.content_part.done",
+            "Data": "{\"type\":\"response.content_part.done\",\"sequence_number\":7,\"part\":{\"annotations\":[],\"type\":\"output_text\",\"text\":\"I'll check that for you.\"},\"output_index\":0,\"content_index\":0,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":8,\"item\":{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check that for you.\",\"annotations\":[]}]},\"output_index\":0}"
+          },
+          {
+            "Event": "response.output_item.added",
+            "Data": "{\"type\":\"response.output_item.added\",\"sequence_number\":9,\"item\":{\"status\":\"in_progress\",\"call_id\":\"call_NI5kW5pOqQoThQHsiseCnCzg\",\"name\":\"get_weather\",\"arguments\":\"\",\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_fc_0\",\"type\":\"function_call\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.function_call_arguments.delta",
+            "Data": "{\"type\":\"response.function_call_arguments.delta\",\"sequence_number\":10,\"output_index\":1,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_fc_0\",\"delta\":\"{\\\"city\\\": \\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.function_call_arguments.done",
+            "Data": "{\"type\":\"response.function_call_arguments.done\",\"sequence_number\":11,\"output_index\":1,\"item_id\":\"077a9ae2468a388eb1f505e4e09f31e5_fc_0\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Hangzhou\\\"}\"}"
+          },
+          {
+            "Event": "response.output_item.done",
+            "Data": "{\"type\":\"response.output_item.done\",\"sequence_number\":12,\"item\":{\"arguments\":\"{\\\"city\\\": \\\"Hangzhou\\\"}\",\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_NI5kW5pOqQoThQHsiseCnCzg\",\"name\":\"get_weather\"},\"output_index\":1}"
+          },
+          {
+            "Event": "response.completed",
+            "Data": "{\"type\":\"response.completed\",\"sequence_number\":13,\"response\":{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5\",\"object\":\"response\",\"created_at\":1798006755,\"model\":\"MiniMax-M3.1-Flash\",\"status\":\"completed\",\"output\":[{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_msg\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"I'll check that for you.\",\"annotations\":[]}]},{\"id\":\"077a9ae2468a388eb1f505e4e09f31e5_fc_0\",\"type\":\"function_call\",\"status\":\"completed\",\"call_id\":\"call_NI5kW5pOqQoThQHsiseCnCzg\",\"name\":\"get_weather\",\"arguments\":\"{\\\"city\\\": \\\"Hangzhou\\\"}\"}],\"output_text\":\"I'll check that for you.\",\"usage\":{\"input_tokens\":513,\"output_tokens\":36,\"total_tokens\":549,\"input_tokens_details\":{\"cached_tokens\":188}},\"error\":null,\"incomplete_details\":null,\"instructions\":null,\"metadata\":{},\"tools\":[{\"type\":\"function\",\"name\":\"get_weather\",\"description\":\"Get current weather for a city\",\"parameters\":{\"properties\":{\"city\":{\"description\":\"City name\",\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}}],\"tool_choice\":\"required\",\"temperature\":1,\"top_p\":0.95,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":\"high\",\"summary\":null},\"max_output_tokens\":1024,\"max_tool_calls\":null,\"parallel_tool_calls\":true,\"previous_response_id\":null,\"conversation\":null,\"store\":false,\"service_tier\":null,\"safety_identifier\":null,\"truncation\":\"disabled\"}}",
+            "IsDone": true,
+            "IsUsage": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1312.97,
+      "studio": {
+        "id": "minimax-official--responses--s3_tools--S3-08b_thinking_enabled_tool_required_stream",
+        "seq_no": 1836,
+        "group_key": "s3_tools--工具调用流式对话",
+        "group_title": "工具调用流式对话",
+        "name": "工具调用流式对话",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "response.created",
+            "label": "包含 response.created 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_event_exists",
+            "target": "response.completed",
+            "label": "包含 response.completed 事件",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止事件",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_eq",
+            "target": "item.type",
+            "expected": "function_call",
+            "label": "包含 function_call 输出项",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s3_tools",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:19:15Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

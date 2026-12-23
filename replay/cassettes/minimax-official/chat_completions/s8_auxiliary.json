@@ -1,0 +1,229 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "minimax-official/chat_completions/s8_auxiliary",
+  "description": "minimax-official cassette",
+  "recorded_at": "2026-12-23T06:21:14Z",
+  "upstream_profile": "minimax",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S8-01a_list_models",
+      "description": "List available MiniMax models",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models",
+        "model": "",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "object": "list",
+          "data": [
+            {
+              "id": "DeepSeek-Flash",
+              "object": "model",
+              "created": 1796021995,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M4-Highspeed",
+              "object": "model",
+              "created": 1796784664,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M4",
+              "object": "model",
+              "created": 1796276720,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M3.1-Flash",
+              "object": "model",
+              "created": 1789556118,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M3",
+              "object": "model",
+              "created": 1780272000,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.7",
+              "object": "model",
+              "created": 1773799200,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.7-highspeed",
+              "object": "model",
+              "created": 1773799200,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.5",
+              "object": "model",
+              "created": 1770948000,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.5-highspeed",
+              "object": "model",
+              "created": 1770948000,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.1",
+              "object": "model",
+              "created": 1766455200,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2.1-highspeed",
+              "object": "model",
+              "created": 1766455200,
+              "owned_by": "minimax"
+            },
+            {
+              "id": "MiniMax-M2",
+              "object": "model",
+              "created": 1761530400,
+              "owned_by": "minimax"
+            }
+          ]
+        }
+      },
+      "recorded_duration_ms": 23.484,
+      "studio": {
+        "id": "minimax-official--chat_completions--s8_auxiliary--S8-01a_list_models",
+        "seq_no": 1951,
+        "group_key": "s8_auxiliary--查询可用模型列表",
+        "group_title": "查询可用模型列表",
+        "name": "查询可用模型列表",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "list",
+            "label": "对象类型为 list",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "data",
+            "label": "模型列表 data 非空",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:21:14Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S8-01b_get_model",
+      "description": "Retrieve single model metadata (GET /v1/models/{id})",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "GET",
+        "path": "/v1/models/MiniMax-M3.1-Flash",
+        "model": "MiniMax-M3.1-Flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "json_body": {
+          "id": "MiniMax-M3.1-Flash",
+          "object": "model",
+          "created": 1789556118,
+          "owned_by": "minimax"
+        }
+      },
+      "recorded_duration_ms": 56.585,
+      "studio": {
+        "id": "minimax-official--chat_completions--s8_auxiliary--S8-01b_get_model",
+        "seq_no": 1952,
+        "group_key": "s8_auxiliary--按模型 ID 查询单模型详情",
+        "group_title": "按模型 ID 查询单模型详情",
+        "name": "按模型 ID 查询单模型详情",
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_nonempty",
+            "target": "id",
+            "label": "模型 id 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "model",
+            "label": "对象类型为 model",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "minimax",
+        "category": "s8_auxiliary",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:21:14Z",
+        "updated_at": "2026-12-23T06:21:54Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3351 @@
+{
+  "schema_version": "mock-llm.cassette.v1",
+  "id": "zhipu-glm/chat_completions/s2_thinking",
+  "description": "zhipu-glm cassette",
+  "recorded_at": "2026-12-23T06:04:34Z",
+  "upstream_profile": "zhipu-glm",
+  "repeat_track_tail": true,
+  "interactions": [
+    {
+      "seq": 1,
+      "case_id": "S2-01a_default_thinking_sync",
+      "description": "Default thinking behavior (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "**17 × 23 = 391**\n\nYou can break it down as:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**",
+                "reasoning_content": "17 * 23 = ?\n\n17 * 20 = 340\n17 * 3 = 51\n340 + 51 = 391",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798005874,
+          "id": "2026122314043223068dd947544d74",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "2026122314043223068dd947544d74",
+          "usage": {
+            "completion_tokens": 80,
+            "completion_tokens_details": {
+              "reasoning_tokens": 31
+            },
+            "prompt_tokens": 23,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 103
+          }
+        }
+      },
+      "recorded_duration_ms": 1643.957,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-01a_default_thinking_sync",
+        "seq_no": 1278,
+        "group_key": "s2_thinking--s2_01a_default_sync",
+        "group_title": "默认思考状态（同步）",
+        "name": "默认思考状态同步对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:34Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 2,
+      "case_id": "S2-01b_default_thinking_stream",
+      "description": "Default thinking behavior (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "response_reasoning",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Compute 19 * 29 and give the result.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" *\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"29\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" *\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"29\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Let\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" me\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" compute\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" *\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"29\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" *\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"30\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" -\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"5\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"70\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" -\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"55\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ×\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"29\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"55\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"A\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" quick\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" way\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" to\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" see\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" this\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ×\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"29\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ×\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"30\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" −\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"5\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"70\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" −\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"19\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" 551.\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140434514a434784004097\",\"created\":1798005874,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":23,\"completion_tokens\":86,\"total_tokens\":109,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":42}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2054.048,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-01b_default_thinking_stream",
+        "seq_no": 1282,
+        "group_key": "s2_thinking--s2_01b_default_stream",
+        "group_title": "默认思考状态（流式）",
+        "name": "默认思考状态流式对话",
+        "thinking_spec": {
+          "intent": "default",
+          "mechanism": "none",
+          "level": "default",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:36Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 3,
+      "case_id": "S2-02a_effort_none_sync",
+      "description": "Disable thinking via reasoning_effort=none (sync)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is 7 * 8? Reply with number only.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "none",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 89.232,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02a_effort_none_sync",
+        "seq_no": 1284,
+        "group_key": "s2_thinking--s2_02a_disable_effort_none_sync",
+        "group_title": "关闭思考（effort=none，同步）",
+        "name": "关闭推理强度（none）同步输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:36Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 4,
+      "case_id": "S2-02_effort_none_stream",
+      "description": "Disable thinking via reasoning_effort=none (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is 7 * 8? Reply with number only.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "none",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 80.249,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_none_stream",
+        "seq_no": 1285,
+        "group_key": "s2_thinking--s2_02b_disable_effort_none_stream",
+        "group_title": "关闭思考（effort=none，流式）",
+        "name": "关闭推理强度（none）流式输出",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "effort_param",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:37Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 5,
+      "case_id": "S2-02a_thinking_disabled_sync",
+      "description": "Disable thinking via thinking.type=disabled on Chat (sync)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is 7 * 8? Reply with number only.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false,
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 84.405,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02a_thinking_disabled_sync",
+        "seq_no": 1286,
+        "group_key": "s2_thinking--s2_02f_disable_thinking_doubao_sync",
+        "group_title": "关闭思考（豆包扩展，同步）",
+        "name": "显式禁用思考同步对话",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "thinking_obj",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:37Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 6,
+      "case_id": "S2-02b_thinking_disabled_stream",
+      "description": "Disable thinking via thinking.type=disabled on Chat (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "body_json": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "content": "What is 7 * 8? Reply with number only.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 99.967,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02b_thinking_disabled_stream",
+        "seq_no": 1287,
+        "group_key": "s2_thinking--s2_02g_disable_thinking_doubao_stream",
+        "group_title": "关闭思考（豆包扩展，流式）",
+        "name": "显式禁用思考流式对话",
+        "thinking_spec": {
+          "intent": "disable",
+          "mechanism": "thinking_obj",
+          "level": "off",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:37Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 7,
+      "case_id": "S2-02c_thinking_enabled_stream",
+      "description": "Explicit thinking.type=enabled on Chat (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "enabled",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Classic\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" cognitive\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" reflection\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" test\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" intuitive\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" wrong\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" answer\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" but\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" correct\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" answer\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Total\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Difference\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Correct\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"User\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" asked\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" for\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" concise\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" reply\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"If\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" were\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" would\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" be\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" totaling\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"20\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" Instead\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" which\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" totals\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" with\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" a\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" difference\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404381732cf8ad5584240\",\"created\":1798005878,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":49,\"completion_tokens\":127,\"total_tokens\":176,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":62}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 2671.893,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02c_thinking_enabled_stream",
+        "seq_no": 1300,
+        "group_key": "s2_thinking--s2_04a_enable_thinking_doubao",
+        "group_title": "显式开启思考（豆包扩展，流式）",
+        "name": "显式开启思考流式对话",
+        "thinking_spec": {
+          "intent": "enable",
+          "mechanism": "thinking_obj",
+          "level": "on",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:40Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 8,
+      "case_id": "S2-03a_clear_thinking_false_sync",
+      "description": "Zhipu preserved thinking via thinking.clear_thinking=false (sync)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "enabled",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "What is 7 * 8? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "stream": false,
+          "thinking": {
+            "clear_thinking": false,
+            "type": "enabled"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "56",
+                "reasoning_content": "The user is asking a simple math question: 7 * 8 = 56. They asked for a concise reply.",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798005882,
+          "id": "20261223140440d7b366bc8b9e4a22",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "20261223140440d7b366bc8b9e4a22",
+          "usage": {
+            "completion_tokens": 28,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            },
+            "prompt_tokens": 25,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 53
+          }
+        }
+      },
+      "recorded_duration_ms": 1391.326,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-03a_clear_thinking_false_sync",
+        "seq_no": 1305,
+        "group_key": "s2_thinking--深度思考同步对话",
+        "group_title": "深度思考同步对话",
+        "name": "深度思考同步对话",
+        "thinking_spec": {
+          "intent": "enable",
+          "mechanism": "thinking_obj",
+          "level": "on",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "vendor_only": "zhipu",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:42Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 9,
+      "case_id": "S2-03b_reasoning_effort_max_stream",
+      "description": "Zhipu native reasoning_effort=max tier (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:max",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "max",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" classic\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" problem\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" intuitive\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"wrong\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\")\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" answer\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" correct\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" answer\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Let\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" cost\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" +\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Total\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" +\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" +\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" so\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"2\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" x\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Check\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" -\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" ✓\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Reply\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" conc\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"ely\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"$\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"5\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"¢\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" making\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" exactly\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" more\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" expensive\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" totaling\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" tempting\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" answer\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" of\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" \"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"¢\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" fails\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" then\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" would\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" be\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" more\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".)\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140442143ccb0e8b4f40e4\",\"created\":1798005882,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":49,\"completion_tokens\":175,\"total_tokens\":224,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":115}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 4137.884,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-03b_reasoning_effort_max_stream",
+        "seq_no": 1320,
+        "group_key": "s2_thinking--深度思考流式对话",
+        "group_title": "深度思考流式对话",
+        "name": "深度思考流式对话",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "xhigh",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "vendor_only": "zhipu",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:46Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 10,
+      "case_id": "S2-02_effort_minimal_stream",
+      "description": "Chat reasoning_effort=minimal gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:minimal",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "minimal",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 73.11,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_minimal_stream",
+        "seq_no": 1321,
+        "group_key": "s2_thinking--s2_05a_effort_minimal",
+        "group_title": "推理强度梯度：极简（minimal）",
+        "name": "极简推理强度（minimal）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "minimal",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:46Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 11,
+      "case_id": "S2-02_effort_low_stream",
+      "description": "Chat reasoning_effort=low gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"The\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" **\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"$\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" (\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" since\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" it\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"'s\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" more\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\").\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"202612231404474197787f62f44cc0\",\"created\":1798005887,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":49,\"completion_tokens\":28,\"total_tokens\":77,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1587.337,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_low_stream",
+        "seq_no": 1326,
+        "group_key": "s2_thinking--s2_05b_effort_low",
+        "group_title": "推理强度梯度：低（low）",
+        "name": "低强度推理（low）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "low",
+          "effect": "suppressed"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:48Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 12,
+      "case_id": "S2-02_effort_medium_stream",
+      "description": "Chat reasoning_effort=medium gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:medium",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "medium",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 107.497,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_medium_stream",
+        "seq_no": 1329,
+        "group_key": "s2_thinking--s2_05c_effort_medium",
+        "group_title": "推理强度梯度：中（medium）",
+        "name": "中等强度推理（medium）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "medium",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:48Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 13,
+      "case_id": "S2-02_effort_high_stream",
+      "description": "Chat reasoning_effort=high gradient probe (stream)",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "SSE",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": true,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:high",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "high",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "text/event-stream;charset=UTF-8",
+        "sse_frames": [
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"Classic\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\":\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" =\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"$\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"**\\n\\n\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"If\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" ball\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"0\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" costs\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"05\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\",\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" totaling\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"10\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" —\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" and\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" bat\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" is\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" $\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\".\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"00\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" more\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" than\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" the ball.\"}}]}"
+          },
+          {
+            "Data": "{\"id\":\"20261223140449b33a901fdfe7451b\",\"created\":1798005889,\"object\":\"chat.completion.chunk\",\"model\":\"glm-5.3-flash\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}],\"usage\":{\"prompt_tokens\":49,\"completion_tokens\":53,\"total_tokens\":102,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":10}}}",
+            "IsUsage": true
+          },
+          {
+            "Data": "[DONE]",
+            "IsDone": true
+          }
+        ]
+      },
+      "recorded_duration_ms": 1493.495,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_high_stream",
+        "seq_no": 1340,
+        "group_key": "s2_thinking--s2_05d_effort_high",
+        "group_title": "推理强度梯度：高（high）",
+        "name": "高强度推理（high）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "high",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "SSE",
+            "label": "响应格式为 SSE",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "sse_event_exists",
+            "target": "chat.completion.chunk",
+            "label": "包含 chat.completion.chunk 分片",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "sse_has_terminator",
+            "label": "包含标准 SSE 终止帧",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "sse_has_usage",
+            "label": "包含流式 usage 统计",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.content",
+            "label": "包含流式 content 正文增量",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_nonempty",
+            "target": "choices[].delta.reasoning_content",
+            "label": "包含流式 reasoning_content 思考增量",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "sse"
+        ],
+        "created_at": "2026-12-23T06:04:50Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 14,
+      "case_id": "S2-02_effort_xhigh_stream",
+      "description": "Chat reasoning_effort=xhigh gradient probe (stream)",
+      "note": "智谱 GLM (glm-5.3-flash) chat 真实上游返回 HTTP 400（JSON，code=1210，该模型始终思考，不支持关闭思考；请使用 low、high 或 max。）",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:xhigh",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Reply concisely.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "xhigh",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "content_type": "",
+        "json_body": {
+          "error": {
+            "code": "1210",
+            "message": "该模型始终思考，不支持关闭思考；请使用 low、high 或 max。"
+          }
+        }
+      },
+      "recorded_duration_ms": 93.455,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-02_effort_xhigh_stream",
+        "seq_no": 1342,
+        "group_key": "s2_thinking--s2_05e_effort_xhigh",
+        "group_title": "推理强度梯度：超高（xhigh）",
+        "name": "超高强度推理（xhigh）流式输出",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "xhigh",
+          "effect": "rejected"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "400",
+            "label": "HTTP 状态码为 400",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "error",
+            "label": "包含 error 错误对象",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_nonempty",
+            "target": "error.message",
+            "label": "错误消息 error.message 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_eq",
+            "target": "error.code",
+            "expected": "1210",
+            "label": "错误码 error.code 一致",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:50Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 15,
+      "case_id": "S2-04a_history_with_real_signature",
+      "description": "Multi-turn history preserving prior reasoning_content",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": "**17 × 23 = 391**\n\nYou can break it down as:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**",
+              "reasoning_content": "17 * 23 = ?\n\n17 * 20 = 340\n17 * 3 = 51\n340 + 51 = 391",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "**391 + 9 = 400**\n\nThat's a nice round number!",
+                "reasoning_content": "391 + 9 = 400.",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798005892,
+          "id": "2026122314045157dfc4f89cda4b87",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "2026122314045157dfc4f89cda4b87",
+          "usage": {
+            "completion_tokens": 28,
+            "completion_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "prompt_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 111
+          }
+        }
+      },
+      "recorded_duration_ms": 1355.795,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-04a_history_with_real_signature",
+        "seq_no": 1345,
+        "group_key": "s2_thinking--s2_06a_history_with_reasoning",
+        "group_title": "多轮历史回传思考与推理内容",
+        "name": "多轮历史携带思考块与真实签名",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "low",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:52Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    },
+    {
+      "seq": 16,
+      "case_id": "S2-04b_history_without_reasoning_content",
+      "description": "Multi-turn history omitting prior reasoning_content",
+      "track": "main_turn",
+      "protocol": "P1_OPENAI_CHAT",
+      "wire_format": "JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/paas/v4/chat/completions",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "model": "glm-5.3-flash",
+        "stream": false,
+        "tools_count": 0,
+        "has_json_schema": false,
+        "thinking_type": "reasoning_effort:low",
+        "body_json": {
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Compute 17 * 23 and give the result.",
+              "role": "user"
+            },
+            {
+              "content": "**17 × 23 = 391**\n\nYou can break it down as:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**",
+              "role": "assistant"
+            },
+            {
+              "content": "Now add 9 to that result.",
+              "role": "user"
+            }
+          ],
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "stream": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json; charset=UTF-8",
+        "json_body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "**391 + 9 = 400**",
+                "reasoning_content": "391+9=400",
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1798005893,
+          "id": "202612231404521f8d700e424c4ce4",
+          "model": "glm-5.3-flash",
+          "object": "chat.completion",
+          "request_id": "202612231404521f8d700e424c4ce4",
+          "usage": {
+            "completion_tokens": 18,
+            "completion_tokens_details": {
+              "reasoning_tokens": 7
+            },
+            "prompt_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 101
+          }
+        }
+      },
+      "recorded_duration_ms": 1103.997,
+      "studio": {
+        "id": "zhipu-glm--chat_completions--s2_thinking--S2-04b_history_without_reasoning_content",
+        "seq_no": 1350,
+        "group_key": "s2_thinking--s2_06c_history_without_reasoning",
+        "group_title": "多轮历史省略思考与推理内容",
+        "name": "多轮历史省略助手推理内容字段",
+        "thinking_spec": {
+          "intent": "effort",
+          "mechanism": "effort_param",
+          "level": "low",
+          "effect": "thought"
+        },
+        "assertions": [
+          {
+            "id": "a1",
+            "type": "status_eq",
+            "expected": "200",
+            "label": "HTTP 状态码为 200",
+            "severity": "error"
+          },
+          {
+            "id": "a2",
+            "type": "wire_format_eq",
+            "expected": "JSON",
+            "label": "响应格式为 JSON",
+            "severity": "error"
+          },
+          {
+            "id": "a3",
+            "type": "json_path_exists",
+            "target": "choices[0].message",
+            "label": "包含 choices[0].message",
+            "severity": "error"
+          },
+          {
+            "id": "a4",
+            "type": "json_path_eq",
+            "target": "object",
+            "expected": "chat.completion",
+            "label": "对象类型为 chat.completion",
+            "severity": "warn"
+          },
+          {
+            "id": "a5",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.reasoning_content",
+            "label": "包含思考内容 reasoning_content",
+            "severity": "error"
+          },
+          {
+            "id": "a6",
+            "type": "json_path_nonempty",
+            "target": "choices[0].message.content",
+            "label": "回复正文 content 非空",
+            "severity": "error"
+          },
+          {
+            "id": "a7",
+            "type": "json_path_exists",
+            "target": "usage",
+            "label": "包含 usage 用量信息",
+            "severity": "error"
+          },
+          {
+            "id": "a8",
+            "type": "json_path_exists",
+            "target": "usage.prompt_tokens_details.cached_tokens",
+            "label": "包含 cached_tokens 字段",
+            "severity": "warn"
+          },
+          {
+            "id": "a9",
+            "type": "json_path_exists",
+            "target": "usage.completion_tokens_details.reasoning_tokens",
+            "label": "包含 reasoning_tokens 统计",
+            "severity": "warn"
+          }
+        ],
+        "source_type": "recorded",
+        "provider": "zhipu-glm",
+        "category": "s2_thinking",
+        "tags": [
+          "recorded",
+          "json"
+        ],
+        "created_at": "2026-12-23T06:04:53Z",
+        "updated_at": "2026-12-23T06:07:13Z"
+      }
+    }
+  ]
+}
